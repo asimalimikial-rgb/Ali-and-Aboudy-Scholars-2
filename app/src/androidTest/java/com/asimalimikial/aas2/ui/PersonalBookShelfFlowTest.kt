@@ -37,7 +37,7 @@ class PersonalBookShelfFlowTest {
         composeRule.onNodeWithText("Maths Xpress — Senior KG").assertIsDisplayed()
         assertTrue(composeRule.onAllNodesWithText("Macmillan Mathematics — Level 2A").fetchSemanticsNodes().isEmpty())
 
-        composeRule.onNodeWithText("Back to learning areas").performClick()
+        returnToLearningAreasFromSingleBook()
         waitForText("Back to learning space")
         composeRule.onNodeWithText("Back to learning space").performClick()
         waitForText("Switch learner")
@@ -53,7 +53,7 @@ class PersonalBookShelfFlowTest {
         waitForText("Macmillan English World — Level 2 Pupil's Book Pack")
         composeRule.onNodeWithText("Macmillan English World — Level 2 Pupil's Book Pack").assertIsDisplayed()
         assertTrue(composeRule.onAllNodesWithText("Hop, Skip and Jump — Senior KG Complete Kit").fetchSemanticsNodes().isEmpty())
-        composeRule.onNodeWithText("Back to learning areas").performClick()
+        returnToLearningAreasFromSingleBook()
 
         waitForText("Mathematics")
         composeRule.onNodeWithText("Mathematics").performClick()
