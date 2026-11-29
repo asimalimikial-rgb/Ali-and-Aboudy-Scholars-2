@@ -27,7 +27,7 @@ const required = [
 ];
 for (const marker of required) assert.ok(app.includes(marker), `Missing assessment feature contract: ${marker}`);
 
-const poolFn = app.slice(app.indexOf("function mappedAssessmentPool()"), app.indexOf("function assessmentFormOptions()"));
+const poolFn = app.slice(app.indexOf("function mappedAssessmentPool()"), app.indexOf("function assessmentFormOptions(", app.indexOf("function mappedAssessmentPool()")));
 assert.ok(poolFn.includes("b.activityIds"), "Assessment pool must originate from approved book activity IDs");
 assert.ok(poolFn.includes("ids.includes(x.id)"), "Assessment pool must filter by mapped activity IDs");
 assert.ok(poolFn.includes("x.profile===A.learner"), "Assessment pool must enforce learner ownership");
