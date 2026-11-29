@@ -9,7 +9,7 @@
 ## حالة المشروع
 
 - **الفرع الأساسي:** `main`، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **آخر دمج موثق:** PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13)، وتم دمجه إلى `main` بالالتزام [`8a4a9c5`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/8a4a9c5fc142f88558a7616a8bda65bbca89c55c).
+- **عمليات الدمج الأخيرة:** PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13) لتصحيح كتالوج الويب، ثم PR [#10](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/10) لإضافة الانتقال المباشر للسؤال التالي بعد الإجابة الصحيحة. تم دمج PR #10 في `main` بالالتزام [`ce6eca3`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/ce6eca3c9d5f78b3078120d9c3374974ceef0581)، واجتاز فرعه Android CI #467.
 - **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
 - **التحقق من المحتوى:** نجح Content Validation رقم [#207](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46281710644) على الالتزام المشار إليه.
 - **ميزة إدارة الاختبارات بواسطة ولي الأمر:** ما زالت قيد التطوير، ومسجلة في [Issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
@@ -31,8 +31,9 @@
 
 ## أحدث نسخة Android متاحة للاختبار
 
-- الإصدار: `0.2.0` — `versionCode 3`.
-- نوع الحزمة: **Debug Preview** للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
+- آخر APK متاح حالياً هو `0.2.0` — `versionCode 3`، وقد بُني قبل دمج PR #10؛ لذلك لا يحتوي على تحديث التنقل الجديد.
+- **إصدار Preview جديد بعد دمج PR #10 لم يُنشر بعد**؛ يجب بناء APK من `main` بعد الدمج والتحقق منه قبل نشره.
+- نوع الحزمة الحالية: **Debug Preview** للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
 - حجم APK: نحو 63.7 MB.
 - [تنزيل APK](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-47-7403876c/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk).
 - [ملف SHA-256](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/blob/delivery/apk-debug-47-7403876c/SHA256SUMS.txt).
