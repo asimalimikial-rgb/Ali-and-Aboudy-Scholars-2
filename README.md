@@ -9,9 +9,11 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 
 ## Project status
 
-## Web preview mapping correction — 29 November 2026
+## Web catalogue correction — merged to main, 29 November 2026
 
-A separate preview branch corrects book-to-subject placement, makes mapped lesson activity IDs explicit, fixes learner lookup and media URLs, and adds the two-attempt question flow. The preview is READY at [https://aas2-pswhwasc2-mikial.vercel.app](https://aas2-pswhwasc2-mikial.vercel.app) from commit [afeea65](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/afeea65e5c0bcb45ce2ce9590c47773e88704c1b).
+PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13) was squash-merged into `main`. Merge commit: [`8a4a9c5`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/8a4a9c5fc142f88558a7616a8bda65bbca89c55c). The production Vercel deployment is **READY** at [https://aas2-web.vercel.app](https://aas2-web.vercel.app) for this exact commit; deployment record: [Vercel](https://vercel.com/mikial/aas2-web/CcGuWtHWcBcmGtHQJ9xXKeXXVMq5).
+
+The merged correction fixes learner lookup, book-to-subject placement, explicit book/lesson activity mapping, media URL and offline-cache handling, and the two-attempt question flow with learner-scoped needs-review tracking. Content Validation [#207](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46281710644) passed on the merge commit.
 
 Current web-catalogue mapped activity counts (not legacy candidate totals):
 
