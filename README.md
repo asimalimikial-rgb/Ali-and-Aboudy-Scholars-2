@@ -9,9 +9,9 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 
 ## Project status
 
-### Current learning-content and feature snapshot — 28 November 2026
+### Current learning-content and feature snapshot — 29 November 2026
 
-- **Working branch:** `feature/two-attempt-question-flow`; integration is tracked in [PR #11](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/11). This is a preview candidate; it is not yet the canonical `main` build.
+- **Canonical main:** PR [#11](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/11) was squash-merged on 29 November 2026. Merge commit: [`7403876`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/7403876c735897a802304faefe0b2d011dbe25d1).
 - **Learning scope:** seven core books plus the original AAS2 My World Discovery companion path; 56 units and 95 lessons across Ali/KG2 and Aboudy/Grade 2.
 - **Scored question bank:** 506 activities (496 English and 10 Arabic): 139 KG2 and 367 Grade 2.
 - **Lesson mapping:** 249 Grade 2 activities mapped across English World, Mathematics 2A/2B, Maths Xpress Book 2 and Science Level 2; three additional KG2 measurement activities are mapped to Maths Xpress Senior KG Unit 5.
@@ -19,14 +19,24 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 - **Non-scored guided activities:** eight tasks (six in Hop, Skip and Jump; two in My World Discovery). Completion and optional adult observations are stored per learner and do not affect question accuracy or the scored review queue.
 - **Offline English media:** 2,976 OGG clips for 496 English activities at 70% playback speed; 496 question illustrations (452 SVG and 44 PNG). Media manifests and file hashes are checked by the validation workflow.
 - **Learning flow:** two attempts per scored question; after two incorrect answers the correct answer is shown. The Parent Dashboard tracks questions needing review independently for each learner.
-- **Preview website:** [Vercel branch preview](https://aas2-web-git-feature-two-attempt-question-flow-mikial.vercel.app). The production domain remains on the last merged `main` deployment until PR #11 is merged.
+- **Production website:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel deployment is READY for merge commit `7403876`.
 - **Release gates:** content validation is automated; independent teacher review of lesson alignment and science content, plus physical-device acceptance of Android audio/visual behaviour, remain required before a production release. Debug preview builds are for testing only.
 
 Active product-development phase. `main` is the canonical branch and contains the Android app, restored learning website, launcher/PWA icon, and shared content assets. `foundation/slice-0-android` is retained as a working/history branch and is not the primary branch.
 
 **Build policy:** Debug pre-releases for personal device testing are allowed only after Android CI validation. Production signing and production releases remain disabled.
 
-### Latest Android preview release — 27 November 2026
+### Latest Android preview build — 29 November 2026
+
+- **Canonical source:** `main`, commit [`7403876`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/7403876c735897a802304faefe0b2d011dbe25d1).
+- **App version:** `0.2.0` (versionCode `3`); application ID: `com.asimalimikial.aas2`.
+- **[Download Ali-Aboudy-Scholars-2-v0.2.0-debug.apk](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-47-7403876c/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk)**.
+- **APK size:** 63,722,105 bytes.
+- **SHA-256:** `baf8c376be8bcfba1362eeb22a46f2c823f9645411a7105b2771f7131147172e`.
+- **[Checksum file](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/blob/delivery/apk-debug-47-7403876c/SHA256SUMS.txt)** · **[APK build workflow #47](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46278488373)**.
+- This is an installable **debug preview for personal device testing**, not a production-signed release. The versioned GitHub Release is gated on the post-merge Android CI run.
+
+### Previous published Android preview release — 27 November 2026
 
 - **Canonical source:** `main`, commit [`e131343`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/e131343b0cee968938ce5c4e458e3c600b6ebf7d).
 - **Production learning website:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
