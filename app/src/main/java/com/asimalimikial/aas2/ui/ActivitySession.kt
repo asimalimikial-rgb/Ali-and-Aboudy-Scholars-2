@@ -65,8 +65,6 @@ fun ActivitySession(
                     submissionError = null
                 }
             },
-            hasNextActivity = hasNextActivity,
-            onNextActivity = onNextActivity,
             onSubmitAnswer = { selectedOptionId ->
                 if (!isSubmitting && evaluation == null) {
                     isSubmitting = true
