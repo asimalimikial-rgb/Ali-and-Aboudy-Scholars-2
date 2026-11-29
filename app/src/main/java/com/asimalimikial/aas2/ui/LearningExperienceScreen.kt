@@ -174,6 +174,16 @@ fun LearningExperienceScreen(
         it.activityId == selectedActivityId
     }
 
+    // Keep the learner inside the current lesson (or the subject's unassigned practice)
+    // so a correct answer can advance directly without reopening the catalogue.
+    val selectedActivitySequence = remember(lessonActivities, selectedDomainActivities) {
+        if (selectedLessonId != null) lessonActivities
+        else selectedDomainActivities.filter { it.bookId == null }
+    }
+    val selectedActivityPosition = selectedActivitySequence.indexOfFirst {
+        it.activityId == selectedActivityId
+    }
+
     fun navigateBack() {
         when {
             selectedGuidedTaskId != null -> selectedGuidedTaskId = null
