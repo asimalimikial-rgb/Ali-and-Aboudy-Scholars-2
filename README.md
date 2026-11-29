@@ -9,6 +9,25 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 
 ## Project status
 
+## Web preview mapping correction — 29 November 2026
+
+A separate preview branch corrects book-to-subject placement, makes mapped lesson activity IDs explicit, fixes learner lookup and media URLs, and adds the two-attempt question flow. The preview is READY at [https://aas2-pswhwasc2-mikial.vercel.app](https://aas2-pswhwasc2-mikial.vercel.app) from commit [afeea65](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/afeea65e5c0bcb45ce2ce9590c47773e88704c1b).
+
+Current web-catalogue mapped activity counts (not legacy candidate totals):
+
+| Learner | Book / path | Mapped activities |
+| --- | --- | ---: |
+| Ali · KG2 | Hop, Skip and Jump Senior KG | 46 |
+| Ali · KG2 | Maths Xpress Senior KG | 41 |
+| Ali · KG2 | My World Discovery companion path | 16 |
+| Aboudy · Grade 2 | English World Level 2 | 52 |
+| Aboudy · Grade 2 | Mathematics Level 2A | 24 |
+| Aboudy · Grade 2 | Mathematics Level 2B | 24 |
+| Aboudy · Grade 2 | Macmillan Science Level 2 | 134 |
+| Aboudy · Grade 2 | Maths Xpress Book 2 | 15 |
+
+The mapping validator confirms that every book's activity IDs match the unique IDs attached to its lessons and that each activity belongs to the correct learner. Candidate/extra-practice pools remain separate from approved mapped lessons. GitHub Content Validation #204 passed; browser and physical-device acceptance remain outstanding. Parent-controlled assessment creation/editing is not yet implemented; tracked in [issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
+
 ### Current learning-content and feature snapshot — 29 November 2026
 
 - **Canonical main:** PR [#11](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/11) was squash-merged on 29 November 2026. Merge commit: [`7403876`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/7403876c735897a802304faefe0b2d011dbe25d1).
