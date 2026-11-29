@@ -1,11 +1,11 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "source": {
     "kg2": "0.3.0",
     "grade2": "0.4.8",
     "catalog": "2026-11-28",
-    "commit": "bfc7ba4e32db855c9a431bac4a9a6941c1ab9f34",
-    "branch": "feature/two-attempt-question-flow"
+    "commit": "7403876c735897a802304faefe0b2d011dbe25d1",
+    "branch": "main"
   },
   "learners": [
     {
@@ -30,8 +30,7 @@
       "subject": "English & Literacy",
       "subjects": [
         "English",
-        "Language and Communication",
-        "Science and Discovery"
+        "Language and Communication"
       ],
       "isbn": "9789356660113",
       "unitMode": "PUBLISHER_SEQUENCE",
@@ -44,7 +43,54 @@
         "additional literacy and fine-motor progression beyond the six guided activities"
       ],
       "nextAction": "Six non-scored guided tasks are integrated across handwriting, rhyme/song, art/craft, creative expression, cooperation and self-regulation; review remaining kit resources and adult observations.",
-      "activityIds": [],
+      "activityIds": [
+        "new-ali-english-031",
+        "new-ali-english-032",
+        "new-ali-english-033",
+        "new-ali-english-034",
+        "new-ali-english-035",
+        "new-ali-english-036",
+        "new-ali-english-037",
+        "new-ali-english-038",
+        "new-ali-english-039",
+        "new-ali-english-040",
+        "aas2-kg2-listening-comprehension-01",
+        "aas2-kg2-listening-comprehension-02",
+        "aas2-kg2-listening-comprehension-03",
+        "aas2-kg2-story-sequencing-01",
+        "aas2-kg2-story-sequencing-02",
+        "aas2-kg2-story-sequencing-03",
+        "new-ali-english-001",
+        "new-ali-english-002",
+        "new-ali-english-003",
+        "new-ali-english-004",
+        "new-ali-english-005",
+        "new-ali-english-006",
+        "new-ali-english-007",
+        "new-ali-english-008",
+        "new-ali-english-009",
+        "new-ali-english-010",
+        "new-ali-english-011",
+        "new-ali-english-012",
+        "new-ali-english-013",
+        "new-ali-english-014",
+        "new-ali-english-015",
+        "new-ali-english-016",
+        "new-ali-english-017",
+        "new-ali-english-018",
+        "new-ali-english-019",
+        "new-ali-english-020",
+        "new-ali-english-021",
+        "new-ali-english-022",
+        "new-ali-english-023",
+        "new-ali-english-024",
+        "new-ali-english-025",
+        "new-ali-english-026",
+        "new-ali-english-027",
+        "new-ali-english-028",
+        "new-ali-english-029",
+        "new-ali-english-030"
+      ],
       "units": [
         {
           "id": "HSJ-KG2-U01",
@@ -57,7 +103,18 @@
               "skills": [
                 "aas2-ali-everyday-vocabulary"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-english-031",
+                "new-ali-english-032",
+                "new-ali-english-033",
+                "new-ali-english-034",
+                "new-ali-english-035",
+                "new-ali-english-036",
+                "new-ali-english-037",
+                "new-ali-english-038",
+                "new-ali-english-039",
+                "new-ali-english-040"
+              ],
               "guidedTaskIds": []
             },
             {
@@ -66,7 +123,11 @@
               "skills": [
                 "aas2-ali-listening-comprehension"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-listening-comprehension-01",
+                "aas2-kg2-listening-comprehension-02",
+                "aas2-kg2-listening-comprehension-03"
+              ],
               "guidedTaskIds": []
             },
             {
@@ -75,7 +136,11 @@
               "skills": [
                 "aas2-ali-story-sequencing"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-story-sequencing-01",
+                "aas2-kg2-story-sequencing-02",
+                "aas2-kg2-story-sequencing-03"
+              ],
               "guidedTaskIds": []
             }
           ]
@@ -92,7 +157,28 @@
                 "initial-sounds",
                 "aas2-ali-initial-sounds"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-english-001",
+                "new-ali-english-002",
+                "new-ali-english-003",
+                "new-ali-english-004",
+                "new-ali-english-005",
+                "new-ali-english-006",
+                "new-ali-english-007",
+                "new-ali-english-008",
+                "new-ali-english-009",
+                "new-ali-english-010",
+                "new-ali-english-011",
+                "new-ali-english-012",
+                "new-ali-english-013",
+                "new-ali-english-014",
+                "new-ali-english-015",
+                "new-ali-english-016",
+                "new-ali-english-017",
+                "new-ali-english-018",
+                "new-ali-english-019",
+                "new-ali-english-020"
+              ],
               "guidedTaskIds": []
             },
             {
@@ -101,7 +187,18 @@
               "skills": [
                 "aas2-ali-rhyming-words"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-english-021",
+                "new-ali-english-022",
+                "new-ali-english-023",
+                "new-ali-english-024",
+                "new-ali-english-025",
+                "new-ali-english-026",
+                "new-ali-english-027",
+                "new-ali-english-028",
+                "new-ali-english-029",
+                "new-ali-english-030"
+              ],
               "guidedTaskIds": [
                 "aas2-kg2-hsj-guided-rhyme-song"
               ]
@@ -187,6 +284,41 @@
       ],
       "nextAction": "Six measurement/comparison activities are mapped to Unit 5; complete final visual/audio playback and pedagogical QA across all five units.",
       "activityIds": [
+        "new-ali-maths-001",
+        "new-ali-maths-002",
+        "new-ali-maths-003",
+        "new-ali-maths-004",
+        "new-ali-maths-005",
+        "new-ali-maths-006",
+        "new-ali-maths-007",
+        "new-ali-maths-008",
+        "new-ali-maths-009",
+        "new-ali-maths-010",
+        "new-ali-maths-011",
+        "new-ali-maths-012",
+        "new-ali-maths-013",
+        "new-ali-maths-014",
+        "new-ali-maths-015",
+        "new-ali-maths-016",
+        "new-ali-maths-017",
+        "new-ali-maths-018",
+        "new-ali-maths-019",
+        "new-ali-maths-020",
+        "new-ali-maths-031",
+        "new-ali-maths-032",
+        "new-ali-maths-033",
+        "new-ali-maths-034",
+        "new-ali-maths-035",
+        "new-ali-maths-021",
+        "new-ali-maths-022",
+        "new-ali-maths-023",
+        "new-ali-maths-024",
+        "new-ali-maths-025",
+        "new-ali-maths-026",
+        "new-ali-maths-027",
+        "new-ali-maths-028",
+        "new-ali-maths-029",
+        "new-ali-maths-030",
         "aas2-kg2-measure-compare-01",
         "aas2-kg2-measure-compare-02",
         "aas2-kg2-measure-compare-03",
@@ -207,7 +339,18 @@
                 "counting-to-five",
                 "aas2-ali-counting-pictures"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-maths-001",
+                "new-ali-maths-002",
+                "new-ali-maths-003",
+                "new-ali-maths-004",
+                "new-ali-maths-005",
+                "new-ali-maths-006",
+                "new-ali-maths-007",
+                "new-ali-maths-008",
+                "new-ali-maths-009",
+                "new-ali-maths-010"
+              ],
               "guidedTaskIds": []
             }
           ]
@@ -223,7 +366,18 @@
               "skills": [
                 "aas2-ali-number-patterns"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-maths-011",
+                "new-ali-maths-012",
+                "new-ali-maths-013",
+                "new-ali-maths-014",
+                "new-ali-maths-015",
+                "new-ali-maths-016",
+                "new-ali-maths-017",
+                "new-ali-maths-018",
+                "new-ali-maths-019",
+                "new-ali-maths-020"
+              ],
               "guidedTaskIds": []
             }
           ]
@@ -240,7 +394,13 @@
                 "common-shapes",
                 "aas2-ali-shapes"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-maths-031",
+                "new-ali-maths-032",
+                "new-ali-maths-033",
+                "new-ali-maths-034",
+                "new-ali-maths-035"
+              ],
               "guidedTaskIds": []
             }
           ]
@@ -256,7 +416,18 @@
               "skills": [
                 "aas2-ali-adding-and-taking-away"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "new-ali-maths-021",
+                "new-ali-maths-022",
+                "new-ali-maths-023",
+                "new-ali-maths-024",
+                "new-ali-maths-025",
+                "new-ali-maths-026",
+                "new-ali-maths-027",
+                "new-ali-maths-028",
+                "new-ali-maths-029",
+                "new-ali-maths-030"
+              ],
               "guidedTaskIds": []
             }
           ]
@@ -295,7 +466,6 @@
       "learnerPath": "KG2",
       "subject": "Discovery",
       "subjects": [
-        "Science",
         "Science and Discovery"
       ],
       "isbn": "",
@@ -309,7 +479,24 @@
         "additional practical investigations and environmental recording beyond the two guided field tasks"
       ],
       "nextAction": "",
-      "activityIds": [],
+      "activityIds": [
+        "kg2-plant-01-en",
+        "aas2-kg2-plant-needs-01",
+        "aas2-kg2-plant-needs-02",
+        "aas2-kg2-plant-needs-03",
+        "aas2-kg2-discovering-world-01",
+        "aas2-kg2-discovering-world-02",
+        "aas2-kg2-discovering-world-03",
+        "aas2-kg2-observe-predict-01",
+        "aas2-kg2-observe-predict-02",
+        "aas2-kg2-observe-predict-03",
+        "aas2-kg2-weather-observation-01",
+        "aas2-kg2-weather-observation-02",
+        "aas2-kg2-weather-observation-03",
+        "aas2-kg2-environment-care-01",
+        "aas2-kg2-environment-care-02",
+        "aas2-kg2-environment-care-03"
+      ],
       "units": [
         {
           "id": "MWD-KG2-U01",
@@ -322,7 +509,12 @@
               "skills": [
                 "plant-needs"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "kg2-plant-01-en",
+                "aas2-kg2-plant-needs-01",
+                "aas2-kg2-plant-needs-02",
+                "aas2-kg2-plant-needs-03"
+              ],
               "guidedTaskIds": []
             },
             {
@@ -331,7 +523,11 @@
               "skills": [
                 "aas2-ali-discovering-world"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-discovering-world-01",
+                "aas2-kg2-discovering-world-02",
+                "aas2-kg2-discovering-world-03"
+              ],
               "guidedTaskIds": [
                 "aas2-kg2-mwd-guided-visual-sequence"
               ]
@@ -342,7 +538,11 @@
               "skills": [
                 "aas2-ali-observe-predict"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-observe-predict-01",
+                "aas2-kg2-observe-predict-02",
+                "aas2-kg2-observe-predict-03"
+              ],
               "guidedTaskIds": [
                 "aas2-kg2-mwd-guided-plant-observation"
               ]
@@ -360,7 +560,11 @@
               "skills": [
                 "aas2-ali-weather-observation"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-weather-observation-01",
+                "aas2-kg2-weather-observation-02",
+                "aas2-kg2-weather-observation-03"
+              ],
               "guidedTaskIds": []
             },
             {
@@ -369,7 +573,11 @@
               "skills": [
                 "aas2-ali-environment-care"
               ],
-              "activityIds": [],
+              "activityIds": [
+                "aas2-kg2-environment-care-01",
+                "aas2-kg2-environment-care-02",
+                "aas2-kg2-environment-care-03"
+              ],
               "guidedTaskIds": []
             }
           ]
