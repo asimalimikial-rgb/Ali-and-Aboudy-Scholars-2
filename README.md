@@ -9,10 +9,11 @@
 ## حالة المشروع
 
 - **الفرع الأساسي:** `main`، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **عمليات الدمج الأخيرة:** PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13) لتصحيح كتالوج الويب، ثم PR [#10](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/10) لإضافة الانتقال المباشر للسؤال التالي بعد الإجابة الصحيحة. تم دمج PR #10 في `main` بالالتزام [`ce6eca3`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/ce6eca3c9d5f78b3078120d9c3374974ceef0581)، واجتاز فرعه Android CI #467.
-- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
-- **التحقق من المحتوى:** نجح Content Validation رقم [#207](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46281710644) على الالتزام المشار إليه.
-- **ميزة إدارة الاختبارات بواسطة ولي الأمر:** ما زالت قيد التطوير، ومسجلة في [Issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
+- **عمليات الدمج الأخيرة:** تم دمج PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13) لتصحيح كتالوج الويب، وPR [#10](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/10) لإضافة الانتقال المباشر للسؤال التالي بعد الإجابة الصحيحة. بعد الدمج، عولجت التكرارات الناتجة عن تداخل التغييرات في ملفات Kotlin، وأصبحت اختبارات Android CI ناجحة على الالتزام الحالي [`c1a1a7f`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c1a1a7f83bc410976566accd83421ebae49e5e16).
+- **التحقق من Android:** نجح [Android CI #46284711759](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46284711759)، بما في ذلك JVM tests وتجميع التطبيق واختبارات API 35 على المحاكي. ونجح [بناء وتسليم APK #46284711804](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46284711804).
+- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app)، وحالة نشر Vercel على الالتزام الحالي: Ready.
+- **التحقق من المحتوى:** نجح Content Validation رقم [#207](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46281710644).
+- **إدارة الاختبارات بواسطة ولي الأمر:** التنفيذ الأولي موجود في PR [#15](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/15)، لكنه ما زال Draft وغير مدمج؛ لا يُعد جزءاً من الإصدار الحالي. نطاق الميزة موثق في [Issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
 
 ### مسارات التعلم والكتب
 
@@ -31,15 +32,16 @@
 
 ## أحدث نسخة Android متاحة للاختبار
 
-- آخر APK متاح حالياً هو `0.2.0` — `versionCode 3`، وقد بُني قبل دمج PR #10؛ لذلك لا يحتوي على تحديث التنقل الجديد.
-- **إصدار Preview جديد بعد دمج PR #10 لم يُنشر بعد**؛ يجب بناء APK من `main` بعد الدمج والتحقق منه قبل نشره.
-- نوع الحزمة الحالية: **Debug Preview** للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
+- **الإصدار المتاح:** `0.2.0` — `versionCode 3`، مبني من أحدث مصدر متحقق في `main` بالالتزام `c1a1a7f`.
+- **حالة الإصدار:** تم تحديث GitHub Preview Release بعد نجاح Android CI واختبارات API 35 على المحاكي.
+- نوع الحزمة: **Debug Preview** للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
 - حجم APK: نحو 63.7 MB.
-- [تنزيل APK](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-47-7403876c/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk).
-- [ملف SHA-256](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/blob/delivery/apk-debug-47-7403876c/SHA256SUMS.txt).
-- [سجل بناء Android CI #47](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46278488373).
+- [تنزيل APK — v0.2.0 Preview 1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.2.0-preview.1/Ali-Aboudy-Scholar-0.2.0-preview.1.apk).
+- [ملف SHA-256 للتحقق من سلامة APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.2.0-preview.1/Ali-Aboudy-Scholar-0.2.0-preview.1.apk.sha256).
+- [GitHub Preview Release](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/tag/v0.2.0-preview.1).
+- [سجل نشر الإصدار #46285156203](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46285156203).
 
-**تنبيه الإصدار:** لا يُعلن إصدار إنتاجي (Production Release) قبل اجتياز بوابات الاختبار ومراجعة المحتوى والتجربة على جهاز Android فعلي. إعدادات التوقيع والإنتاج تبقى كما هي ولا تُغيّر ضمن تحديث التوثيق.
+**تنبيه الإصدار:** هذا إصدار تجريبي Debug وليس Production-signed. نجاح CI واختبارات المحاكي لا يغني عن اختبار التثبيت والتشغيل على هاتف Android فعلي قبل اعتماد إصدار إنتاجي. إعدادات التوقيع وPackage ID والصلاحيات ومخططات Room لم تتغير ضمن هذه الإصلاحات.
 
 ## طريقة عمل التطبيق
 
