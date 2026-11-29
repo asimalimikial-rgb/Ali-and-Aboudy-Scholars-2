@@ -156,3 +156,7 @@ gradle :app:testDebugUnitTest
 The GitHub Actions PR workflow runs JVM unit tests, compiles the debug app and Android test APKs, verifies Room schema v1/v2, and runs instrumentation tests on an API 35 emulator. Content validation also checks media checksums and JavaScript syntax for the offline website and Service Worker. The CI-gated preview-release workflow builds an installable Debug APK from the exact commit that passed Android CI, calculates SHA-256, and publishes the APK plus checksum as a GitHub pre-release. Production signing configuration is not modified. Instrumentation status must be checked separately from APK assembly; passing APK assembly does not imply that every emulator test passed.
 
 ## Slice 0 verification and stage gates
+
+## Parent assessment manager — implementation in review
+
+The parent-gated assessment manager is under implementation on branch [`feat/parent-assessment-manager`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/tree/feat/parent-assessment-manager). It uses a parent-configured PIN and supports learner/book/unit/lesson/skill scoping, fixed or random question selection from validated mapped activities, preview, create/edit/duplicate/archive/restore, child-only assignment visibility, and assessment attempts stored separately from ordinary practice. Assessment results do not affect practice accuracy, streaks, or mastery evidence. This work is not yet merged or production-released and remains subject to CI and browser/device acceptance.
