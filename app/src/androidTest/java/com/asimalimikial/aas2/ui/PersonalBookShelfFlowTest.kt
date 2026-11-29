@@ -2,13 +2,10 @@ package com.asimalimikial.aas2.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.asimalimikial.aas2.MainActivity
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -21,23 +18,27 @@ class PersonalBookShelfFlowTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun bookshelfShowsOnlyTheSelectedLearnersOfflineBookCovers() {
+    fun learningCatalogueShowsOnlyTheSelectedLearnersBooks() {
         waitForText("Ali · KG2")
         composeRule.onNodeWithText("Ali · KG2").performClick()
         waitForText("Start learning")
         composeRule.onNodeWithText("Start learning").performClick()
 
-        waitForText("Ali's Books")
-        composeRule.onNodeWithText("Ali's Books").assertIsDisplayed()
-        assertTrue(composeRule.onAllNodesWithText("Aboudy's Books").fetchSemanticsNodes().isEmpty())
-        waitForContentDescription("Hop, Skip and Jump — Senior KG Complete Kit")
-        composeRule.onNodeWithContentDescription("Hop, Skip and Jump — Senior KG Complete Kit")
-            .performScrollTo()
-            .assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Maths Xpress — Senior KG")
-            .performScrollTo()
-            .assertIsDisplayed()
+        waitForText("English & Literacy")
+        composeRule.onNodeWithText("English & Literacy").performClick()
+        waitForText("Hop, Skip and Jump — Senior KG Complete Kit")
+        composeRule.onNodeWithText("Hop, Skip and Jump — Senior KG Complete Kit").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithText("Macmillan English World — Level 2 Pupil's Book Pack").fetchSemanticsNodes().isEmpty())
+        returnToLearningAreasFromSingleBook()
 
+        waitForText("Mathematics")
+        composeRule.onNodeWithText("Mathematics").performClick()
+        waitForText("Maths Xpress — Senior KG")
+        composeRule.onNodeWithText("Maths Xpress — Senior KG").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithText("Macmillan Mathematics — Level 2A").fetchSemanticsNodes().isEmpty())
+
+        returnToLearningAreasFromSingleBook()
+        waitForText("Back to learning space")
         composeRule.onNodeWithText("Back to learning space").performClick()
         waitForText("Switch learner")
         composeRule.onNodeWithText("Switch learner").performClick()
@@ -47,27 +48,28 @@ class PersonalBookShelfFlowTest {
         waitForText("Start learning")
         composeRule.onNodeWithText("Start learning").performClick()
 
-        waitForText("Aboudy's Books")
-        composeRule.onNodeWithText("Aboudy's Books").assertIsDisplayed()
-        assertTrue(composeRule.onAllNodesWithText("Ali's Books").fetchSemanticsNodes().isEmpty())
-        waitForContentDescription("English World — Level 2 Pupil's Book Pack")
-        composeRule.onNodeWithContentDescription("English World — Level 2 Pupil's Book Pack")
-            .performScrollTo()
-            .assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Macmillan Mathematics — Level 2A")
-            .performScrollTo()
-            .assertIsDisplayed()
+        waitForText("English")
+        composeRule.onNodeWithText("English").performClick()
+        waitForText("Macmillan English World — Level 2 Pupil's Book Pack")
+        composeRule.onNodeWithText("Macmillan English World — Level 2 Pupil's Book Pack").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithText("Hop, Skip and Jump — Senior KG Complete Kit").fetchSemanticsNodes().isEmpty())
+        returnToLearningAreasFromSingleBook()
+
+        waitForText("Mathematics")
+        composeRule.onNodeWithText("Mathematics").performClick()
+        waitForText("Macmillan Mathematics — Level 2A")
+        composeRule.onNodeWithText("Macmillan Mathematics — Level 2A").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithText("Maths Xpress — Senior KG").fetchSemanticsNodes().isEmpty())
+    }
+
+    private fun returnToLearningAreasFromSingleBook() {
+        composeRule.onNodeWithText("Back to books").performClick()
+        composeRule.onNodeWithText("Back to learning areas").performClick()
     }
 
     private fun waitForText(text: String) {
         composeRule.waitUntil(timeoutMillis = 20_000) {
             composeRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
-
-    private fun waitForContentDescription(description: String) {
-        composeRule.waitUntil(timeoutMillis = 20_000) {
-            composeRule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
         }
     }
 }
