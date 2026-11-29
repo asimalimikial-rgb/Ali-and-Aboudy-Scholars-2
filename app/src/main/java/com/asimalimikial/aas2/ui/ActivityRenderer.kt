@@ -255,6 +255,7 @@ fun ActivityRenderer(
                         ) {
                             Text(stringResource(R.string.activity_try_again))
                         }
+                    }
                 }
             }
         }
