@@ -58,8 +58,6 @@ fun ActivityRenderer(
     evaluation: ActivityEvaluationResult?,
     onSubmitAnswer: (String) -> Unit,
     onRetry: () -> Unit,
-    hasNextActivity: Boolean,
-    onNextActivity: () -> Unit,
     modifier: Modifier = Modifier,
     isSubmitting: Boolean = false,
     submissionError: String? = null,
