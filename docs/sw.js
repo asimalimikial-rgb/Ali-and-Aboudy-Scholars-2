@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "aas2-web-v4";
+const CACHE_NAME = "aas2-web-v5";
 const CORE_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./data/learning-library.json", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
@@ -13,13 +13,13 @@ self.addEventListener("install", event => {
         const library = await response.json();
         const paths = new Set();
         for (const activity of Array.isArray(library.activities) ? library.activities : []) {
-          if (typeof activity.image === "string" && activity.image.trim()) paths.add("./assets/" + activity.image.replace(/^\/+/, ""));
+          if (typeof activity.image === "string" && activity.image.trim()) paths.add(new URL(activity.image, self.location.href).href);
           for (const option of Array.isArray(activity.options) ? activity.options : []) {
-            if (typeof option.image === "string" && option.image.trim()) paths.add("./assets/" + option.image.replace(/^\/+/, ""));
+            if (typeof option.image === "string" && option.image.trim()) paths.add(new URL(option.image, self.location.href).href);
           }
         }
         await Promise.allSettled([...paths].map(async path => {
-          const asset = await fetch(path);
+          const asset = await fetch(path, { mode: "cors" });
           if (asset.ok && asset.type !== "opaque") await cache.put(path, asset);
         }));
       }
@@ -40,7 +40,7 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin && url.hostname !== "raw.githubusercontent.com") return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
