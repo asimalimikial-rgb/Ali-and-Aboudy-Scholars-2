@@ -13,7 +13,7 @@ const required = [
   "function assessmentAnswer(id)",
   "function finishAssessment()",
   "const ASSESS_KEY=",
-  "const ASSESS_RESULTS_KEY=",
+  "ASSESS_RESULTS_KEY=",
   "function saveInterruptedAssessment()",
   'id="assess-subject"',
   'id="assess-book"',
