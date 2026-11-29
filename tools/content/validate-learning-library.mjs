@@ -45,6 +45,6 @@ for (const book of library.books) {
 const hop = library.books.find(book => book.bookId === "hop-skip-jump-senior-kg");
 assert.deepEqual(hop.subjects, ["English", "Language and Communication"]);
 const discovery = library.books.find(book => book.bookId === "aas2-my-world-discovery-kg2");
-assert.deepEqual(discovery.subjects, ["Science and Discovery"]);
+assert.deepEqual(discovery.subjects, ["Science", "Science and Discovery"]);
 
 console.log(`Validated ${library.books.length} books and ${library.books.reduce((sum, book) => sum + book.activityIds.length, 0)} mapped book activities.`);
