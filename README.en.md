@@ -1,4 +1,4 @@
-# Ali & Aboudy Scholar 2
+# Ali & Aboudy Scholars 2
 
 An independent, offline-first learning product with a native Android app and companion web experience for two separate learner pathways:
 
@@ -7,7 +7,31 @@ An independent, offline-first learning product with a native Android app and com
 
 The app uses a shared learning engine while keeping each learner's subjects, activities, attempts, progress, and recommendations isolated.
 
-## Project status
+## Current status — 1 December 2026
+
+- **Canonical branch:** main. Android app, web companion and content share this source of truth.
+- **Merged Android learning work:** [PR #16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) — durable learner-scoped checkpoints, spaced review, review-first Learning Coach, Learning Studio, Word Collector, quiz game modes and Error Notebook.
+- **Merged web assessment work:** [PR #17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) — parent-gated assessment authoring, preview, editing, duplicate/archive/restore, learner/book/unit/lesson/skill scoping, and separate assessment results.
+- **Current main commit:** [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
+- **Android CI:** [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165) passed JVM tests, Debug/AndroidTest compilation, Room schema, SHA-256 and API 35 emulator instrumentation.
+- **Content Validation:** [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) passed on current main.
+- **Debug APK delivery:** [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163) succeeded. App version 0.3.0, versionCode 4.
+- **Production web site:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel Ready for current main.
+- **Repository housekeeping:** no open pull requests or issues. Historical branches remain preserved.
+- **Parent assessment data:** browser-local only (PIN hash, definitions and results); no server authentication or cross-device sync.
+
+### Current learning and feature snapshot
+
+- Seven core books plus the original My World Discovery companion path.
+- KG2: 139 activities, 103 explicitly mapped to books, 36 additional activities.
+- Grade 2: 367 activities, 249 explicitly mapped to books, 118 additional activities.
+- All 352 explicitly mapped activity IDs resolve to runtime packs and book/lesson mappings.
+- Offline English audio: 2,976 OGG clips across 496 activities, prompt/options/correct/incorrect feedback, 70% playback speed.
+- Learning Coach: repeated mistakes → due reviews → unseen skills → lowest-accuracy non-mastered skills.
+- Learning Studio: explicitly tagged Phonics Studio, per-learner Word Collector, Sound Safari, Word Builder and Number Trail quiz modes.
+- Parent Dashboard includes Error Notebook for unresolved review items.
+- Parent assessment manager stores results separately from ordinary practice; a single score does not declare mastery.
+- Spaced-review intervals remain experimental and require educational calibration.
 
 ## Web catalogue correction — merged to main, 29 November 2026
 
@@ -28,7 +52,7 @@ Current web-catalogue mapped activity counts (not legacy candidate totals):
 | Aboudy · Grade 2 | Macmillan Science Level 2 | 134 |
 | Aboudy · Grade 2 | Maths Xpress Book 2 | 15 |
 
-The mapping validator confirms that every book's activity IDs match the unique IDs attached to its lessons and that each activity belongs to the correct learner. Candidate/extra-practice pools remain separate from approved mapped lessons. GitHub Content Validation #204 passed; browser and physical-device acceptance remain outstanding. Parent-controlled assessment creation/editing is not yet implemented; tracked in [issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
+The mapping validator confirms that every book's activity IDs match the unique IDs attached to its lessons and that each activity belongs to the correct learner. Candidate/extra-practice pools remain separate from approved mapped lessons. GitHub Content Validation #204 passed; browser and physical-device acceptance remain outstanding. Parent-controlled assessment creation/editing is implemented in merged [PR #17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17); [issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14) is closed. Definitions/results are browser-local only, without cross-device sync.
 
 ### Current learning-content and feature snapshot — 29 November 2026
 
@@ -47,15 +71,16 @@ Active product-development phase. `main` is the canonical branch and contains th
 
 **Build policy:** Debug pre-releases for personal device testing are allowed only after Android CI validation. Production signing and production releases remain disabled.
 
-### Latest Android preview build — 29 November 2026
+### Latest Android preview build — 1 December 2026
 
-- **Canonical source:** `main`, commit [`7403876`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/7403876c735897a802304faefe0b2d011dbe25d1).
-- **App version:** `0.2.0` (versionCode `3`); application ID: `com.asimalimikial.aas2`.
-- **[Download Ali-Aboudy-Scholars-2-v0.2.0-debug.apk](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-47-7403876c/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk)**.
-- **APK size:** 63,722,105 bytes.
-- **SHA-256:** `baf8c376be8bcfba1362eeb22a46f2c823f9645411a7105b2771f7131147172e`.
-- **[Checksum file](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/blob/delivery/apk-debug-47-7403876c/SHA256SUMS.txt)** · **[APK build workflow #47](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46278488373)**.
-- This is an installable **debug preview for personal device testing**, not a production-signed release. The versioned GitHub Release is gated on the post-merge Android CI run.
+- **Canonical source:** main, commit [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
+- **App version:** 0.3.0 (versionCode 4); application ID: com.asimalimikial.aas2.
+- **[Download Ali-Aboudy-Scholars-2-v0.3.0-debug.apk](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)**.
+- **APK size:** 63,798,539 bytes.
+- **SHA-256:** `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`.
+- **[Checksum file](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/SHA256SUMS.txt)**.
+- **[APK delivery workflow #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)** · **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)** · **[Content Validation #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969)**.
+- This is an installable **debug preview for personal device testing**, not a production-signed release. Physical handset acceptance is still required before a production release.
 
 ### Previous published Android preview release — 27 November 2026
 

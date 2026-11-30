@@ -8,12 +8,15 @@
 
 ## حالة المشروع
 
-- **الفرع الأساسي:** `main`، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **عمليات الدمج الأخيرة:** تم دمج PR [#13](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/13) لتصحيح كتالوج الويب، وPR [#10](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/10) لإضافة الانتقال المباشر للسؤال التالي بعد الإجابة الصحيحة. بعد الدمج، عولجت التكرارات الناتجة عن تداخل التغييرات في ملفات Kotlin، وأصبحت اختبارات Android CI ناجحة على الالتزام الحالي [`c1a1a7f`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c1a1a7f83bc410976566accd83421ebae49e5e16).
-- **التحقق من Android:** نجح [Android CI #46284711759](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46284711759)، بما في ذلك JVM tests وتجميع التطبيق واختبارات API 35 على المحاكي. ونجح [بناء وتسليم APK #46284711804](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46284711804).
-- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app)، وحالة نشر Vercel على الالتزام الحالي: Ready.
-- **التحقق من المحتوى:** نجح Content Validation رقم [#207](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46281710644).
-- **إدارة الاختبارات بواسطة ولي الأمر:** التنفيذ الأولي موجود في PR [#15](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/15)، لكنه ما زال Draft وغير مدمج؛ لا يُعد جزءاً من الإصدار الحالي. نطاق الميزة موثق في [Issue #14](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/issues/14).
+- **الفرع الأساسي:** main، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
+- **الدمج:** PR [#16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) لميزات محرك التعلم وLearning Studio، وPR [#17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) لإدارة التقييمات بواسطة ولي الأمر، كلاهما مدمج.
+- **آخر التزام رئيسي:** [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
+- **Android CI:** نجح [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)، بما في ذلك JVM tests وتجميع التطبيق وملفات Android Test وفحوص Room وSHA-256 واختبارات API 35 على المحاكي.
+- **Content Validation:** نجح [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) على الالتزام الرئيسي الحالي.
+- **APK Debug:** نجح بناء وتسليم [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)، والإصدار 0.3.0 / versionCode 4.
+- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app)؛ نشر Vercel للالتزام الحالي Ready.
+- **إدارة التقييمات:** أُدمجت في PR #17 وأُغلق Issue #14. التعريفات والنتائج ورمز PIN محلية في المتصفح، ولا توجد مزامنة سحابية.
+- **سجل العمل:** لا توجد Pull Requests أو Issues مفتوحة في المستودع حالياً.
 
 ### مسارات التعلم والكتب
 
@@ -32,16 +35,17 @@
 
 ## أحدث نسخة Android متاحة للاختبار
 
-- **الإصدار المتاح:** `0.2.0` — `versionCode 3`، مبني من أحدث مصدر متحقق في `main` بالالتزام `c1a1a7f`.
-- **حالة الإصدار:** تم تحديث GitHub Preview Release بعد نجاح Android CI واختبارات API 35 على المحاكي.
-- نوع الحزمة: **Debug Preview** للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
-- حجم APK: نحو 63.7 MB.
-- [تنزيل APK — v0.2.0 Preview 1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.2.0-preview.1/Ali-Aboudy-Scholar-0.2.0-preview.1.apk).
-- [ملف SHA-256 للتحقق من سلامة APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.2.0-preview.1/Ali-Aboudy-Scholar-0.2.0-preview.1.apk.sha256).
-- [GitHub Preview Release](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/tag/v0.2.0-preview.1).
-- [سجل نشر الإصدار #46285156203](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46285156203).
+- **الإصدار:** 0.3.0 — versionCode 4.
+- **Application ID:** com.asimalimikial.aas2.
+- **نوع الحزمة:** Debug Preview للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
+- **الحجم:** 63,798,539 bytes (نحو 60.8 MiB).
+- **[تنزيل APK v0.3.0](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)**.
+- **SHA-256:** `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`.
+- **[ملف checksum](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/SHA256SUMS.txt)**.
+- **[سجل بناء وتسليم APK #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)**.
+- **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)**.
 
-**تنبيه الإصدار:** هذا إصدار تجريبي Debug وليس Production-signed. نجاح CI واختبارات المحاكي لا يغني عن اختبار التثبيت والتشغيل على هاتف Android فعلي قبل اعتماد إصدار إنتاجي. إعدادات التوقيع وPackage ID والصلاحيات ومخططات Room لم تتغير ضمن هذه الإصلاحات.
+**تنبيه:** هذه نسخة Debug وليست Production-signed. نجاح CI والمحاكي لا يغني عن اختبار التثبيت والصوت والصور وForce Stop على هاتف Android فعلي قبل اعتماد إصدار إنتاجي. لم تتغير مفاتيح التوقيع أو Package ID.
 
 ## طريقة عمل التطبيق
 
@@ -51,8 +55,12 @@
 - حزم محتوى JSON ذات إصدارات، مع التحقق من سلامة المحتوى والوسائط.
 - فصل بيانات علي عن عبودي، بما في ذلك المحاولات والتقدم.
 - محاولتان للإجابة عن السؤال؛ وبعد المحاولة الثانية الخاطئة تظهر الإجابة الصحيحة.
-- لوحة ولي الأمر تعرض مؤشرات كل طفل بصورة مستقلة.
+- لوحة ولي الأمر تعرض التقدم والمراجعات، وبداخلها Error Notebook للأخطاء التي تحتاج مراجعة.
+- Learning Coach يرتب التوصيات: الأخطاء المتكررة، المراجعات المستحقة، ثم المهارات الجديدة.
+- Learning Studio يضم Phonics Studio وWord Collector وأوضاع Sound Safari وWord Builder وNumber Trail.
+- الصوت الإنجليزي Offline: 2,976 ملف OGG تغطي 496 نشاطاً بسرعة 70%.
 - المحتوى التعليمي والوسائط أصلية أو مرخصة؛ لا تُنسخ صفحات الكتب أو نصوصها أو رسومها المحمية.
+- بيانات التقييمات المخصصة محلية في المتصفح، منفصلة عن دقة التدريب والإتقان، ولا تتم مزامنتها بين الأجهزة.
 
 ## البنية التقنية
 
