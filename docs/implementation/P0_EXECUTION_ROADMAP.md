@@ -104,3 +104,14 @@
 - PR #16 ما زال Draft وغير مدمج. لا توجد review threads أو submitted reviews؛ تعليق PR الوحيد Vercel bot ويؤكد Ready للمعاينة.
 - اختبار force-stop/process-death على هاتف فعلي ومراجعة UX المرئية لا يمكن إثباتهما من GitHub Actions. كما أن Phonics Studio/audio Offline وتوسعة Parent Dashboard وError Notebook وWord Collector وLearning Coach ما زالت أعمالاً غير منفذة بالكامل، وليست بوابات مكتملة.
 - لا يوجد APK Release جديد من هذا الفرع؛ Android CI الحالي للتحقق ولا ينشر APK artifacts. لا يجوز اعتبار Debug APK إصدار توزيع.
+
+
+## تدقيق حالة الوحدات والوسائط — 1 ديسمبر 2026
+
+- اختبار Android CI الجديد على commit `c7d0d71`، بما فيه `UserPreferencesCheckpointTest`، اجتاز جميع خطوات JVM وAndroid API 35 emulator في run [46526682064](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46526682064).
+- Content Validation على commit التوثيق `c8c32bb` نجح في run [46527750515](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46527750515). Android CI على `c8c32bb` في run [46527750585](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46527750585) اجتاز JVM tests وDebug/Instrumentation compilation وRoom schema وSHA-256؛ اختبار emulator كان قيد التنفيذ عند تسجيل هذه الملاحظة.
+- **Parent Dashboard منفذ جزئياً بالفعل** في `ParentDashboardScreen.kt`: ملخص المحاولات والدقة، الأنشطة والدروس التي بدأها الطفل، review queue، وتقدم المهارات/مستوى الإتقان. المطلوب تحسين UX والتفاصيل، لا إنشاء الشاشة من الصفر.
+- **Offline audio للأنشطة الإنجليزية منفذ ومربوط**: `OfflineAudioController.kt` + `ActivityRenderer.kt`. يوجد 2,976 ملف OGG (47,339,154 bytes)، وتغطي manifest جميع 496 نشاطاً إنجليزياً بمراجع prompt و3 options وcorrect/incorrect feedback؛ كل المراجع موجودة ومطابقة. Content Validation يفحص الملفات والأحجام وSHA-256 والنصوص والسرعة 0.70. توجد 4 أنشطة عربية في KG2 و6 في Grade 2 بلا audio، وهي خارج English activity flow.
+- **Phonics Studio كشاشة/وحدة مستقلة غير منفذة**؛ `GraphemeCoverageAnalyzer` أداة تحقق بيانات وليست تجربة Phonics.
+- **Error Notebook وWord Collector وLearning Coach** لا توجد لها شاشات مستقلة حالياً؛ تبقى ميزات مفتوحة. الألعاب Sound Safari/Word Builder/Number Trail تحتاج كذلك بناءً منفصلاً.
+- اختبار force-stop/process-death على هاتف فعلي والمراجعة البصرية لا يمكن إغلاقهما من CI emulator وحده.

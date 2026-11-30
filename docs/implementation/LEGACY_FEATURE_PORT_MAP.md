@@ -107,3 +107,14 @@
 - حالة السؤال الجاري: منفذة في PR #16 واجتازت CI على commit `49182c6`.
 - Durable lesson/session checkpoint: مواصفة محددة، التنفيذ والاختبارات ما زالت مفتوحة.
 - Phonics Studio: مواصفة نقل جاهزة؛ لم يتم استيراد محتوى أو أصول بعد.
+
+
+## تصحيح الحالة الحالية — 1 ديسمبر 2026
+
+هذا التحديث يحل محل أي وصف سابق في الجدول أعلاه يتعارض مع حالة التنفيذ الحالية:
+
+- Durable lesson/session checkpoint أُضيف في PR #16 عبر DataStore بمفتاح منفصل لكل متعلم، مع تحقق من pack/version والقائمة canonical والترتيب والمؤشر. اختبار Android instrumentation يثبت القراءة عبر instance جديدة وعزل الطفلين، وقد اجتاز Android CI run [46526682064](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46526682064) على API 35 emulator. هذا لا يساوي اختبار force-stop/process-death على هاتف فعلي.
+- Parent Dashboard موجودة في `ParentDashboardScreen.kt` وتعرض summary وreview queue وتقدم المهارات؛ المطلوب توسيعها ومراجعة UX.
+- Offline audio العام موجود ومربوط بالـ renderer؛ 2,976 ملف OGG تغطي 496 نشاطاً إنجليزياً في prompt/options/correct feedback/incorrect feedback، وتتحقق Content Validation من سلامة الملفات والمراجع. لا تخلط ذلك بوجود Phonics Studio مستقلة.
+- Phonics Studio المستقلة، Error Notebook، Word Collector، Learning Coach والألعاب المنقولة ما زالت غير مكتملة/غير موجودة كواجهات مستقلة.
+- لا يتم اعتبار الاختبار اليدوي على هاتف فعلي منجزاً بناءً على emulator CI.
