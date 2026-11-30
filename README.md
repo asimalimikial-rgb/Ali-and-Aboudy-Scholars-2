@@ -10,7 +10,7 @@
 
 - **الفرع الأساسي:** main، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
 - **الدمج:** PR [#16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) لميزات محرك التعلم وLearning Studio، وPR [#17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) لإدارة التقييمات بواسطة ولي الأمر، كلاهما مدمج.
-- **آخر التزام توثيقي على main:** [c00a838](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c00a838e7c02842afecc6565a5e3f0e74359457b)؛ كود التطبيق الذي بُني في الإصدار اجتاز CI على dafa2ea.
+- **مصدر الكود المعتمد:** main بعد دمج PR #16 و#17؛ إصدار Android v0.3.0 بُني من commit dafa2ea الذي اجتاز Android CI.
 - **Android CI:** نجح [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)، بما في ذلك JVM tests وتجميع التطبيق وملفات Android Test وفحوص Room وSHA-256 واختبارات API 35 على المحاكي.
 - **Content Validation:** نجح [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) على الالتزام الرئيسي الحالي.
 - **APK Debug:** نجح بناء وتسليم [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)، والإصدار 0.3.0 / versionCode 4.
