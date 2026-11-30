@@ -58,3 +58,17 @@
 - أضيف `PhonicsCoverageAnalyzer.kt` واختباراته: فحص segmentation صريح للكلمات مع graphemes التي سبق تدريسها، دون تخمين pronunciation أو إدخال محتوى خارجي.
 - أضيف `PORTING_LEDGER.md` لتوثيق المصدر، والميزة، وطبقة AAS2 المستهدفة، وطريقة التكييف، والقيود القانونية.
 - هذه التغييرات على الفرع فقط. CI الجديد مطلوب قبل اعتبارها validated؛ PR #16 يبقى Draft ولا merge حتى انتهاء المراجعة.
+
+
+## تصحيح الحالة والتحقق — 30 نوفمبر 2026
+
+هذا القسم الأحدث supersedes أي وصف سابق متعارض في هذه الخطة:
+
+- PR #16 الحالي مفتوح كـ Draft على الفرع `feat/learning-engine-and-source-adoption`، والرأس الذي جرى التحقق منه هو `a6c5af962771317f271d2824b7a24ec15fafeaac`.
+- Android CI run [46442432150](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46442432150) اكتمل بنجاح. جميع خطوات JVM unit tests، وتجميع Debug APK وInstrumentation APK، وRoom schema verification، وAndroid API 35 emulator instrumentation tests كانت `completed/success`.
+- Content validation run [46442432444](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46442432444) اكتمل بنجاح، بما في ذلك catalog/media validation، وcatalog-to-pack diagnostic، وbook coverage، وJavaScript syntax، وweb book-to-lesson mapping.
+- Vercel status على الرأس الحالي Success، ومعاينة الفرع Ready: https://aas2-web-git-feat-learning-engine-and-source-adoption-mikial.vercel.app
+- لا توجد inline review threads أو submitted PR reviews في الفحص الحالي. تعليق PR الوحيد المرئي هو تعليق Vercel bot الخاص بالمعاينة، وليس فشلاً برمجياً.
+- وصف PR السابق الذي يقول إن اختبارات المحاكي ما زالت قيد التشغيل أصبح قديماً؛ يجب تحديثه ليعكس نجاح run أعلاه.
+- لا تزال اختبارات process-death/force-stop على جهاز فعلي، ومراجعة UX المرئية، واستكمال Phonics Studio والصوت Offline، وتوسعة Parent Dashboard وError Notebook وWord Collector وLearning Coach، ومعايرة فواصل المراجعة تربوياً، بوابات مستقلة لم تُثبت بعد.
+- لا يوجد APK Release نهائي ولا دمج إلى main في هذه المرحلة. نجاح Debug APK compilation لا يساوي إصداراً موقعاً ومختبراً للتوزيع.
