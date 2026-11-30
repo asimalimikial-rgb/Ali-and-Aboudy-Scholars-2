@@ -129,3 +129,13 @@
 - **Sound Safari / Word Builder / Number Trail:** أوضاع لعب قصيرة تستخدم بنك الأسئلة المعتمد وسجل المحاولات الأصلي؛ لا تُنشئ distractors عشوائية.
 - **Offline audio:** يعاد استخدام الصوت المحلي الموثق للأنشطة الإنجليزية؛ لم تُنسخ أصوات Phonicademy أو التطبيق القديم.
 - هذه الميزات موجودة في PR #16 على الفرع feat/learning-engine-and-source-adoption. لا يعتبر Android CI مكتملًا حتى ينجح rerun بعد إصلاح Compose timeout. لا يُساوى emulator QA باختبار الهاتف الفعلي.
+
+
+## حالة الإغلاق النهائية — 1 ديسمبر 2026
+
+- Durable session checkpoint، Learning Coach، Phonics Studio، Word Collector، Sound Safari، Word Builder، Number Trail، Error Notebook وOffline audio كلها مدمجة في main عبر PR #16.
+- Android CI run 46535280450 على commit 6009467 نجح بجميع الاختبارات، بما فيها 7/7 اختبارات API 35 emulator. Main CI run 46535970165 نجح كذلك.
+- Parent assessment manager دُمج في PR #17 بعد Content Validation run 46536168053، وIssue #14 مغلق.
+- PR #16 و#17 مدمجان؛ PR #1 و#7 و#8 و#15 مغلقة مع حفظ الفروع التاريخية. لا توجد PRs أو Issues مفتوحة.
+- Debug APK v0.3.0 / versionCode 4 منشور في GitHub pre-release v0.3.0-preview.1؛ هذا Debug Preview وليس production-signed.
+- الاختبارات على هاتف فعلي (Force Stop/process-death، سماع جميع الأصوات، ومراجعة UX/visual) تظل اختبار قبول ميدانياً لا يستطيع GitHub emulator إثباته.

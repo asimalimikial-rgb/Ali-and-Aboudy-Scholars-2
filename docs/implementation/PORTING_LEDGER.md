@@ -70,3 +70,14 @@
 - Android CI على commit 4b5b599 نجح في JVM tests والتجميع وفحوص Room/SHA، لكن PersonalBookShelfFlowTest أخفق بمهلة Compose. نُقل زر Learning Studio إلى ما بعد قائمة المجالات، وأضيف وصف تشخيصي للاختبار، ويعاد تشغيل CI. لا تُعلن النتيجة نهائية قبل نجاح rerun.
 - اختبار إضافي للتحقق من استمرار Word Collector وعزل المتعلمين أضيف إلى instrumentation.
 - لم تُضف Room migration أو dependency جديدة أو محتوى/أسئلة أو أصول خارجية.
+
+
+## إغلاق سجل النقل — 1 ديسمبر 2026
+
+- Learning Coach وLearning Studio وPhonics Studio وWord Collector وSound Safari وWord Builder وNumber Trail وError Notebook نُفذت في PR #16 ودُمجت إلى main.
+- Android CI run 46535280450 نجح بالكامل على commit 6009467، بما في ذلك اختبار واجهة PersonalBookShelfFlowTest بعد نقل زر Learning Studio إلى ما بعد Switch learner، واختبار استمرار كلمات Word Collector وعزلها لكل طفل.
+- Android CI على main run 46535970165 نجح؛ Content Validation run 46536423969 نجح.
+- Parent assessment manager دُمج في PR #17، ونجح Content Validation run 46536168053. النتائج مستقلة عن practice progress وتخزن محلياً في المتصفح.
+- APK v0.3.0 / versionCode 4 نُشر في GitHub pre-release tag v0.3.0-preview.1 عبر run 46536727942. APK Debug وليس production-signed.
+- لا توجد PRs أو Issues مفتوحة. الفروع التاريخية محفوظة.
+- الحدود الوحيدة غير القابلة للتحقق سحابياً: اختبار الهاتف الفعلي، ومعايرة فواصل المراجعة تربوياً. لا تُعلن هذه الخطوات مكتملة دون دليل.

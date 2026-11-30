@@ -11,7 +11,7 @@
 - تُستعاد الإجابة الصحيحة أو الخاطئة والتغذية الراجعة وعدد الأخطاء المتتالية بعد إعادة إنشاء Compose/process.
 - أُضيفت اختبارات لعزل الطفلين والـ pack version واستعادة المحاولة الأولى والنجاح والخطأ النهائي.
 - لا توجد Room migration؛ يعتمد الحل على أعمدة snapshot الموجودة في schema v2.
-- لا يزال حفظ موضع الدرس/ترتيب النشاط الكامل (lesson-level cursor) عملاً لاحقاً؛ هذه الخطوة تستعيد حالة السؤال الجاري فقط.
+- أُغلق حفظ موضع الدرس وترتيب النشاط الكامل عبر DataStore checkpoint مستقل لكل learner، مع تحقق pack/version والمسار وقائمة النشاط canonical وترتيبها والمؤشر الحالي. اختبار Android instrumentation وJVM يثبتان الاستعادة والعزل؛ اختبار Force Stop على هاتف فعلي يبقى قبولاً يدوياً.
 - الحفاظ على سياسة المحاولتين.
 
 ### P0-B — مواءمة كتالوج الكتب
@@ -139,3 +139,16 @@
 - Phonics Studio الحالية واجهة تدريب لأنشطة الصوتيات الموجودة، وليست بعد sound chart شاملًا يحوي IPA لكل grapheme. لا يوجد مصدر موثوق كامل للـ IPA/phoneme inventory داخل packs الحالية، لذلك لا نختلقه.
 - ألعاب AAS2 الثلاثة أوضاع quiz قصيرة على الأنشطة المعتمدة؛ لا تنقل رسومات أو بيانات ألعاب التطبيق السابق ولا تولّد ألغازاً جديدة.
 - لا يمكن إثبات Force Stop/process-death أو مظهر التطبيق على الهاتف الأسري من GitHub emulator وحده.
+
+
+## إغلاق التنفيذ والدمج والإصدار — 1 ديسمبر 2026
+
+- PR #16 دُمج إلى main بعد نجاح Android CI run 46535280450 (7/7 API 35 emulator tests) وContent Validation run 46535280308.
+- PR #17 لإدارة التقييمات الأبوية دُمج إلى main بعد نجاح Content Validation run 46536168053؛ وأُغلق Issue #14.
+- أُغلقت PRs التاريخية #1 و#7 و#8 و#15 بعد حفظ الفروع؛ #15 استُبدل بالنسخة المعاد تأسيسها في PR #17. لا توجد PRs أو Issues مفتوحة.
+- Android CI على main commit dafa2ea نجح في run 46535970165؛ Content Validation على main commit c3e8674 نجح في run 46536423969.
+- Build and deliver APK run 46535970163 نجح وأنشأ APK version 0.3.0 / versionCode 4.
+- Debug Preview release run 46536727942 نجح ونشر tag v0.3.0-preview.1 مع APK وSHA-256.
+- README العربي والإنجليزي حُدثا بروابط الإصدار والـ checksum.
+- آخر commit للـ README على main: c00a838e7c02842afecc6565a5e3f0e74359457b.
+- لا يزال اختبار Force Stop/process-death والسماع/المظهر على هاتف Android فعلي خارج قدرة GitHub emulator. لا توجد production signing credentials، لذلك الإصدار المنشور Debug Preview وليس Production-signed.

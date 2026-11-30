@@ -12,7 +12,7 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 - **Canonical branch:** main. Android app, web companion and content share this source of truth.
 - **Merged Android learning work:** [PR #16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) — durable learner-scoped checkpoints, spaced review, review-first Learning Coach, Learning Studio, Word Collector, quiz game modes and Error Notebook.
 - **Merged web assessment work:** [PR #17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) — parent-gated assessment authoring, preview, editing, duplicate/archive/restore, learner/book/unit/lesson/skill scoping, and separate assessment results.
-- **Current main commit:** [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
+- **Current main README commit:** [c00a838](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c00a838e7c02842afecc6565a5e3f0e74359457b); the Android APK was built from CI-validated app commit dafa2ea.
 - **Android CI:** [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165) passed JVM tests, Debug/AndroidTest compilation, Room schema, SHA-256 and API 35 emulator instrumentation.
 - **Content Validation:** [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) passed on current main.
 - **Debug APK delivery:** [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163) succeeded. App version 0.3.0, versionCode 4.
@@ -73,7 +73,7 @@ Active product-development phase. `main` is the canonical branch and contains th
 
 ### Latest Android preview build — 1 December 2026
 
-- **Canonical source:** main, commit [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
+- **Current repository head:** main, commit [c00a838](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c00a838e7c02842afecc6565a5e3f0e74359457b). The APK was built from Android CI-validated commit [dafa2ea](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/dafa2ea46ead339e0b419621708e57695541b231); later merged changes are web/documentation only and do not change the APK.
 - **App version:** 0.3.0 (versionCode 4); application ID: com.asimalimikial.aas2.
 - **[Download v0.3.0 Preview APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk)**.
 - **APK size:** 63,798,540 bytes.

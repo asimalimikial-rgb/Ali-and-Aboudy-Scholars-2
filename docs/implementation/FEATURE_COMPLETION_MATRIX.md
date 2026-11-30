@@ -14,7 +14,7 @@
 | Parent Dashboard | محاولات ودقة وأنشطة ودروس ومهارات ومراجعات | Error Notebook أضيفت |
 | Error Notebook | قائمة الأخطاء unresolved، آخر خطأ، عدد المحاولات، الإجابة الصحيحة | مبنية على Room ReviewQueue |
 | Phonics Studio | اختيار أنشطة الصوتيات ذات الوسوم الصريحة | لا IPA chart شامل ولا تخمين للنطق |
-| Word Collector | جمع الإجابات الصحيحة من كلمة واحدة وتخزينها محلياً | DataStore لكل متعلم؛ Android persistence test مضاف |
+| Word Collector | جمع الإجابات الصحيحة من كلمة واحدة وتخزينها محلياً | DataStore لكل متعلم؛ Android instrumentation persistence/isolation test passed في run 46535280450 |
 | Sound Safari | وضع لعب على أنشطة الصوتيات المعتمدة | يستخدم ActivitySession |
 | Word Builder | وضع لعب على أنشطة English/Literacy | يستخدم ActivitySession |
 | Number Trail | وضع لعب على أنشطة Mathematics/Numeracy | يستخدم ActivitySession |
@@ -26,10 +26,10 @@
 
 ## ضوابط قبول الإصدار
 
-- Android CI: يجب أن تنجح JVM tests وتجميع Debug/AndroidTest وفحوص Room/SHA واختبارات API 35 emulator.
-- Content Validation: يجب أن ينجح على نفس commit.
-- Vercel Preview: Ready للـ commit نفسه.
-- لا merge قبل مراجعة PR diff والتعليقات.
+- Android CI: passed في run 46535280450 على commit 6009467، وrun 46535970165 على main commit dafa2ea.
+- Content Validation: passed في run 46535280308 و46536423969؛ validator الخاص بإدارة التقييمات passed في run 46536168053.
+- Vercel: Ready للـ main commit c3e8674؛ توثيق README-only commit c00a838 بانتظار نشر Vercel.
+- PR #16 و#17 مدمجان بعد مراجعة diff والتعليقات؛ لا توجد PRs أو Issues مفتوحة.
 - Debug Preview ليس production-signed.
 - لا يُدعى اختبار الهاتف الفعلي أو جودة السماع/الصور أو Force Stop ما لم يُجرَ على الهاتف المستهدف.
 
@@ -45,3 +45,13 @@
 
 1. اختبار تثبيت وتشغيل الصوت والصور وForce Stop/process-death على هاتف Android فعلي يتطلب الجهاز المستهدف بيد المستخدم.
 2. Production-signed APK يتطلب قراراً ومواد توقيع إنتاجية معتمدة؛ لم أغير أو أطلب أو أستخرج مفاتيح التوقيع. يمكن نشر Debug Preview بعد CI، ولا يجوز وصفه بأنه production release.
+
+
+## حالة الإصدار المنشور
+
+- PR #16 و#17 مدمجان إلى main.
+- آخر README commit: c00a838e7c02842afecc6565a5e3f0e74359457b.
+- Android CI run 46535970165 وContent Validation run 46536423969 ناجحان.
+- GitHub pre-release v0.3.0-preview.1 منشور عبر workflow run 46536727942، ويحتوي APK وSHA-256.
+- لا توجد Pull Requests أو Issues مفتوحة.
+- لا يزال اختبار الهاتف الفعلي ومتطلبات production signing خارج نطاق CI السحابي.
