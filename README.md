@@ -39,9 +39,10 @@
 - **Application ID:** com.asimalimikial.aas2.
 - **نوع الحزمة:** Debug Preview للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
 - **الحجم:** 63,798,539 bytes (نحو 60.8 MiB).
-- **[تنزيل APK v0.3.0](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)**.
-- **SHA-256:** `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`.
-- **[ملف checksum](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/SHA256SUMS.txt)**.
+- **[تنزيل APK v0.3.0 — GitHub Release](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk)**.
+- **SHA-256:** `6b1f9af1f0002d7db7a0081ac31966d25976730adbd87e229475fbb6fd1b31d5`.
+- **[ملف checksum الرسمي](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk.sha256)**.
+- **[نسخة التسليم الاحتياطية](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)** (SHA-256: `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`).
 - **[سجل بناء وتسليم APK #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)**.
 - **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)**.
 

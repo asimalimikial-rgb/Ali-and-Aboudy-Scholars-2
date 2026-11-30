@@ -75,10 +75,11 @@ Active product-development phase. `main` is the canonical branch and contains th
 
 - **Canonical source:** main, commit [c3e8674](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/c3e8674d57897913c68c985fae8df888d4b18c3f).
 - **App version:** 0.3.0 (versionCode 4); application ID: com.asimalimikial.aas2.
-- **[Download Ali-Aboudy-Scholars-2-v0.3.0-debug.apk](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)**.
-- **APK size:** 63,798,539 bytes.
-- **SHA-256:** `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`.
-- **[Checksum file](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/SHA256SUMS.txt)**.
+- **[Download v0.3.0 Preview APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk)**.
+- **APK size:** 63,798,540 bytes.
+- **SHA-256:** `6b1f9af1f0002d7db7a0081ac31966d25976730adbd87e229475fbb6fd1b31d5`.
+- **[Official checksum file](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk.sha256)**.
+- **[Backup delivery APK](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)** (SHA-256: `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`).
 - **[APK delivery workflow #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)** · **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)** · **[Content Validation #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969)**.
 - This is an installable **debug preview for personal device testing**, not a production-signed release. Physical handset acceptance is still required before a production release.
 
