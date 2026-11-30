@@ -59,8 +59,11 @@ class ActivitySubmissionService(
         val restoredEvaluation = latest.selectedOptionId?.let { selectedOptionId ->
             runCatching {
                 val evaluated = ActivityEvaluator.evaluate(activity, selectedOptionId)
-                if (evaluated.isCorrect != latest.isCorrect) return@runCatching null
-                evaluated.copy(feedback = latest.feedbackText ?: evaluated.feedback)
+                if (evaluated.isCorrect == latest.isCorrect) {
+                    evaluated.copy(feedback = latest.feedbackText ?: evaluated.feedback)
+                } else {
+                    null
+                }
             }.getOrNull()
         }
 
