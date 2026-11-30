@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,9 +43,13 @@ import com.asimalimikial.aas2.content.ContentPackSelectionPolicy
 import com.asimalimikial.aas2.content.LessonDefinition
 import com.asimalimikial.aas2.content.UnitDefinition
 import com.asimalimikial.aas2.data.LearningAttemptDao
+import com.asimalimikial.aas2.data.LearningSessionCheckpoint
+import com.asimalimikial.aas2.data.UserPreferences
 import com.asimalimikial.aas2.learning.ActivitySubmissionService
 import com.asimalimikial.aas2.learning.GuidedTaskCompletionService
+import com.asimalimikial.aas2.learning.LearningSessionCheckpointPolicy
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 
 /** Loads the learner's offline pack and presents a subject → book → unit → lesson catalogue. */
 @Composable
@@ -61,6 +66,9 @@ fun LearningExperienceScreen(
     val packId = remember(learnerPathway) {
         ContentPackSelectionPolicy.packIdForPathway(learnerPathway)
     }
+    val context = LocalContext.current
+    val userPreferences = remember(context) { UserPreferences(context) }
+    var checkpointRestoreComplete by rememberSaveable(learnerId, packId) { mutableStateOf(false) }
     val attemptsFlow = remember(learnerId) { learningAttemptDao.observeForLearner(learnerId) }
     val attempts by attemptsFlow.collectAsState(initial = emptyList())
     var contentPack by remember(packId) { mutableStateOf<ContentPack?>(null) }
@@ -172,6 +180,120 @@ fun LearningExperienceScreen(
     }
     val selectedActivityPosition = selectedActivitySequence.indexOfFirst {
         it.activityId == selectedActivityId
+    }
+
+    LaunchedEffect(loadedPack, learnerId, packId, initialDomain) {
+        val pack = loadedPack ?: return@LaunchedEffect
+        if (checkpointRestoreComplete) return@LaunchedEffect
+        if (initialDomain != null) {
+            checkpointRestoreComplete = true
+            return@LaunchedEffect
+        }
+
+        val saved = userPreferences.learningSessionCheckpoint(learnerId).first()
+        if (saved != null) {
+            val savedUnit = saved.unitId?.let { id -> pack.units.singleOrNull { it.unitId == id } }
+            val savedLesson = saved.lessonId?.let { id -> pack.lessons.singleOrNull { it.lessonId == id } }
+            val pathIsValid =
+                (saved.bookId == null || pack.books.any { it.bookId == saved.bookId }) &&
+                (saved.unitId == null || (savedUnit != null && savedUnit.bookId == saved.bookId)) &&
+                (saved.lessonId == null || (savedLesson != null && savedLesson.unitId == saved.unitId)) &&
+                (saved.guidedTaskId == null || pack.guidedTasks.any {
+                    it.activityId == saved.guidedTaskId &&
+                        (saved.bookId == null || it.bookId == saved.bookId) &&
+                        (saved.unitId == null || it.unitId == saved.unitId) &&
+                        (saved.lessonId == null || it.lessonId == saved.lessonId)
+                })
+            val savedBook = saved.bookId?.let { id -> pack.books.singleOrNull { it.bookId == id } }
+            val domainMatchesBook = savedBook == null || saved.selectedDomain == null ||
+                ContentPackSelectionPolicy.subjectForDomain(savedBook.subject, learnerPathway) == saved.selectedDomain
+            val savedActivityQueue = if (saved.lessonId != null) {
+                ContentPackSelectionPolicy.englishActivities(pack)
+                    .filter { it.lessonId == saved.lessonId }
+                    .map { it.activityId }
+            } else {
+                val savedDomain = saved.selectedDomain
+                if (savedDomain == null) emptyList() else {
+                    val savedSkills = pack.skills.associateBy { it.skillId }
+                    ContentPackSelectionPolicy.englishActivities(pack)
+                        .filter { activity ->
+                            val domain = savedSkills[activity.skillId]?.domain ?: "General practice"
+                            ContentPackSelectionPolicy.subjectForDomain(domain, learnerPathway) == savedDomain
+                        }
+                        .filter { it.bookId == null }
+                        .map { it.activityId }
+                }
+            }
+            val cursorIsValid = pathIsValid && domainMatchesBook &&
+                LearningSessionCheckpointPolicy.isRestorable(
+                    checkpoint = saved,
+                    learnerId = learnerId,
+                    contentPackId = pack.packId,
+                    contentPackVersion = pack.version,
+                    availableActivityIds = pack.activities.map { it.activityId }.toSet(),
+                    expectedActivityIds = savedActivityQueue
+                )
+
+            if (cursorIsValid) {
+                selectedDomain = saved.selectedDomain
+                selectedBookId = saved.bookId
+                selectedUnitId = saved.unitId
+                selectedLessonId = saved.lessonId
+                selectedActivityId = saved.currentActivityId
+                selectedGuidedTaskId = saved.guidedTaskId
+            } else {
+                // Invalidate only the navigation checkpoint; Room attempts and learner progress remain intact.
+                userPreferences.clearLearningSessionCheckpoint(learnerId)
+            }
+        }
+        checkpointRestoreComplete = true
+    }
+
+    LaunchedEffect(
+        loadedPack,
+        learnerId,
+        checkpointRestoreComplete,
+        selectedDomain,
+        selectedBookId,
+        selectedUnitId,
+        selectedLessonId,
+        selectedActivityId,
+        selectedGuidedTaskId,
+        selectedActivitySequence
+    ) {
+        val pack = loadedPack ?: return@LaunchedEffect
+        if (!checkpointRestoreComplete) return@LaunchedEffect
+        // Preserve the last active lesson checkpoint while the learner browses back to higher catalogue levels.
+        if (selectedLessonId == null && selectedActivityId == null && selectedGuidedTaskId == null) {
+            return@LaunchedEffect
+        }
+
+        val activityIds = selectedActivitySequence.map { it.activityId }
+        val activityIndex = selectedActivityId?.let { activityIds.indexOf(it) } ?: -1
+        if (selectedActivityId != null && activityIndex < 0) return@LaunchedEffect
+
+        try {
+            userPreferences.saveLearningSessionCheckpoint(
+                LearningSessionCheckpoint(
+                    learnerId = learnerId,
+                    contentPackId = pack.packId,
+                    contentPackVersion = pack.version,
+                    selectedDomain = selectedDomain,
+                    bookId = selectedBookId,
+                    unitId = selectedUnitId,
+                    lessonId = selectedLessonId,
+                    activityIds = activityIds,
+                    currentActivityId = selectedActivityId,
+                    currentActivityIndex = activityIndex,
+                    guidedTaskId = selectedGuidedTaskId,
+                    updatedAtEpochMillis = System.currentTimeMillis()
+                )
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Learning progress remains in Room; checkpoint failure must not interrupt the activity.
+        }
     }
 
     fun navigateBack() {

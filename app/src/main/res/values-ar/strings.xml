@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">علي وعبودي Scholar</string>
+    <string name="app_title">علي وعبودي Scholars</string>
     <string name="choose_learner">اختر المتعلم</string>
     <string name="learner_separation_note">لكل طفل ملف تعلّم وسجل إنجازات مستقل.</string>
     <string name="preparing_profiles">جارٍ تجهيز ملفات المتعلمين…</string>
@@ -134,4 +134,27 @@
     <string name="guided_task_saving">جارٍ الحفظ…</string>
     <string name="guided_task_save_error">تعذر حفظ النشاط الإرشادي. حاول مرة أخرى.</string>
     <string name="parent_guided_tasks_completed">الأنشطة الإرشادية المكتملة: %1$d / %2$d</string>
+
+    <string name="learning_studio_open">افتح استوديو التعلّم</string>
+    <string name="learning_studio_title">استوديو التعلّم</string>
+    <string name="learning_studio_description">تدرّب على الأصوات، واجمع كلمات جديدة، والعب ألعاباً تعليمية.</string>
+    <string name="learning_studio_phonics">استوديو الصوتيات</string>
+    <string name="learning_studio_words">جامع الكلمات</string>
+    <string name="learning_studio_games">الألعاب التعليمية</string>
+    <string name="learning_studio_back">العودة إلى مساحة التعلّم</string>
+    <string name="learning_studio_empty_phonics">لا توجد حالياً أنشطة صوتيات محددة بوضوح في هذه الحزمة.</string>
+    <string name="learning_studio_empty_games">لا توجد أنشطة متاحة لهذه اللعبة في حزمة التعلّم الحالية.</string>
+    <string name="learning_studio_choose_activity">اختر بطاقة تدريب</string>
+    <string name="learning_studio_choose_game">اختر لعبة</string>
+    <string name="learning_studio_sound_safari">رحلة الأصوات</string>
+    <string name="learning_studio_word_builder">بنّاء الكلمات</string>
+    <string name="learning_studio_number_trail">مسار الأرقام</string>
+    <string name="learning_studio_collected_count">الكلمات المجموعة: %1$d</string>
+    <string name="learning_studio_collect_word">اجمع</string>
+    <string name="learning_studio_remove_word">تم الجمع ✓</string>
+    <string name="learning_studio_no_words">لا توجد حالياً إجابات إنجليزية من كلمة واحدة لجمعها.</string>
+    <string name="learning_studio_saved_words">مجموعة كلماتك</string>
+    <string name="parent_error_notebook_title">دفتر الأخطاء · للمراجعة (%1$d)</string>
+    <string name="parent_error_notebook_your_answer">آخر إجابة خاطئة: %1$s</string>
+    <string name="parent_error_notebook_attempts">عدد المحاولات الخاطئة المسجلة: %1$d</string>
 </resources>

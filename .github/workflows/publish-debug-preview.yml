@@ -42,38 +42,53 @@ jobs:
       - name: Build installable debug APK
         run: gradle :app:assembleDebug
 
+      - name: Read app version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          VERSION_CODE="$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -n 1)"
+          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION_NAME-preview.1" >> "$GITHUB_OUTPUT"
+          echo "apk_name=Ali-Aboudy-Scholars-$VERSION_NAME-preview.1.apk" >> "$GITHUB_OUTPUT"
+
       - name: Prepare preview APK and checksum
         shell: bash
+        env:
+          APK_NAME: ${{ steps.version.outputs.apk_name }}
         run: |
           set -euo pipefail
           SOURCE_APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$SOURCE_APK"
           mkdir -p release-assets
-          cp "$SOURCE_APK" "release-assets/Ali-Aboudy-Scholar-0.2.0-preview.1.apk"
+          cp "$SOURCE_APK" "release-assets/$APK_NAME"
           cd release-assets
-          sha256sum "Ali-Aboudy-Scholar-0.2.0-preview.1.apk" > "Ali-Aboudy-Scholar-0.2.0-preview.1.apk.sha256"
-          cat "Ali-Aboudy-Scholar-0.2.0-preview.1.apk.sha256" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$APK_NAME" > "$APK_NAME.sha256"
+          cat "$APK_NAME.sha256" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish installable debug preview
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0-preview.1
+          tag_name: ${{ steps.version.outputs.tag }}
           target_commitish: ${{ github.event.workflow_run.head_sha }}
-          name: Ali & Aboudy Scholar 0.2.0 Preview 1
+          name: Ali & Aboudy Scholars ${{ steps.version.outputs.version_name }} Preview 1
           prerelease: true
           draft: false
           make_latest: false
           overwrite_files: true
           generate_release_notes: false
           body: |
-            ## Ali & Aboudy Scholar 0.2.0 — Preview 1
+            ## Ali & Aboudy Scholars ${{ steps.version.outputs.version_name }} — Preview 1
 
             - Installable Android **debug APK** for personal device testing.
             - Source commit passed Android CI, including JVM tests, Debug and AndroidTest compilation, Room schema checks, and API 35 emulator instrumentation.
             - Application ID: com.asimalimikial.aas2.
-            - App version: 0.2.0 (versionCode 3).
+            - App version: ${{ steps.version.outputs.version_name }} (versionCode ${{ steps.version.outputs.version_code }}).
 
             **Important:** This is a debug preview, not a production-signed release. Production signing configuration is unchanged and no signing secrets are included.
           files: |
-            release-assets/Ali-Aboudy-Scholar-0.2.0-preview.1.apk
-            release-assets/Ali-Aboudy-Scholar-0.2.0-preview.1.apk.sha256
+            release-assets/${{ steps.version.outputs.apk_name }}
+            release-assets/${{ steps.version.outputs.apk_name }}.sha256

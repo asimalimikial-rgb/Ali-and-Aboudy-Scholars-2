@@ -8,6 +8,7 @@ on:
     paths:
       - "content/catalog/**"
       - "content/staging/**"
+      - "app/src/main/assets/content-packs/**"
       - "tools/content/**"
       - "docs/**"
       - ".github/workflows/content-validation.yml"
@@ -15,6 +16,7 @@ on:
     paths:
       - "content/catalog/**"
       - "content/staging/**"
+      - "app/src/main/assets/content-packs/**"
       - "tools/content/**"
       - "docs/**"
       - ".github/workflows/content-validation.yml"
@@ -37,6 +39,8 @@ jobs:
           node-version: "22"
       - name: Validate catalog, review patch and media checksums
         run: node tools/content/validate-staging-content.mjs
+      - name: Report catalog-to-content-pack alignment (diagnostic)
+        run: node tools/content/report-catalog-pack-alignment.mjs
       - name: Validate new book-completion draft sets
         run: |
           node tools/content/validate-kg2-book-coverage.mjs

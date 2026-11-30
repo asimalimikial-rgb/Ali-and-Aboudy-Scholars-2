@@ -164,6 +164,83 @@ class ActivitySubmissionServiceTest {
         assertEquals(listOf(false, true), attempts.savedAttempts.map { it.isCorrect })
     }
 
+    @Test
+    fun activitySessionRestoresLatestWrongAttemptAndRetryCount() = runBlocking<Unit> {
+        val attempts = RecordingLearningAttemptDao()
+        val service = ActivitySubmissionService(
+            learnerProfileDao = FakeLearnerProfileDao(listOf(LearnerProfileEntity("ali", "Ali", "KG2"))),
+            learningAttemptDao = attempts,
+            nowEpochMillis = { 4000L },
+            attemptIdFactory = { "wrong-" + (attempts.savedAttempts.size + 1) }
+        )
+        service.submit("ali", pack(), "count-1", "one")
+
+        val restored = service.restoreSessionState("ali", pack(), "count-1")
+
+        assertEquals(1, restored.incorrectAttempts)
+        assertFalse(restored.evaluation!!.isCorrect)
+        assertEquals("one", restored.evaluation.selectedOptionId)
+        assertEquals("Try again", restored.evaluation.feedback)
+    }
+
+    @Test
+    fun activitySessionRestoresSuccessfulAnswerAndClearsRetryCount() = runBlocking<Unit> {
+        val attempts = RecordingLearningAttemptDao()
+        val service = ActivitySubmissionService(
+            learnerProfileDao = FakeLearnerProfileDao(listOf(LearnerProfileEntity("ali", "Ali", "KG2"))),
+            learningAttemptDao = attempts,
+            nowEpochMillis = { 5000L },
+            attemptIdFactory = { "attempt-" + (attempts.savedAttempts.size + 1) }
+        )
+        service.submit("ali", pack(), "count-1", "one")
+        service.submit("ali", pack(), "count-1", "two")
+
+        val restored = service.restoreSessionState("ali", pack(), "count-1")
+
+        assertEquals(0, restored.incorrectAttempts)
+        assertTrue(restored.evaluation!!.isCorrect)
+        assertEquals("two", restored.evaluation.selectedOptionId)
+    }
+
+    @Test
+    fun activitySessionRestoreIsIsolatedByPackVersionAndLearner() = runBlocking<Unit> {
+        val attempts = RecordingLearningAttemptDao()
+        val service = ActivitySubmissionService(
+            learnerProfileDao = FakeLearnerProfileDao(
+                listOf(
+                    LearnerProfileEntity("ali", "Ali", "KG2"),
+                    LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+                )
+            ),
+            learningAttemptDao = attempts,
+            attemptIdFactory = { "attempt-" + (attempts.savedAttempts.size + 1) }
+        )
+        service.submit("aboudy", pack("GRADE_2"), "count-1", "one")
+
+        val restored = service.restoreSessionState("ali", pack(), "count-1")
+
+        assertEquals(0, restored.incorrectAttempts)
+        assertEquals(null, restored.evaluation)
+    }
+
+    @Test
+    fun activitySessionRestoresFinalIncorrectStateAfterTwoWrongAttempts() = runBlocking<Unit> {
+        val attempts = RecordingLearningAttemptDao()
+        val service = ActivitySubmissionService(
+            learnerProfileDao = FakeLearnerProfileDao(listOf(LearnerProfileEntity("ali", "Ali", "KG2"))),
+            learningAttemptDao = attempts,
+            attemptIdFactory = { "wrong-" + (attempts.savedAttempts.size + 1) }
+        )
+        service.submit("ali", pack(), "count-1", "one")
+        service.submit("ali", pack(), "count-1", "one")
+
+        val restored = service.restoreSessionState("ali", pack(), "count-1")
+
+        assertEquals(2, restored.incorrectAttempts)
+        assertFalse(restored.evaluation!!.isCorrect)
+        assertEquals("one", restored.evaluation.selectedOptionId)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun unknownLearnerCannotSubmit() = runBlocking<Unit> {
         val service = ActivitySubmissionService(

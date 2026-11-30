@@ -295,12 +295,30 @@ fun ParentDashboardScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                stringResource(R.string.parent_review_title, reviewActivities.size),
+                                stringResource(R.string.parent_error_notebook_title, reviewActivities.size),
                                 style = MaterialTheme.typography.titleLarge
                             )
                             reviewActivities.forEach { activity ->
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(activity.prompt, style = MaterialTheme.typography.titleMedium)
+                                    val relatedErrors = packAttempts.filter {
+                                        it.activityId == activity.activityId && it.isCorrect == false
+                                    }
+                                    val latestWrongAnswer = relatedErrors.lastOrNull()?.selectedOptionId?.let { selectedId ->
+                                        activity.options.firstOrNull { it.optionId == selectedId }?.text
+                                    }
+                                    latestWrongAnswer?.let { wrong ->
+                                        Text(
+                                            stringResource(R.string.parent_error_notebook_your_answer, wrong),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    }
+                                    Text(
+                                        stringResource(R.string.parent_error_notebook_attempts, relatedErrors.size),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                     val correctAnswer = activity.options.firstOrNull {
                                         it.optionId == activity.correctOptionId
                                     }?.text.orEmpty()
