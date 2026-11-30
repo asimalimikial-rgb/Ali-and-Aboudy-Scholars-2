@@ -93,3 +93,14 @@
 - هذا الاختبار الجديد لم يُتحقق منه بعد؛ ينتظر تشغيل Android CI على commit الذي أضافه.
 - لا يزال اختبار process death الحقيقي على جهاز مادي غير قابل للإثبات من CI emulator وحده، ويظل بوابة قبول يدوية قبل اعتماد الإصدار.
 - PR #16 يبقى Draft وغير مدمج حتى نجاح CI الجديد ومراجعة السلوك وتجربة الجهاز الفعلي. لا يُنشر APK Release من فرع التغيير.
+
+
+## تحقق نهائي لاختبار DataStore الجديد — 1 ديسمبر 2026
+
+- اكتمل Android CI run [46526682064](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46526682064) بنجاح على commit `c7d0d71`، وشمل JVM unit tests، وتجميع Debug وInstrumentation APK، وSHA-256، وفحص Room schema، واختبارات Android API 35 emulator. جميع الخطوات كانت completed/success، بما فيها `UserPreferencesCheckpointTest`.
+- الاختبار يثبت أن checkpoint يُقرأ بعد إنشاء instance جديدة من `UserPreferences`، وأن checkpoint الخاص بعلي لا يظهر لعبودي.
+- Content Validation run [46526703601](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46526703601) نجح على head التوثيقي الحالي `253a7b0`.
+- Android CI run [46526703841](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46526703841) أُلغي بسبب تداخل concurrency؛ لا يمثل فشل كود، لأن Android CI run 46526682064 اكتمل بنجاح على كود الاختبار نفسه. لم تتغير ملفات Android بعد ذلك، وكانت الإضافة اللاحقة توثيقية فقط.
+- PR #16 ما زال Draft وغير مدمج. لا توجد review threads أو submitted reviews؛ تعليق PR الوحيد Vercel bot ويؤكد Ready للمعاينة.
+- اختبار force-stop/process-death على هاتف فعلي ومراجعة UX المرئية لا يمكن إثباتهما من GitHub Actions. كما أن Phonics Studio/audio Offline وتوسعة Parent Dashboard وError Notebook وWord Collector وLearning Coach ما زالت أعمالاً غير منفذة بالكامل، وليست بوابات مكتملة.
+- لا يوجد APK Release جديد من هذا الفرع؛ Android CI الحالي للتحقق ولا ينشر APK artifacts. لا يجوز اعتبار Debug APK إصدار توزيع.
