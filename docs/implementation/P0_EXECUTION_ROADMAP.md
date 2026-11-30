@@ -82,3 +82,14 @@
 - أضيف اختبار JVM يرفض queue بترتيب مختلف أو عضوية مختلفة، ويقبل المطابقة الدقيقة.
 - التغييرات على الفرع فقط، ولا تمس بنك الأسئلة أو Room schema أو سياسة المحاولتين.
 - Android CI وContent Validation مطلوبان على أحدث commit بعد هذا الإصلاح قبل تسجيله Verified.
+
+
+## تحديث بوابات الاختبار بعد اكتمال CI — 1 ديسمبر 2026
+
+- Android CI run [46447642494](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46447642494) اكتمل الآن بنجاح كامل على commit `36b15e6`، بما في ذلك JVM tests وتجميع Debug وInstrumentation APK وفحص Room واختبارات Android API 35 emulator.
+- Content Validation run [46447642764](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46447642764) نجح على نفس commit.
+- لم يُعثر على أي review threads أو submitted reviews أو تعليقات فشل في PR #16؛ التعليق الوحيد هو Vercel bot ويؤكد نجاح المعاينة. قائمة artifacts في Android CI فارغة لأن هذا workflow مخصص للتحقق ولا ينشر APK.
+- أضيف اختبار Android instrumentation `UserPreferencesCheckpointTest` للتحقق من أن checkpoint يبقى قابلاً للقراءة عبر إنشاء instance جديدة من UserPreferences، وأن مفاتيح علي وعبودي مستقلة. الاختبار يكتب بيانات اختبار مؤقتة ويزيلها في finally.
+- هذا الاختبار الجديد لم يُتحقق منه بعد؛ ينتظر تشغيل Android CI على commit الذي أضافه.
+- لا يزال اختبار process death الحقيقي على جهاز مادي غير قابل للإثبات من CI emulator وحده، ويظل بوابة قبول يدوية قبل اعتماد الإصدار.
+- PR #16 يبقى Draft وغير مدمج حتى نجاح CI الجديد ومراجعة السلوك وتجربة الجهاز الفعلي. لا يُنشر APK Release من فرع التغيير.
