@@ -204,13 +204,35 @@ fun LearningExperienceScreen(
                         (saved.unitId == null || it.unitId == saved.unitId) &&
                         (saved.lessonId == null || it.lessonId == saved.lessonId)
                 })
-            val cursorIsValid = pathIsValid && LearningSessionCheckpointPolicy.isRestorable(
-                checkpoint = saved,
-                learnerId = learnerId,
-                contentPackId = pack.packId,
-                contentPackVersion = pack.version,
-                availableActivityIds = pack.activities.map { it.activityId }.toSet()
-            )
+            val savedBook = saved.bookId?.let { id -> pack.books.singleOrNull { it.bookId == id } }
+            val domainMatchesBook = savedBook == null || saved.selectedDomain == null ||
+                ContentPackSelectionPolicy.subjectForDomain(savedBook.subject, learnerPathway) == saved.selectedDomain
+            val savedActivityQueue = if (saved.lessonId != null) {
+                ContentPackSelectionPolicy.englishActivities(pack)
+                    .filter { it.lessonId == saved.lessonId }
+                    .map { it.activityId }
+            } else {
+                val savedDomain = saved.selectedDomain
+                if (savedDomain == null) emptyList() else {
+                    val savedSkills = pack.skills.associateBy { it.skillId }
+                    ContentPackSelectionPolicy.englishActivities(pack)
+                        .filter { activity ->
+                            val domain = savedSkills[activity.skillId]?.domain ?: "General practice"
+                            ContentPackSelectionPolicy.subjectForDomain(domain, learnerPathway) == savedDomain
+                        }
+                        .filter { it.bookId == null }
+                        .map { it.activityId }
+                }
+            }
+            val cursorIsValid = pathIsValid && domainMatchesBook &&
+                LearningSessionCheckpointPolicy.isRestorable(
+                    checkpoint = saved,
+                    learnerId = learnerId,
+                    contentPackId = pack.packId,
+                    contentPackVersion = pack.version,
+                    availableActivityIds = pack.activities.map { it.activityId }.toSet(),
+                    expectedActivityIds = savedActivityQueue
+                )
 
             if (cursorIsValid) {
                 selectedDomain = saved.selectedDomain
