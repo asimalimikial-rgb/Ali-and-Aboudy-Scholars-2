@@ -115,3 +115,27 @@
 - **Phonics Studio كشاشة/وحدة مستقلة غير منفذة**؛ `GraphemeCoverageAnalyzer` أداة تحقق بيانات وليست تجربة Phonics.
 - **Error Notebook وWord Collector وLearning Coach** لا توجد لها شاشات مستقلة حالياً؛ تبقى ميزات مفتوحة. الألعاب Sound Safari/Word Builder/Number Trail تحتاج كذلك بناءً منفصلاً.
 - اختبار force-stop/process-death على هاتف فعلي والمراجعة البصرية لا يمكن إغلاقهما من CI emulator وحده.
+
+
+## إغلاق مسارات الميزات البرمجية — 1 ديسمبر 2026
+
+- **Learning Coach:** واجهة التوصية الموجودة في الصفحة الرئيسية أصبحت تستخدم محرك LearningCoachRecommendationEngine؛ ترتيبها: أخطاء متكررة مرتين → مراجعة مستحقة → مهارة غير مجربة → أقل مهارة غير متقنة. المنطق deterministic ومفصول لكل learner.
+- **Learning Studio:** أضيفت شاشة مستقلة مرتبطة بالصفحة الرئيسية. تضم Phonics Studio وWord Collector وثلاثة أنماط ألعاب.
+- **Phonics Studio:** تعرض الأنشطة الإنجليزية ذات المهارات/النواتج الموسومة صراحةً بالصوتيات أو الأصوات أو القوافي أو blends أو vowels أو graphemes أو letters. لا تُخترع IPA أو phoneme mappings؛ وتستخدم ActivitySession وسياسة المحاولتين وسجل Room.
+- **Word Collector:** يستخرج الإجابات الصحيحة المكونة من كلمة إنجليزية واحدة من أنشطة English/Literacy المعتمدة. يحفظها DataStore محلياً بمفتاح منفصل لكل learner، مع إضافة/إزالة الكلمة.
+- **Sound Safari / Word Builder / Number Trail:** أوضاع لعب متسلسلة تستخدم أنشطة pack المعتمدة للصوتيات واللغة والرياضيات على التوالي؛ تسجل المحاولات في Room عبر ActivitySession ولا تولّد أسئلة أو distractors وقت التشغيل.
+- **Error Notebook:** لوحة ولي الأمر تعرض الأنشطة التي دخلت قائمة المراجعة بعد خطأين متتاليين، وآخر إجابة خاطئة وعدد الأخطاء والإجابة الصحيحة. القائمة unresolved فقط؛ تختفي عند إجابة صحيحة لاحقة وفق سياسة المراجعة.
+- **Parent Dashboard:** الشاشة الأصلية قائمة؛ أضيفت تفاصيل Error Notebook ولم يتم استبدال بنية التقدم الحالية.
+- **Offline audio:** 2,976 OGG، 47,339,154 bytes، تغطي 496 نشاطاً إنجليزياً prompt/options/correct/incorrect. لا يُضاف صوت خارجي أو خدمة شبكة.
+
+### التحقق بعد إضافة Learning Studio
+
+- Android CI run [46532882233](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46532882233): JVM tests وتجميع Debug/AndroidTest وفحوص SHA-256 وRoom schema نجحت؛ اختبار واجهة PersonalBookShelfFlowTest أخفق بمهلة Compose عند ظهور مجالات التعلم. التحقيق أظهر أن زر Learning Studio أُدرج فوق قائمة المجالات، ما دفعها لأسفل؛ نُقل الزر بعد قائمة المجالات وجرى تحسين وصف فشل الاختبار وزمن الانتظار. أُعيد تشغيل job للتحقق من الإصلاح.
+- أضيف اختبار Android instrumentation لتخزين كلمات Word Collector واستمرارها عبر instance جديدة وعزلها بين المتعلمين.
+- لا تُسجل هذه التغييرات Verified نهائياً حتى نجاح Android CI rerun على آخر commit.
+
+### حدود التغطية التي لا ينبغي إخفاؤها
+
+- Phonics Studio الحالية واجهة تدريب لأنشطة الصوتيات الموجودة، وليست بعد sound chart شاملًا يحوي IPA لكل grapheme. لا يوجد مصدر موثوق كامل للـ IPA/phoneme inventory داخل packs الحالية، لذلك لا نختلقه.
+- ألعاب AAS2 الثلاثة أوضاع quiz قصيرة على الأنشطة المعتمدة؛ لا تنقل رسومات أو بيانات ألعاب التطبيق السابق ولا تولّد ألغازاً جديدة.
+- لا يمكن إثبات Force Stop/process-death أو مظهر التطبيق على الهاتف الأسري من GitHub emulator وحده.

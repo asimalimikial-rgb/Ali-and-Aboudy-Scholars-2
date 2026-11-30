@@ -52,6 +52,16 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      - name: Read app version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION_NAME=$(grep -E 'versionName = ' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          VERSION_CODE=$(grep -E 'versionCode = ' app/build.gradle.kts | sed -E 's/.*= ([0-9]+).*/\1/')
+          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "APK_NAME=Ali-Aboudy-Scholars-2-v$VERSION_NAME-debug.apk" >> "$GITHUB_ENV"
       - name: Build installable debug APK
         run: gradle --no-daemon :app:assembleDebug
 
@@ -76,7 +86,7 @@ jobs:
       - name: Upload APK as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Ali-Aboudy-Scholars-2-v0.2.0-debug-APK
+          name: Ali-Aboudy-Scholars-2-v${{ env.VERSION_NAME }}-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
@@ -89,22 +99,22 @@ jobs:
           APK_SHA: ${{ steps.verify.outputs.apk_sha }}
         run: |
           set -euo pipefail
-          DELIVERY_BRANCH="delivery/apk-debug-${GITHUB_RUN_NUMBER}-${GITHUB_SHA:0:8}"
+          DELIVERY_BRANCH="delivery/apk-debug-v${VERSION_NAME}-${GITHUB_RUN_NUMBER}-${GITHUB_SHA:0:8}"
           DELIVERY_DIR="$RUNNER_TEMP/aas2-apk-delivery"
           mkdir -p "$DELIVERY_DIR"
-          cp app/build/outputs/apk/debug/app-debug.apk "$DELIVERY_DIR/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$DELIVERY_DIR/${APK_NAME}"
           printf '%s\n' \
             "Ali & Aboudy Scholars 2" \
             "Build type: Debug APK for device testing (not a production-signed release)" \
-            "versionName: 0.2.0" \
-            "versionCode: 3" \
+            "versionName: ${VERSION_NAME}" \
+            "versionCode: ${VERSION_CODE}" \
             "applicationId: com.asimalimikial.aas2" \
             "Source branch: ${GITHUB_REF_NAME}" \
             "Source commit: ${GITHUB_SHA}" \
             "Workflow run: ${GITHUB_RUN_ID}" \
             "APK bytes: ${APK_BYTES}" \
             "SHA-256: ${APK_SHA}" > "$DELIVERY_DIR/README.txt"
-          printf '%s  %s\n' "$APK_SHA" "Ali-Aboudy-Scholars-2-v0.2.0-debug.apk" > "$DELIVERY_DIR/SHA256SUMS.txt"
+          printf '%s  %s\n' "$APK_SHA" "${APK_NAME}" > "$DELIVERY_DIR/SHA256SUMS.txt"
           (
             cd "$DELIVERY_DIR"
             git init -b "$DELIVERY_BRANCH"
@@ -115,7 +125,7 @@ jobs:
             git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
             git push origin "HEAD:refs/heads/${DELIVERY_BRANCH}"
           )
-          DOWNLOAD_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${DELIVERY_BRANCH}/Ali-Aboudy-Scholars-2-v0.2.0-debug.apk"
+          DOWNLOAD_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${DELIVERY_BRANCH}/${APK_NAME}"
           echo "### APK delivery" >> "$GITHUB_STEP_SUMMARY"
           echo "- Delivery branch: ${DELIVERY_BRANCH}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Direct download: ${DOWNLOAD_URL}" >> "$GITHUB_STEP_SUMMARY"

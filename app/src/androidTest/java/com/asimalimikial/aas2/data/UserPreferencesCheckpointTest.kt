@@ -47,4 +47,23 @@ class UserPreferencesCheckpointTest {
             preferences.clearLearningSessionCheckpoint(aboudyId)
         }
     }
+    @Test
+    fun collectedWordsPersistAndRemainIsolatedPerLearner() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = UserPreferences(context)
+        val aliId = "word-test-ali-" + UUID.randomUUID()
+        val aboudyId = "word-test-aboudy-" + UUID.randomUUID()
+
+        try {
+            preferences.toggleCollectedWord(aliId, "mango")
+            preferences.toggleCollectedWord(aliId, "sun")
+            val reopenedPreferences = UserPreferences(context)
+            assertEquals(listOf("mango", "sun"), reopenedPreferences.collectedWords(aliId).first())
+            assertEquals(emptyList<String>(), reopenedPreferences.collectedWords(aboudyId).first())
+        } finally {
+            preferences.toggleCollectedWord(aliId, "mango")
+            preferences.toggleCollectedWord(aliId, "sun")
+        }
+    }
+
 }

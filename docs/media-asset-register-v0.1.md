@@ -100,3 +100,12 @@ The shared JVM asset-integrity test now expects eleven unique referenced illustr
 - Expected speech coverage: 1,692 OGG clips (one prompt, three option clips, correct encouragement and incorrect encouragement for each of 282 activities), English only, speed 0.70.
 - This count remains expected until the workflow completes and all file hashes, durations, language labels, and speed metadata validate. No audio asset completeness or device playback claim is made yet.
 - Answer-position rebalance was performed by reordering option objects and reassigning option IDs while preserving the correct answer text. Option audio mapping will be generated from the new IDs.
+
+
+## تحقق الصوت الحالي — 1 ديسمبر 2026
+
+- الصوت الإنجليزي Offline اكتمل في التطبيق الحالي؛ manifest يحتوي 2,976 OGG بحجم 47,339,154 bytes.
+- تغطية 496 نشاطاً إنجليزياً تشمل prompt، وكل option، وcorrect feedback، وincorrect feedback بسرعة 0.70.
+- OfflineAudioController يشغّل الأصول المحلية دون Android TTS أو خدمة شبكة.
+- Content Validation يتحقق من وجود الملفات والأحجام وSHA-256 والنصوص والسرعة وربط المراجع. هذا تحقق من سلامة الأصول، وليس بديلاً عن سماع كل clip على هاتف فعلي.
+- لا تُضاف أصول صوت خارجية إلى Phonics Studio قبل مراجعة الترخيص على مستوى الملف.

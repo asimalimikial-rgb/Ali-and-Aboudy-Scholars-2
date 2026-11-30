@@ -58,3 +58,15 @@
 - Phonics Studio المستقلة لم تُنفذ بعد؛ أداة grapheme coverage لا تعادلها.
 - Error Notebook وWord Collector وLearning Coach ليست لها واجهات مستقلة حتى الآن، وتظل في قائمة التنفيذ.
 - لا تنسخ أي صوت أو صور من مشروع سابق؛ استخدم الأصول الحالية المرخصة/الموثقة فقط.
+
+
+## تصحيح حالة الميزات — 1 ديسمبر 2026
+
+هذا السجل يحل محل العبارات السابقة التي قالت إن الوحدات التالية لم تُنفذ:
+- Learning Coach أصبح مرتبطاً بمحرك توصية review-first في MainActivity.kt وLearningCoachRecommendationEngine.kt.
+- Learning Studio أضيفت إلى واجهة الطفل وتشمل Phonics Studio المعتمدة على الوسوم الصريحة، Word Collector المحفوظ في DataStore لكل متعلم، وSound Safari / Word Builder / Number Trail المعتمدة على الأنشطة الحالية.
+- Error Notebook أضيفت إلى Parent Dashboard من سجل Room وقائمة ReviewQueue.
+- لا يوجد نسخ حرفي لكود أو أصول من مشاريع خارجية؛ لا تزال حدود الترخيص لكل asset منفصلة عن ترخيص الكود.
+- Android CI على commit 4b5b599 نجح في JVM tests والتجميع وفحوص Room/SHA، لكن PersonalBookShelfFlowTest أخفق بمهلة Compose. نُقل زر Learning Studio إلى ما بعد قائمة المجالات، وأضيف وصف تشخيصي للاختبار، ويعاد تشغيل CI. لا تُعلن النتيجة نهائية قبل نجاح rerun.
+- اختبار إضافي للتحقق من استمرار Word Collector وعزل المتعلمين أضيف إلى instrumentation.
+- لم تُضف Room migration أو dependency جديدة أو محتوى/أسئلة أو أصول خارجية.

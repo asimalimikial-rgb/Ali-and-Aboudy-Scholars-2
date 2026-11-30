@@ -118,3 +118,14 @@
 - Offline audio العام موجود ومربوط بالـ renderer؛ 2,976 ملف OGG تغطي 496 نشاطاً إنجليزياً في prompt/options/correct feedback/incorrect feedback، وتتحقق Content Validation من سلامة الملفات والمراجع. لا تخلط ذلك بوجود Phonics Studio مستقلة.
 - Phonics Studio المستقلة، Error Notebook، Word Collector، Learning Coach والألعاب المنقولة ما زالت غير مكتملة/غير موجودة كواجهات مستقلة.
 - لا يتم اعتبار الاختبار اليدوي على هاتف فعلي منجزاً بناءً على emulator CI.
+
+
+## تحديث الميزات المنقولة — 1 ديسمبر 2026
+
+- **Learning Coach:** مفعّل في الصفحة الرئيسية عبر محرك توصية شفاف يقدّم الأخطاء المتكررة والمراجعات المستحقة قبل المهارات الجديدة.
+- **Phonics Studio:** شاشة تدريب مبنية على أنشطة الصوتيات المعلّمة صراحةً في content pack؛ لا تنشئ IPA أو نطقاً من التخمين.
+- **Error Notebook:** موجودة داخل Parent Dashboard، وتعرض unresolved review items وآخر إجابة خاطئة والإجابة الصحيحة وعدد المحاولات.
+- **Word Collector:** يحفظ كلمات الإجابة الصحيحة ذات الكلمة الواحدة من أنشطة اللغة محلياً لكل متعلم في DataStore.
+- **Sound Safari / Word Builder / Number Trail:** أوضاع لعب قصيرة تستخدم بنك الأسئلة المعتمد وسجل المحاولات الأصلي؛ لا تُنشئ distractors عشوائية.
+- **Offline audio:** يعاد استخدام الصوت المحلي الموثق للأنشطة الإنجليزية؛ لم تُنسخ أصوات Phonicademy أو التطبيق القديم.
+- هذه الميزات موجودة في PR #16 على الفرع feat/learning-engine-and-source-adoption. لا يعتبر Android CI مكتملًا حتى ينجح rerun بعد إصلاح Compose timeout. لا يُساوى emulator QA باختبار الهاتف الفعلي.
