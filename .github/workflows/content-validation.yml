@@ -8,6 +8,8 @@ on:
     paths:
       - "content/catalog/**"
       - "content/staging/**"
+      - "app/src/main/assets/content-packs/**"
+      - "app/src/main/assets/content-packs/**"
       - "tools/content/**"
       - "docs/**"
       - ".github/workflows/content-validation.yml"
