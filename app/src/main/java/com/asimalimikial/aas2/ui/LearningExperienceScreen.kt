@@ -199,7 +199,10 @@ fun LearningExperienceScreen(
                 (saved.unitId == null || (savedUnit != null && savedUnit.bookId == saved.bookId)) &&
                 (saved.lessonId == null || (savedLesson != null && savedLesson.unitId == saved.unitId)) &&
                 (saved.guidedTaskId == null || pack.guidedTasks.any {
-                    it.activityId == saved.guidedTaskId && it.lessonId == saved.lessonId
+                    it.activityId == saved.guidedTaskId &&
+                        (saved.bookId == null || it.bookId == saved.bookId) &&
+                        (saved.unitId == null || it.unitId == saved.unitId) &&
+                        (saved.lessonId == null || it.lessonId == saved.lessonId)
                 })
             val cursorIsValid = pathIsValid && LearningSessionCheckpointPolicy.isRestorable(
                 checkpoint = saved,
