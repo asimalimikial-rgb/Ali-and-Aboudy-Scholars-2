@@ -1,6 +1,7 @@
 package com.asimalimikial.aas2.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +47,25 @@ fun ActivitySession(
     var isSubmitting by remember(sessionKey) { mutableStateOf(false) }
     var submissionError by remember(sessionKey) { mutableStateOf<String?>(null) }
     var incorrectAttempts by remember(sessionKey) { mutableStateOf(0) }
+    var isRestoring by remember(sessionKey) { mutableStateOf(true) }
+
+    LaunchedEffect(sessionKey) {
+        try {
+            val restored = submissionService.restoreSessionState(
+                learnerId = learnerId,
+                contentPack = contentPack,
+                activityId = activity.activityId
+            )
+            evaluation = restored.evaluation
+            incorrectAttempts = restored.incorrectAttempts
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            submissionError = saveErrorText
+        } finally {
+            isRestoring = false
+        }
+    }
 
     // Recreate the renderer subtree when the learner, pack version, or activity changes.
     // This resets renderer-local state such as the selected answer between sessions.
@@ -53,20 +73,20 @@ fun ActivitySession(
         ActivityRenderer(
             activity = activity,
             evaluation = evaluation,
-            isSubmitting = isSubmitting,
+            isSubmitting = isSubmitting || isRestoring,
             submissionError = submissionError,
             canRetry = ActivityRetryPolicy.canRetry(incorrectAttempts),
             hasNextActivity = hasNextActivity,
             onNextActivity = onNextActivity,
             modifier = modifier,
             onRetry = {
-                if (!isSubmitting) {
+                if (!isSubmitting && !isRestoring) {
                     evaluation = null
                     submissionError = null
                 }
             },
             onSubmitAnswer = { selectedOptionId ->
-                if (!isSubmitting && evaluation == null) {
+                if (!isSubmitting && !isRestoring && evaluation == null) {
                     isSubmitting = true
                     submissionError = null
                     scope.launch {
