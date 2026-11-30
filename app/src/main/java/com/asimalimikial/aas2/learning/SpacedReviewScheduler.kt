@@ -29,6 +29,46 @@ object SpacedReviewScheduler {
         val reason: Reason
     )
 
+    /**
+     * Orders skill candidates as due reviews, unseen skills, then not-yet-due skills.
+     * This mirrors the useful queue-priority pattern found in Brightleap while
+     * keeping AAS2's scheduling logic and persisted data model independent.
+     */
+    fun orderSkillsForSession(
+        skillIds: List<String>,
+        learnerId: String,
+        attempts: List<LearningAttemptEntity>,
+        nowEpochMillis: Long
+    ): List<String> {
+        data class RankedSkill(
+            val skillId: String,
+            val originalIndex: Int,
+            val schedule: Schedule?
+        )
+
+        val ranked = skillIds.distinct().mapIndexed { index, skillId ->
+            RankedSkill(
+                skillId = skillId,
+                originalIndex = index,
+                schedule = scheduleForSkill(learnerId, skillId, attempts, nowEpochMillis)
+            )
+        }
+        val due = ranked.filter {
+            it.schedule != null && it.schedule.nextReviewAtEpochMillis <= nowEpochMillis
+        }.sortedWith(
+            compareBy<RankedSkill> { it.schedule!!.nextReviewAtEpochMillis }
+                .thenBy { it.originalIndex }
+        )
+        val unseen = ranked.filter { it.schedule == null }
+        val notDue = ranked.filter {
+            it.schedule != null && it.schedule.nextReviewAtEpochMillis > nowEpochMillis
+        }.sortedWith(
+            compareBy<RankedSkill> { it.schedule!!.nextReviewAtEpochMillis }
+                .thenBy { it.originalIndex }
+        )
+        return (due + unseen + notDue).map { it.skillId }
+    }
+
     fun scheduleForSkill(
         learnerId: String,
         skillId: String,
