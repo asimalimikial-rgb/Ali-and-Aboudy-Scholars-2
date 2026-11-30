@@ -196,8 +196,8 @@ fun LearningExperienceScreen(
             val savedLesson = saved.lessonId?.let { id -> pack.lessons.singleOrNull { it.lessonId == id } }
             val pathIsValid =
                 (saved.bookId == null || pack.books.any { it.bookId == saved.bookId }) &&
-                (saved.unitId == null || savedUnit?.bookId == saved.bookId) &&
-                (saved.lessonId == null || savedLesson?.unitId == saved.unitId) &&
+                (saved.unitId == null || (savedUnit != null && savedUnit.bookId == saved.bookId)) &&
+                (saved.lessonId == null || (savedLesson != null && savedLesson.unitId == saved.unitId)) &&
                 (saved.guidedTaskId == null || pack.guidedTasks.any {
                     it.activityId == saved.guidedTaskId && it.lessonId == saved.lessonId
                 })
@@ -244,25 +244,31 @@ fun LearningExperienceScreen(
         }
 
         val activityIds = selectedActivitySequence.map { it.activityId }
-        val activityIndex = selectedActivityId?.let(activityIds::indexOf) ?: -1
+        val activityIndex = selectedActivityId?.let { activityIds.indexOf(it) } ?: -1
         if (selectedActivityId != null && activityIndex < 0) return@LaunchedEffect
 
-        userPreferences.saveLearningSessionCheckpoint(
-            LearningSessionCheckpoint(
-                learnerId = learnerId,
-                contentPackId = pack.packId,
-                contentPackVersion = pack.version,
-                selectedDomain = selectedDomain,
-                bookId = selectedBookId,
-                unitId = selectedUnitId,
-                lessonId = selectedLessonId,
-                activityIds = activityIds,
-                currentActivityId = selectedActivityId,
-                currentActivityIndex = activityIndex,
-                guidedTaskId = selectedGuidedTaskId,
-                updatedAtEpochMillis = System.currentTimeMillis()
+        try {
+            userPreferences.saveLearningSessionCheckpoint(
+                LearningSessionCheckpoint(
+                    learnerId = learnerId,
+                    contentPackId = pack.packId,
+                    contentPackVersion = pack.version,
+                    selectedDomain = selectedDomain,
+                    bookId = selectedBookId,
+                    unitId = selectedUnitId,
+                    lessonId = selectedLessonId,
+                    activityIds = activityIds,
+                    currentActivityId = selectedActivityId,
+                    currentActivityIndex = activityIndex,
+                    guidedTaskId = selectedGuidedTaskId,
+                    updatedAtEpochMillis = System.currentTimeMillis()
+                )
             )
-        )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Learning progress remains in Room; checkpoint failure must not interrupt the activity.
+        }
     }
 
     fun navigateBack() {
