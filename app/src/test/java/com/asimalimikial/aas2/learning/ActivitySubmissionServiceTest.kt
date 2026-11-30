@@ -222,6 +222,25 @@ class ActivitySubmissionServiceTest {
         assertEquals(0, restored.incorrectAttempts)
         assertEquals(null, restored.evaluation)
     }
+
+    @Test
+    fun activitySessionRestoresFinalIncorrectStateAfterTwoWrongAttempts() = runBlocking<Unit> {
+        val attempts = RecordingLearningAttemptDao()
+        val service = ActivitySubmissionService(
+            learnerProfileDao = FakeLearnerProfileDao(listOf(LearnerProfileEntity("ali", "Ali", "KG2"))),
+            learningAttemptDao = attempts,
+            attemptIdFactory = { "wrong-" + (attempts.savedAttempts.size + 1) }
+        )
+        service.submit("ali", pack(), "count-1", "one")
+        service.submit("ali", pack(), "count-1", "one")
+
+        val restored = service.restoreSessionState("ali", pack(), "count-1")
+
+        assertEquals(2, restored.incorrectAttempts)
+        assertFalse(restored.evaluation!!.isCorrect)
+        assertEquals("one", restored.evaluation.selectedOptionId)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun unknownLearnerCannotSubmit() = runBlocking<Unit> {
         val service = ActivitySubmissionService(
