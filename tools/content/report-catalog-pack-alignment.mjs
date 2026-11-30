@@ -29,23 +29,49 @@ function analyzePack(learnerPath) {
 
   const { file, pack } = entry;
   const runtimeIds = new Set(pack.activities.map((activity) => activity.activityId));
+  const runtimeBookIds = new Set(pack.books.map((book) => book.bookId));
+  const runtimeUnits = new Map(pack.units.map((unit) => [unit.unitId, unit]));
+  const runtimeLessons = new Map(pack.lessons.map((lesson) => [lesson.lessonId, lesson]));
+  const runtimeSkillIds = new Set(pack.skills.map((skill) => skill.skillId));
   const books = library.books.filter((book) => book.learnerPath === learnerPath);
   const structuralErrors = [];
+
+  if (runtimeIds.size !== pack.activities.length) {
+    structuralErrors.push(`${pack.packId} contains duplicate runtime activity IDs`);
+  }
   const explicitOwner = new Map();
   const rows = [];
   const unassigned = [];
   const skillCandidates = new Map();
 
   for (const book of books) {
+    if (!runtimeBookIds.has(book.bookId)) {
+      structuralErrors.push(`${book.bookId} is missing from runtime books`);
+    }
     const declaredIds = book.activityIds ?? [];
     const lessonIds = [];
-    const lessonOwners = new Map();
 
     for (const unit of book.units ?? []) {
+      const runtimeUnit = runtimeUnits.get(unit.id);
+      if (!runtimeUnit) {
+        structuralErrors.push(`${book.bookId}/${unit.id} is missing from runtime units`);
+      } else if (runtimeUnit.bookId !== book.bookId) {
+        structuralErrors.push(`${unit.id} is attached to runtime book ${runtimeUnit.bookId}, not ${book.bookId}`);
+      }
       for (const lesson of unit.lessons ?? []) {
+        const runtimeLesson = runtimeLessons.get(lesson.id);
+        if (!runtimeLesson) {
+          structuralErrors.push(`${unit.id}/${lesson.id} is missing from runtime lessons`);
+        } else if (runtimeLesson.unitId !== unit.id) {
+          structuralErrors.push(`${lesson.id} is attached to runtime unit ${runtimeLesson.unitId}, not ${unit.id}`);
+        }
+        for (const skillId of lesson.skills ?? []) {
+          if (!runtimeSkillIds.has(skillId)) {
+            structuralErrors.push(`${lesson.id} references missing runtime skill ${skillId}`);
+          }
+        }
         for (const activityId of lesson.activityIds ?? []) {
           lessonIds.push(activityId);
-          lessonOwners.set(activityId, lesson.id);
           if (!runtimeIds.has(activityId)) {
             structuralErrors.push(
               `${book.bookId}/${lesson.id} references missing runtime activity ${activityId}`
@@ -98,6 +124,21 @@ function analyzePack(learnerPath) {
       catalogRuntimeMapped: catalogBook?.runtimeMappedActivities ?? null,
       catalogStatus: catalogBook?.status ?? catalogBook?.scopeStatus ?? "not found",
     });
+  }
+
+  for (const activity of pack.activities) {
+    if (!runtimeSkillIds.has(activity.skillId)) {
+      structuralErrors.push(`${activity.activityId} references missing runtime skill ${activity.skillId}`);
+    }
+    if (activity.bookId && !runtimeBookIds.has(activity.bookId)) {
+      structuralErrors.push(`${activity.activityId} references missing runtime book ${activity.bookId}`);
+    }
+    if (activity.unitId && !runtimeUnits.has(activity.unitId)) {
+      structuralErrors.push(`${activity.activityId} references missing runtime unit ${activity.unitId}`);
+    }
+    if (activity.lessonId && !runtimeLessons.has(activity.lessonId)) {
+      structuralErrors.push(`${activity.activityId} references missing runtime lesson ${activity.lessonId}`);
+    }
   }
 
   const skillBooks = new Map();
