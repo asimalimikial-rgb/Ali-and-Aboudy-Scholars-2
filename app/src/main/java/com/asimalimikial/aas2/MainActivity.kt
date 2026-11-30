@@ -541,9 +541,6 @@ private fun LearnerHome(
                 }
             }
         }
-        OutlinedButton(modifier = Modifier.fillMaxWidth().height(54.dp), onClick = onOpenLearningTools, shape = RoundedCornerShape(17.dp)) {
-            Text(stringResource(R.string.learning_studio_open), fontWeight = FontWeight.Bold)
-        }
         Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF7E5))) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -559,6 +556,9 @@ private fun LearnerHome(
             shape = RoundedCornerShape(17.dp)) { Text(stringResource(R.string.open_parent_dashboard), fontWeight = FontWeight.Bold) }
         OutlinedButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = onSwitchLearner,
             shape = RoundedCornerShape(17.dp)) { Text(stringResource(R.string.switch_learner)) }
+        OutlinedButton(modifier = Modifier.fillMaxWidth().height(54.dp), onClick = onOpenLearningTools, shape = RoundedCornerShape(17.dp)) {
+            Text(stringResource(R.string.learning_studio_open), fontWeight = FontWeight.Bold)
+        }
     }
 }
 

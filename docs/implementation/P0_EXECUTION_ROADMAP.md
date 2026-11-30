@@ -130,7 +130,7 @@
 
 ### التحقق بعد إضافة Learning Studio
 
-- Android CI run [46532882233](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46532882233): JVM tests وتجميع Debug/AndroidTest وفحوص SHA-256 وRoom schema نجحت؛ اختبار واجهة PersonalBookShelfFlowTest أخفق بمهلة Compose عند ظهور مجالات التعلم. التحقيق أظهر أن زر Learning Studio أُدرج فوق قائمة المجالات، ما دفعها لأسفل؛ نُقل الزر بعد قائمة المجالات وجرى تحسين وصف فشل الاختبار وزمن الانتظار. أُعيد تشغيل job للتحقق من الإصلاح.
+- Android CI run [46532882233](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46532882233): JVM tests وتجميع Debug/AndroidTest وفحوص SHA-256 وRoom schema نجحت؛ اختبار واجهة PersonalBookShelfFlowTest أخفق بمهلة Compose عند ظهور مجالات التعلم. التحقيق أظهر أن زر Learning Studio أُدرج فوق قائمة المجالات، ما دفعها لأسفل؛ نُقل الزر بعد زر تبديل المتعلم في أسفل الصفحة حتى لا يزاحم أي عنصر من تدفق التنقل الأصلي وجرى تحسين وصف فشل الاختبار وزمن الانتظار. أُعيد تشغيل job للتحقق من الإصلاح.
 - أضيف اختبار Android instrumentation لتخزين كلمات Word Collector واستمرارها عبر instance جديدة وعزلها بين المتعلمين.
 - لا تُسجل هذه التغييرات Verified نهائياً حتى نجاح Android CI rerun على آخر commit.
 
