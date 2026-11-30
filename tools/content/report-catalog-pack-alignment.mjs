@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
+const libraryPath = path.join(root, "docs/data/learning-library.json");
 const catalogPath = path.join(root, "content/catalog/seven-book-catalog.json");
+const library = JSON.parse(fs.readFileSync(libraryPath, "utf8"));
 const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 
 const packFiles = [
@@ -10,132 +12,162 @@ const packFiles = [
   "app/src/main/assets/content-packs/aas2-grade2-foundation.json",
 ];
 
-function analyzePack(file) {
-  const pack = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-  const bookIds = new Set(pack.books.map((book) => book.bookId));
-  const unitById = new Map(pack.units.map((unit) => [unit.unitId, unit]));
-  const skillIds = new Set(pack.skills.map((skill) => skill.skillId));
-  const skillBooks = new Map();
+const packs = new Map(
+  packFiles.map((file) => {
+    const pack = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+    return [pack.learnerPath, { file, pack }];
+  })
+);
+
+function unique(values) {
+  return [...new Set(values)];
+}
+
+function analyzePack(learnerPath) {
+  const entry = packs.get(learnerPath);
+  if (!entry) throw new Error(`No runtime content pack found for ${learnerPath}`);
+
+  const { file, pack } = entry;
+  const runtimeIds = new Set(pack.activities.map((activity) => activity.activityId));
+  const books = library.books.filter((book) => book.learnerPath === learnerPath);
   const structuralErrors = [];
+  const explicitOwner = new Map();
+  const rows = [];
+  const unassigned = [];
+  const skillCandidates = new Map();
 
-  for (const unit of pack.units) {
-    if (!bookIds.has(unit.bookId)) {
-      structuralErrors.push(`Unit ${unit.unitId} references missing book ${unit.bookId}`);
-    }
-  }
+  for (const book of books) {
+    const declaredIds = book.activityIds ?? [];
+    const lessonIds = [];
+    const lessonOwners = new Map();
 
-  for (const lesson of pack.lessons) {
-    if (!unitById.has(lesson.unitId)) {
-      structuralErrors.push(`Lesson ${lesson.lessonId} references missing unit ${lesson.unitId}`);
-      continue;
-    }
-    for (const skillId of lesson.skillIds) {
-      if (!skillIds.has(skillId)) {
-        structuralErrors.push(`Lesson ${lesson.lessonId} references missing skill ${skillId}`);
+    for (const unit of book.units ?? []) {
+      for (const lesson of unit.lessons ?? []) {
+        for (const activityId of lesson.activityIds ?? []) {
+          lessonIds.push(activityId);
+          lessonOwners.set(activityId, lesson.id);
+          if (!runtimeIds.has(activityId)) {
+            structuralErrors.push(
+              `${book.bookId}/${lesson.id} references missing runtime activity ${activityId}`
+            );
+          }
+        }
       }
-      const bookId = unitById.get(lesson.unitId).bookId;
-      if (!skillBooks.has(skillId)) skillBooks.set(skillId, new Set());
-      skillBooks.get(skillId).add(bookId);
     }
+
+    const duplicateDeclared = declaredIds.filter((id, index) => declaredIds.indexOf(id) !== index);
+    const duplicateLessons = lessonIds.filter((id, index) => lessonIds.indexOf(id) !== index);
+    if (duplicateDeclared.length) {
+      structuralErrors.push(`${book.bookId} repeats activityIds: ${unique(duplicateDeclared).join(", ")}`);
+    }
+    if (duplicateLessons.length) {
+      structuralErrors.push(`${book.bookId} maps activities to multiple lessons: ${unique(duplicateLessons).join(", ")}`);
+    }
+
+    const declaredSet = new Set(declaredIds);
+    const lessonSet = new Set(lessonIds);
+    const missingFromLessons = declaredIds.filter((id) => !lessonSet.has(id));
+    const missingFromBook = lessonIds.filter((id) => !declaredSet.has(id));
+    if (missingFromLessons.length) {
+      structuralErrors.push(`${book.bookId} has book-level IDs without lesson mapping: ${missingFromLessons.join(", ")}`);
+    }
+    if (missingFromBook.length) {
+      structuralErrors.push(`${book.bookId} has lesson IDs absent from book activityIds: ${unique(missingFromBook).join(", ")}`);
+    }
+
+    for (const activityId of declaredIds) {
+      if (!runtimeIds.has(activityId)) {
+        structuralErrors.push(`${book.bookId} references missing runtime activity ${activityId}`);
+      }
+      const previous = explicitOwner.get(activityId);
+      if (previous && previous !== book.bookId) {
+        structuralErrors.push(`Activity ${activityId} is explicitly assigned to both ${previous} and ${book.bookId}`);
+      } else {
+        explicitOwner.set(activityId, book.bookId);
+      }
+    }
+
+    const catalogBook = catalog.books.find((item) => item.bookId === book.bookId)
+      ?? (catalog.companionLearningPaths ?? []).find((item) => item.pathId === book.bookId);
+    rows.push({
+      bookId: book.bookId,
+      title: book.title,
+      declaredActivityIds: declaredIds.length,
+      presentInRuntimePack: declaredIds.filter((id) => runtimeIds.has(id)).length,
+      lessonMappedActivityIds: lessonSet.size,
+      catalogRuntimeMapped: catalogBook?.runtimeMappedActivities ?? null,
+      catalogStatus: catalogBook?.status ?? catalogBook?.scopeStatus ?? "not found",
+    });
   }
 
-  const counts = new Map();
-  const activityIdsByBook = new Map();
-  const unmappedActivities = [];
-  const unmappedBySkill = new Map();
-  const multiBookActivities = [];
+  const skillBooks = new Map();
+  for (const book of books) {
+    for (const unit of book.units ?? []) {
+      for (const lesson of unit.lessons ?? []) {
+        for (const skillId of lesson.skills ?? []) {
+          if (!skillBooks.has(skillId)) skillBooks.set(skillId, new Set());
+          skillBooks.get(skillId).add(book.bookId);
+        }
+      }
+    }
+  }
 
   for (const activity of pack.activities) {
-    if (!skillIds.has(activity.skillId)) {
-      structuralErrors.push(`Activity ${activity.activityId} references missing skill ${activity.skillId}`);
-    }
-    const mappedBooks = [...(skillBooks.get(activity.skillId) ?? [])];
-    if (mappedBooks.length === 0) {
-      unmappedActivities.push(activity.activityId);
-      const group = unmappedBySkill.get(activity.skillId) ?? [];
-      group.push(activity.activityId);
-      unmappedBySkill.set(activity.skillId, group);
-      continue;
-    }
-    if (mappedBooks.length > 1) {
-      multiBookActivities.push({ activityId: activity.activityId, bookIds: mappedBooks });
-    }
-    for (const bookId of mappedBooks) {
-      counts.set(bookId, (counts.get(bookId) ?? 0) + 1);
-      const ids = activityIdsByBook.get(bookId) ?? [];
-      ids.push(activity.activityId);
-      activityIdsByBook.set(bookId, ids);
-    }
+    if (explicitOwner.has(activity.activityId)) continue;
+    unassigned.push(activity);
+    const candidates = [...(skillBooks.get(activity.skillId) ?? [])];
+    const group = skillCandidates.get(activity.skillId) ?? { count: 0, candidateBookIds: new Set() };
+    group.count += 1;
+    candidates.forEach((bookId) => group.candidateBookIds.add(bookId));
+    skillCandidates.set(activity.skillId, group);
   }
 
-  const catalogEntries = [
-    ...catalog.books,
-    ...(catalog.companionLearningPaths ?? []).map((item) => ({
-      bookId: item.pathId,
-      learner: item.learner,
-      runtimeMappedActivities: item.runtimeMappedActivities,
-      currentAuthoredActivities: item.currentAuthoredActivities,
-      status: item.scopeStatus
-    }))
-  ].filter((entry) => entry.learner === (pack.learnerPath === "KG2" ? "ali" : "aboudy"));
-
-  const rows = catalogEntries.map((entry) => {
-    const actual = counts.get(entry.bookId) ?? 0;
-    return {
-      bookId: entry.bookId,
-      catalogRuntime: entry.runtimeMappedActivities,
-      derivedFromSkillLinks: actual,
-      delta: actual - entry.runtimeMappedActivities,
-      idGroups: [...(activityIdsByBook.get(entry.bookId) ?? [])].reduce((groups, id) => {
-        const prefix = id.split(/[-_]/).slice(0, 3).join("-");
-        groups[prefix] = (groups[prefix] ?? 0) + 1;
-        return groups;
-      }, {})
-    };
-  });
-
+  const canonicalCount = rows.reduce((sum, row) => sum + row.declaredActivityIds, 0);
   return {
     file,
     packId: pack.packId,
-    learnerPath: pack.learnerPath,
-    activityCount: pack.activities.length,
-    mappedActivityCount: pack.activities.length - unmappedActivities.length,
-    unmappedActivityCount: unmappedActivities.length,
-    multiBookActivityCount: multiBookActivities.length,
+    learnerPath,
+    runtimeActivityCount: pack.activities.length,
+    canonicalBookCount: books.length,
+    canonicalExplicitActivityCount: canonicalCount,
+    explicitActivitiesPresent: [...explicitOwner.keys()].filter((id) => runtimeIds.has(id)).length,
+    additionalPracticeOrUnassignedCount: unassigned.length,
     rows,
+    unassignedBySkill: [...skillCandidates.entries()].map(([skillId, group]) => ({
+      skillId,
+      count: group.count,
+      candidateBookIds: [...group.candidateBookIds],
+    })),
     structuralErrors,
-    unmappedSample: unmappedActivities.slice(0, 12),
-    unmappedBySkill: [...unmappedBySkill.entries()].map(([skillId, ids]) => ({ skillId, count: ids.length, prefixes: [...new Set(ids.map((id) => id.split(/[-_]/).slice(0, 3).join("-")))] }))
   };
 }
 
-const reports = packFiles.map(analyzePack);
+const reports = ["KG2", "GRADE_2"].map(analyzePack);
 const errors = reports.flatMap((report) => report.structuralErrors);
 const lines = [
-  "## AAS2 catalog-to-content-pack alignment (report-only)",
+  "## AAS2 canonical book-to-runtime alignment (explicit activity IDs)",
   "",
-  "| Pack | Activities | Skill-mapped | Unmapped |",
+  "The canonical source is docs/data/learning-library.json. Book-level activityIds are authoritative; lesson activityIds must match them exactly. Skill-to-lesson inference is shown only as a diagnostic hint for activities intentionally outside book scope.",
+  "",
+  "| Pack | Runtime activities | Explicit book activities | Additional / unassigned |",
   "|---|---:|---:|---:|",
-  ...reports.map((r) => `|${r.packId}|${r.activityCount}|${r.mappedActivityCount}|${r.unmappedActivityCount}|`),
+  ...reports.map((r) => `|${r.packId}|${r.runtimeActivityCount}|${r.explicitActivitiesPresent}|${r.additionalPracticeOrUnassignedCount}|`),
   "",
   ...reports.flatMap((r) => [
     `### ${r.learnerPath}: ${r.packId}`,
     "",
-    "| Book/path ID | Catalog runtime | Derived from skill links | Delta |",
-    "|---|---:|---:|---:|",
-    ...r.rows.map((row) => `|${row.bookId}|${row.catalogRuntime}|${row.derivedFromSkillLinks}|${row.delta > 0 ? "+" : ""}${row.delta}|`),
+    "| Book/path ID | Explicit IDs | Runtime IDs found | Lesson mappings | Catalog runtime count | Catalog status |",
+    "|---|---:|---:|---:|---:|---|",
+    ...r.rows.map((row) => `|${row.bookId}|${row.declaredActivityIds}|${row.presentInRuntimePack}|${row.lessonMappedActivityIds}|${row.catalogRuntimeMapped ?? "n/a"}|${row.catalogStatus}|`),
     "",
-    ...r.rows.map((row) => `- ${row.bookId} activity ID groups: ${Object.entries(row.idGroups).map(([prefix, count]) => `${prefix}=${count}`).join(", ") || "none"}`),
+    "Unassigned runtime activities grouped by skill (candidate book links are hints only):",
+    ...r.unassignedBySkill.map((group) => `- ${group.skillId}: ${group.count}; candidate books: ${group.candidateBookIds.join(", ") || "none"}`),
     "",
-    `Unmapped activity sample: ${r.unmappedSample.join(", ") || "none"}`,
-    `Unmapped by skill: ${r.unmappedBySkill.map((x) => `${x.skillId}=${x.count} [${x.prefixes.join(", ")}]`).join("; ") || "none"}`,
-    `Activities linked to multiple books: ${r.multiBookActivityCount}`,
-    ""
   ]),
-  errors.length ? "### Structural reference errors" : "### Structural references",
-  ...(errors.length ? errors.map((e) => `- ${e}`) : ["No dangling book, unit, lesson-skill, or activity-skill references found."]),
+  errors.length ? "### Structural errors" : "### Structural integrity",
+  ...(errors.length ? errors.map((error) => `- ${error}`) : ["No duplicate assignments, missing runtime activity IDs, or book/lesson mapping mismatches found."]),
   "",
-  "> This is a diagnostic report. Skill-to-lesson inference is not an authoritative book assignment where activities are intentionally shared or retained as Additional Practice. Do not rewrite catalog counts or statuses automatically."
+  "> This report never rewrites catalog counts, book statuses, or content packs. Activities not explicitly assigned to a book remain visible as additional practice, pilot, or enrichment candidates until a human curriculum review assigns them.",
 ];
 
 const report = lines.join("\n");
