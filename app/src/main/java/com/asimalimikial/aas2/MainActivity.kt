@@ -70,6 +70,7 @@ import com.asimalimikial.aas2.learning.GuidedTaskCompletionService
 import com.asimalimikial.aas2.learning.LearnerPracticeSummaryCalculator
 import com.asimalimikial.aas2.learning.LearningCoachRecommendationEngine
 import com.asimalimikial.aas2.ui.LearningExperienceScreen
+import com.asimalimikial.aas2.ui.LearningToolsScreen
 import com.asimalimikial.aas2.ui.ParentDashboardScreen
 import com.asimalimikial.aas2.ui.ParentSettingsScreen
 import com.asimalimikial.aas2.data.AppDatabase
@@ -136,6 +137,7 @@ class MainActivity : ComponentActivity() {
             )
             val selectedProfile = LearnerSelectionPolicy.selectedProfile(selectedLearnerId, profiles)
             var showLearningExperience by rememberSaveable { mutableStateOf(false) }
+            var showLearningTools by rememberSaveable { mutableStateOf(false) }
             var selectedLearningArea by rememberSaveable { mutableStateOf<String?>(null) }
             var showParentDashboard by rememberSaveable { mutableStateOf(false) }
             var showParentSettings by rememberSaveable { mutableStateOf(false) }
@@ -160,6 +162,7 @@ class MainActivity : ComponentActivity() {
                 val currentLearnerId = selectedProfile?.learnerId
                 if (previousLearnerId != null && currentLearnerId != previousLearnerId) {
                     showLearningExperience = false
+                    showLearningTools = false
                     selectedLearningArea = null
                     showParentDashboard = false
                     showParentSettings = false
@@ -217,6 +220,16 @@ class MainActivity : ComponentActivity() {
                             onOpenSettings = { showParentSettings = true },
                             onExit = { showParentDashboard = false; showParentSettings = false }
                         )
+                    } else if (showLearningTools) {
+                        LearningToolsScreen(
+                            learnerId = selectedProfile.learnerId,
+                            learnerPathway = selectedProfile.pathway,
+                            contentPackRepository = contentPackRepository,
+                            learningAttemptDao = database.learningAttemptDao(),
+                            submissionService = submissionService,
+                            userPreferences = userPreferences,
+                            onBack = { showLearningTools = false }
+                        )
                     } else if (showLearningExperience) {
                         LearningExperienceScreen(
                             learnerId = selectedProfile.learnerId,
@@ -234,12 +247,14 @@ class MainActivity : ComponentActivity() {
                             contentPackRepository = contentPackRepository,
                             learningAttemptDao = database.learningAttemptDao(),
                             onStartLearning = { selectedLearningArea = null; showLearningExperience = true },
+                            onOpenLearningTools = { showLearningTools = true },
                             onOpenLearningArea = { subject -> selectedLearningArea = subject; showLearningExperience = true },
                             onOpenParentDashboard = {
                                 requestParentGate(localizedContext) { showParentDashboard = true }
                             },
                             onSwitchLearner = {
                                 showLearningExperience = false
+                                showLearningTools = false
                                 selectedLearningArea = null
                                 showParentDashboard = false
                                 showParentSettings = false
@@ -339,6 +354,7 @@ private fun LearnerProfileSelection(
 @Composable
 private fun LearnerHome(
     profile: LearnerProfileEntity,
+    onOpenLearningTools: () -> Unit,
     contentPackRepository: AssetContentPackRepository,
     learningAttemptDao: LearningAttemptDao,
     onStartLearning: () -> Unit,
@@ -482,6 +498,9 @@ private fun LearnerHome(
                     }
                 }
             }
+        }
+        OutlinedButton(modifier = Modifier.fillMaxWidth().height(54.dp), onClick = onOpenLearningTools, shape = RoundedCornerShape(17.dp)) {
+            Text(stringResource(R.string.learning_studio_open), fontWeight = FontWeight.Bold)
         }
         Text(stringResource(R.string.choose_subject), style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Black, color = Color(0xFF263D5B))

@@ -22,6 +22,7 @@ class UserPreferences(context: Context) {
     private val checkpointJson = Json { ignoreUnknownKeys = true }
     private val selectedLearnerKey = stringPreferencesKey("selected_learner_id")
     private val parentAppLanguageKey = stringPreferencesKey("parent_app_language")
+    private fun collectedWordsKey(learnerId: String) = stringPreferencesKey("collected_words_" + learnerId)
 
     val selectedLearnerId: Flow<String?> = appContext.dataStore.data
         .catch { error ->
@@ -77,4 +78,34 @@ class UserPreferences(context: Context) {
         val key = stringPreferencesKey("learning_session_checkpoint_" + learnerId)
         appContext.dataStore.edit { preferences -> preferences.remove(key) }
     }
+
+    /** Vocabulary collections are stored locally and isolated by learner ID. */
+    fun collectedWords(learnerId: String): Flow<List<String>> {
+        require(learnerId.isNotBlank()) { "learnerId must not be blank" }
+        val key = collectedWordsKey(learnerId)
+        return appContext.dataStore.data
+            .catch { error ->
+                if (error is IOException) emit(emptyPreferences()) else throw error
+            }
+            .map { preferences ->
+                preferences[key]?.let { encoded ->
+                    runCatching { checkpointJson.decodeFromString<List<String>>(encoded) }.getOrDefault(emptyList())
+                }.orEmpty()
+            }
+    }
+
+    suspend fun toggleCollectedWord(learnerId: String, word: String) {
+        require(learnerId.isNotBlank()) { "learnerId must not be blank" }
+        val normalized = word.trim().lowercase(java.util.Locale.ROOT)
+        require(normalized.matches(Regex("[a-z][a-z'-]{0,23}"))) { "Only a single English word can be collected" }
+        val key = collectedWordsKey(learnerId)
+        appContext.dataStore.edit { preferences ->
+            val current = preferences[key]?.let { encoded ->
+                runCatching { checkpointJson.decodeFromString<List<String>>(encoded) }.getOrDefault(emptyList())
+            }.orEmpty().toMutableSet()
+            if (!current.add(normalized)) current.remove(normalized)
+            preferences[key] = checkpointJson.encodeToString(current.sorted())
+        }
+    }
+
 }
