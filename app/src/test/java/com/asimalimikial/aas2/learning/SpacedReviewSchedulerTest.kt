@@ -25,6 +25,21 @@ class SpacedReviewSchedulerTest {
     )
 
     @Test
+    fun sessionQueuePrioritizesDueThenUnseenThenFutureReview() {
+        val result = SpacedReviewScheduler.orderSkillsForSession(
+            skillIds = listOf("future", "unseen", "due", "unseen"),
+            learnerId = "ali",
+            attempts = listOf(
+                attempt("future-correct", true, 100, skill = "future"),
+                attempt("due-wrong", false, 200, skill = "due")
+            ),
+            nowEpochMillis = 300
+        )
+
+        assertEquals(listOf("due", "unseen", "future"), result)
+    }
+
+    @Test
     fun noScoredHistoryHasNoSchedule() {
         assertNull(
             SpacedReviewScheduler.scheduleForSkill(
