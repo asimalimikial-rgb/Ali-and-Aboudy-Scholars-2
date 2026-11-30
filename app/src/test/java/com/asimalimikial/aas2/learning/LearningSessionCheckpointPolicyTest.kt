@@ -87,4 +87,29 @@ class LearningSessionCheckpointPolicyTest {
             )
         )
     }
+
+    @Test
+    fun rejectsAQueueThatNoLongerMatchesTheCanonicalLessonOrder() {
+        assertFalse(
+            LearningSessionCheckpointPolicy.isRestorable(
+                checkpoint(),
+                "ali", "kg2-pack", "1.0", available,
+                expectedActivityIds = listOf("activity-2", "activity-1")
+            )
+        )
+        assertFalse(
+            LearningSessionCheckpointPolicy.isRestorable(
+                checkpoint(),
+                "ali", "kg2-pack", "1.0", available,
+                expectedActivityIds = listOf("activity-1", "activity-3")
+            )
+        )
+        assertTrue(
+            LearningSessionCheckpointPolicy.isRestorable(
+                checkpoint(),
+                "ali", "kg2-pack", "1.0", available,
+                expectedActivityIds = listOf("activity-1", "activity-2")
+            )
+        )
+    }
 }
