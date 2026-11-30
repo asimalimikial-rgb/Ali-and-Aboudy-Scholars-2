@@ -9,7 +9,8 @@ object LearningSessionCheckpointPolicy {
         learnerId: String,
         contentPackId: String,
         contentPackVersion: String,
-        availableActivityIds: Set<String>
+        availableActivityIds: Set<String>,
+        expectedActivityIds: List<String>? = null
     ): Boolean {
         if (checkpoint.schemaVersion != 1) return false
         if (checkpoint.learnerId != learnerId) return false
@@ -19,6 +20,8 @@ object LearningSessionCheckpointPolicy {
         if (checkpoint.updatedAtEpochMillis < 0L) return false
         if (checkpoint.activityIds.size != checkpoint.activityIds.distinct().size) return false
         if (checkpoint.activityIds.any { it !in availableActivityIds }) return false
+        // The saved queue must still be the exact canonical queue for the restored lesson/domain.
+        if (expectedActivityIds != null && checkpoint.activityIds != expectedActivityIds) return false
 
         val currentId = checkpoint.currentActivityId
         return if (currentId == null) {
