@@ -40,7 +40,9 @@ function analyzePack(file) {
   }
 
   const counts = new Map();
+  const activityIdsByBook = new Map();
   const unmappedActivities = [];
+  const unmappedBySkill = new Map();
   const multiBookActivities = [];
 
   for (const activity of pack.activities) {
@@ -50,6 +52,9 @@ function analyzePack(file) {
     const mappedBooks = [...(skillBooks.get(activity.skillId) ?? [])];
     if (mappedBooks.length === 0) {
       unmappedActivities.push(activity.activityId);
+      const group = unmappedBySkill.get(activity.skillId) ?? [];
+      group.push(activity.activityId);
+      unmappedBySkill.set(activity.skillId, group);
       continue;
     }
     if (mappedBooks.length > 1) {
@@ -57,6 +62,9 @@ function analyzePack(file) {
     }
     for (const bookId of mappedBooks) {
       counts.set(bookId, (counts.get(bookId) ?? 0) + 1);
+      const ids = activityIdsByBook.get(bookId) ?? [];
+      ids.push(activity.activityId);
+      activityIdsByBook.set(bookId, ids);
     }
   }
 
@@ -77,7 +85,12 @@ function analyzePack(file) {
       bookId: entry.bookId,
       catalogRuntime: entry.runtimeMappedActivities,
       derivedFromSkillLinks: actual,
-      delta: actual - entry.runtimeMappedActivities
+      delta: actual - entry.runtimeMappedActivities,
+      idGroups: [...(activityIdsByBook.get(entry.bookId) ?? [])].reduce((groups, id) => {
+        const prefix = id.split(/[-_]/).slice(0, 3).join("-");
+        groups[prefix] = (groups[prefix] ?? 0) + 1;
+        return groups;
+      }, {})
     };
   });
 
@@ -91,7 +104,8 @@ function analyzePack(file) {
     multiBookActivityCount: multiBookActivities.length,
     rows,
     structuralErrors,
-    unmappedSample: unmappedActivities.slice(0, 12)
+    unmappedSample: unmappedActivities.slice(0, 12),
+    unmappedBySkill: [...unmappedBySkill.entries()].map(([skillId, ids]) => ({ skillId, count: ids.length, prefixes: [...new Set(ids.map((id) => id.split(/[-_]/).slice(0, 3).join("-")))] }))
   };
 }
 
@@ -111,7 +125,10 @@ const lines = [
     "|---|---:|---:|---:|",
     ...r.rows.map((row) => `|${row.bookId}|${row.catalogRuntime}|${row.derivedFromSkillLinks}|${row.delta > 0 ? "+" : ""}${row.delta}|`),
     "",
+    ...r.rows.map((row) => `- ${row.bookId} activity ID groups: ${Object.entries(row.idGroups).map(([prefix, count]) => `${prefix}=${count}`).join(", ") || "none"}`),
+    "",
     `Unmapped activity sample: ${r.unmappedSample.join(", ") || "none"}`,
+    `Unmapped by skill: ${r.unmappedBySkill.map((x) => `${x.skillId}=${x.count} [${x.prefixes.join(", ")}]`).join("; ") || "none"}`,
     `Activities linked to multiple books: ${r.multiBookActivityCount}`,
     ""
   ]),
