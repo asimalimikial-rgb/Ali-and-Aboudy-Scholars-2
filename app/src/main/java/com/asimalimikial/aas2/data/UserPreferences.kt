@@ -8,6 +8,9 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.IOException
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -16,6 +19,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 
 class UserPreferences(context: Context) {
     private val appContext = context.applicationContext
+    private val checkpointJson = Json { ignoreUnknownKeys = true }
     private val selectedLearnerKey = stringPreferencesKey("selected_learner_id")
     private val parentAppLanguageKey = stringPreferencesKey("parent_app_language")
 
@@ -43,5 +47,34 @@ class UserPreferences(context: Context) {
 
     suspend fun clearSelectedLearner() {
         appContext.dataStore.edit { preferences -> preferences.remove(selectedLearnerKey) }
+    }
+
+    /** Each learner has an independent checkpoint; switching children never overwrites the other's cursor. */
+    fun learningSessionCheckpoint(learnerId: String): Flow<LearningSessionCheckpoint?> {
+        require(learnerId.isNotBlank()) { "learnerId must not be blank" }
+        val key = stringPreferencesKey("learning_session_checkpoint_" + learnerId)
+        return appContext.dataStore.data
+            .catch { error ->
+                if (error is IOException) emit(emptyPreferences()) else throw error
+            }
+            .map { preferences ->
+                preferences[key]?.let { encoded ->
+                    runCatching { checkpointJson.decodeFromString<LearningSessionCheckpoint>(encoded) }.getOrNull()
+                }
+            }
+    }
+
+    suspend fun saveLearningSessionCheckpoint(checkpoint: LearningSessionCheckpoint) {
+        require(checkpoint.learnerId.isNotBlank()) { "learnerId must not be blank" }
+        require(checkpoint.contentPackId.isNotBlank()) { "contentPackId must not be blank" }
+        val key = stringPreferencesKey("learning_session_checkpoint_" + checkpoint.learnerId)
+        val encoded = checkpointJson.encodeToString(checkpoint)
+        appContext.dataStore.edit { preferences -> preferences[key] = encoded }
+    }
+
+    suspend fun clearLearningSessionCheckpoint(learnerId: String) {
+        require(learnerId.isNotBlank()) { "learnerId must not be blank" }
+        val key = stringPreferencesKey("learning_session_checkpoint_" + learnerId)
+        appContext.dataStore.edit { preferences -> preferences.remove(key) }
     }
 }
