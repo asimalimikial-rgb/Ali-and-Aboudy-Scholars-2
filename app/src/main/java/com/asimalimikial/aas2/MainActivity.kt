@@ -68,6 +68,7 @@ import com.asimalimikial.aas2.content.ContentPack
 import com.asimalimikial.aas2.learning.ActivitySubmissionService
 import com.asimalimikial.aas2.learning.GuidedTaskCompletionService
 import com.asimalimikial.aas2.learning.LearnerPracticeSummaryCalculator
+import com.asimalimikial.aas2.learning.LearningCoachRecommendationEngine
 import com.asimalimikial.aas2.ui.LearningExperienceScreen
 import com.asimalimikial.aas2.ui.ParentDashboardScreen
 import com.asimalimikial.aas2.ui.ParentSettingsScreen
@@ -397,10 +398,17 @@ private fun LearnerHome(
     val recommendedLearningArea = remember(loadedPack, attempts, profile.pathway) {
         val pack = loadedPack
         if (pack == null) null else {
-            val activities = ContentPackSelectionPolicy.englishActivities(pack)
-            val practicedIds = attempts.filter { it.contentPackId == pack.packId }.map { it.activityId }.toSet()
-            val nextActivity = ContentPackSelectionPolicy.nextActivity(activities, practicedIds)
-            val skill = nextActivity?.let { item -> pack.skills.firstOrNull { it.skillId == item.skillId } }
+            val recommendation = LearningCoachRecommendationEngine.recommend(
+                learnerId = profile.learnerId,
+                contentPackId = pack.packId,
+                skills = pack.skills,
+                activities = ContentPackSelectionPolicy.englishActivities(pack),
+                attempts = attempts,
+                nowEpochMillis = System.currentTimeMillis()
+            )
+            val skill = recommendation?.let { item ->
+                pack.skills.firstOrNull { it.skillId == item.skillId }
+            }
             skill?.domain?.let { ContentPackSelectionPolicy.subjectForDomain(it, profile.pathway) }
         }
     }
