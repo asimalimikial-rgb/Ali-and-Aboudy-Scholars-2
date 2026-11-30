@@ -19,6 +19,16 @@
 | [NASA Media](https://www.nasa.gov/nasa-brand-center/images-and-media/) | كثير من المواد ليست محمية بحقوق نشر أمريكية؛ استثناءات للأطراف الثالثة والشعارات والتأييد | صور علمية محددة مع التحقق من صفحة الأصل | فحص عنصر بعنصر؛ لا شعارات أو إيحاء بالتأييد |
 | [Illustrative Mathematics](https://illustrativemathematics.org/terms-of-use/) | طبعة IM K–12 الأولى 2019–2021: CC BY 4.0؛ IM v.360 K–5: CC BY-NC 4.0 | الطبعة الأولى فقط وفق attribution/indication of changes | لا تخلط الطبعات؛ لا تستخدم NC في منتج تجاري |
 
+
+| [Phonix — ajanec01/phonix](https://github.com/ajanec01/phonix) | MIT, copyright Aron Janecki 2025؛ Flutter/Material 3. ملف LICENSE مستقل تم فحصه. | تقسيم curriculum / repository / service / progress، مراحل phonics، blending/segmenting، practice، audio service، واختبارات طبقات البيانات. | أفضل مرجع بنيوي لـ Phonics على Android؛ لا ننسخ Dart مباشرة إلى Kotlin. يمكن port لمكوّنات صغيرة مع حفظ MIT notice. ملف Letters and Sounds PDF منفصل ولا يُنسخ دون فحص حقوقه. |
+| [Read Steps](https://github.com/Squidly1408/read-steps) | MIT، copyright Lucas Newman 2026؛ LICENSE مستقل. | adaptive placement test، learner path، read-along، progress محلي، جلسات قصيرة. | يمكن إعادة استخدام خوارزميات عامة بعد مراجعة الكود وإضافة MIT notice؛ لا نستورد القصص أو المحتوى دون تدقيق مستقل. Web Speech API/Browser storage غير مناسبتين كحل Android Offline-first. |
+| [Yara Reads](https://github.com/finereli/yarareads) | كود MIT، copyright Eli Finer 2026؛ القصص والصور CC BY 4.0 منفصلة؛ CMU dictionary BSD؛ خطوط Andika/Fredoka OFL 1.1؛ الصوت المسجل بصوت المؤلف ليس متاحاً تلقائياً لإعادة الاستخدام. | word-level phoneme segmentation، sound-to-word highlighting، story decodability checker الذي يرفض الكلمات خارج مجموعة الأصوات التي تعلمها الطفل. | مرجع قوي لمحرك Phonics/decodability. لا تُنسخ التسجيلات الصوتية. القصص/الصور لا تُستخدم إلا بإسناد CC BY لكل مؤلف وتوضيح التعديل؛ الأفضل إنشاء محتوى AAS2 أصلي. |
+| [Buzzphonics](https://github.com/hellodeborahuk/buzzphonics) | MIT، copyright Debbie Dann 2022؛ LICENSE مستقل. README ينسب الأيقونات إلى Freepik؛ ملفات الصوت موجودة لكن لم يظهر ترخيص منفصل لكل تسجيل. | sound chart، عرض حرف/صورة، Phase 2–5، mini matching game. | يمكن فحص/port منطق الواجهة مع MIT notice؛ لا نسخ أيقونات Freepik أو تسجيلات الصوت قبل فحص حقوق كل أصل. |
+| [Phonicorn](https://github.com/onatm/phonicorn) | MIT، copyright Onat Yiğit Mercan 2026؛ LICENSE مستقل. بيانات الكلمات والصوت تحتاج تدقيق منفصل. | بطاقة phonics تعرض word/IPA/sound segmentation/example؛ بناء قاموس قابل للبحث. | مرجع لهيكلة بطاقات الكلمات وIPA فقط. لا ننسخ قائمة الكلمات/التسجيلات قبل تدقيق المصدر؛ توليد الصوت يعتمد Google Cloud TTS، وليس Offline-first. |
+| [Brightleap](https://github.com/brightleap-app/brightleap) | MIT، copyright Brightleap 2026؛ LICENSE مستقل. | SRS engine يرتب due أولاً ثم unseen ثم mastered، ويخلط داخل كل فئة؛ audio-first، جلسات قصيرة، وصولية، بلا leaderboards أو dark patterns. | مرجع ممتاز لتصميم session queue ومبادئ UX. المحتوى موجّه إلى UK Year 6، فلا يُنقل محتواه إلى KG2/Grade 2. خوارزمية SRS الحالية في AAS2 مكتوبة من جديد ومختبرة، وليست نسخاً من هذا الكود. |
+| [Phonics Pronunciation Coach — alfredang/phonicsapp_android](https://github.com/alfredang/phonicsapp_android) | لم يُعثر على LICENSE مستقل في المستودع وقت الفحص؛ التسجيلات المذكورة في README من Wiktionary/Wikimedia Commons CC BY-SA، ولكل ملف attribution. | Android Compose، offline word recordings، accent selection، minimal pairs، articulation cues، وTTS pseudo-word cue لعرض phoneme. | مرجع تقني فقط؛ لا نسخ للكود قبل إثبات ترخيصه. لا نسخ لتسجيلات CC BY-SA دون حفظ attribution/ShareAlike والتأكد من كل ملف. التطبيق موجه للبالغين وليس للأطفال. |
+
+
 ## متطلبات قبل استيراد أي أصل
 
 1. حفظ ملف الترخيص/شروط الاستخدام بتاريخ الاسترجاع.
@@ -31,4 +41,4 @@
 
 ## قرار النسخ البرمجي
 
-سيُفضّل إعادة تنفيذ الأنماط المعمارية في Kotlin/Compose بدلاً من نسخ تطبيق ويب كامل. يمكن نسخ كود MIT فقط بعد تثبيت ملف LICENSE الفعلي والاحتفاظ بالإشعارات، مع فحص التبعيات وتراخيصها. لا تُنسخ تراخيص AGPL أو NC إلى التطبيق دون قرار قانوني منفصل.
+سيُفضّل port للمكوّنات المناسبة إلى Kotlin/Compose بدلاً من نسخ تطبيق ويب/Flutter كامل. كود MIT ذو ملف LICENSE واضح يمكن نسخه أو تعديله عند وجود حاجة تقنية حقيقية، مع حفظ إشعار حقوق النشر والترخيص وفحص التبعيات. لا يُنسخ كود من مشروع لم يُعثر له على LICENSE. لا تُنسخ تراخيص AGPL أو NC إلى التطبيق دون قرار قانوني منفصل. حتى الآن لم يُنسخ أي كود طرف ثالث إلى AAS2؛ محرك المراجعة واستعادة الجلسة كُتبا خصيصاً للمشروع.
