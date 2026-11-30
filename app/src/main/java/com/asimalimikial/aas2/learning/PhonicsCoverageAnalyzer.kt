@@ -3,12 +3,12 @@ package com.asimalimikial.aas2.learning
 import java.util.Locale
 
 /**
- * Checks an explicitly segmented word against the graphemes already taught to a learner.
+ * Checks explicit grapheme coverage for a word against the graphemes already taught to a learner.
  *
- * Segmentation is authored/reviewed curriculum data; this class does not guess English
- * pronunciation or split ambiguous spellings. That keeps decodability decisions auditable.
+ * Segmentation is authored/reviewed curriculum data. This is a coverage gate only: it does not
+ * validate phoneme correspondence, pronunciation, or split ambiguous English spellings.
  */
-object PhonicsCoverageAnalyzer {
+object GraphemeCoverageAnalyzer {
     data class WordPattern(
         val word: String,
         val graphemes: List<String>
@@ -19,7 +19,7 @@ object PhonicsCoverageAnalyzer {
         val normalizedGraphemes: List<String>,
         val unsupportedGraphemes: List<String>,
         val segmentationIsValid: Boolean,
-        val isDecodableFromTaughtGraphemes: Boolean
+        val isFullyCoveredByTaughtGraphemes: Boolean
     )
 
     fun analyze(
@@ -43,7 +43,7 @@ object PhonicsCoverageAnalyzer {
             normalizedGraphemes = graphemes,
             unsupportedGraphemes = unsupported,
             segmentationIsValid = segmentationIsValid,
-            isDecodableFromTaughtGraphemes = segmentationIsValid && unsupported.isEmpty()
+            isFullyCoveredByTaughtGraphemes = segmentationIsValid && unsupported.isEmpty()
         )
     }
 
