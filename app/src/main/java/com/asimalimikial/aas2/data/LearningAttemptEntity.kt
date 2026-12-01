@@ -1,5 +1,6 @@
 package com.asimalimikial.aas2.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -30,6 +31,7 @@ data class LearningAttemptEntity(
     val usedHint: Boolean,
     val createdAtEpochMillis: Long,
     /** False for an intermediate retry; true only when the activity is completed. */
+    @ColumnInfo(defaultValue = "1")
     val isFinalAttempt: Boolean = true,
     /**
      * Nullable so attempts created before schema version 2 remain readable.
