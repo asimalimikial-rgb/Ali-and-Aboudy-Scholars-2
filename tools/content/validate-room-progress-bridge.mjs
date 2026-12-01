@@ -9,6 +9,7 @@ const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
 
 assert.equal(androidJs, webJs, "Android and Vercel learner JavaScript must remain identical");
+assert.equal((androidJs.match(/const save=/g) || []).length, 1, "Learner progress must have exactly one save adapter");
 for (const marker of [
   "function syncNativeProgress(profile)",
   "window.AAS2Native.synchronizeProgress(profile,requestId,legacy)",
