@@ -74,7 +74,8 @@ class WebPracticeProgressService(
         activityId: String,
         selectedOptionId: String,
         usedHint: Boolean,
-        requestId: String
+        requestId: String,
+        isFinalAttempt: Boolean = true
     ): String {
         requireLearnerId(learnerId)
         require(activityId.isNotBlank() && activityId.length <= 160) { "Invalid activity ID" }
@@ -112,6 +113,7 @@ class WebPracticeProgressService(
             isCorrect = isCorrect,
             usedHint = usedHint,
             createdAtEpochMillis = createdAt,
+            isFinalAttempt = isFinalAttempt,
             contentPackId = "web-learning-library",
             contentPackVersion = libraryVersion(),
             selectedOptionId = selectedOptionId,
@@ -127,6 +129,7 @@ class WebPracticeProgressService(
                     prior.skillId == attempt.skillId &&
                     prior.isCorrect == attempt.isCorrect &&
                     prior.usedHint == attempt.usedHint &&
+                    prior.isFinalAttempt == attempt.isFinalAttempt &&
                     prior.selectedOptionId == attempt.selectedOptionId
             ) { "Attempt request ID was reused with different answer data" }
         }
@@ -173,7 +176,7 @@ class WebPracticeProgressService(
         val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson)
         val allAttempts = learningAttemptDao.observeForLearner(learnerId).first()
         val newAttempts = allAttempts.filterNot { it.attemptId in oldBaselineIds }
-        val latest = newAttempts.filter { it.isCorrect != null }
+        val latest = newAttempts.filter { it.isCorrect != null && it.isFinalAttempt }
             .groupBy { it.activityId }
             .mapValues { (_, rows) ->
                 rows.maxWithOrNull(
@@ -240,7 +243,7 @@ class WebPracticeProgressService(
     }
 
     private fun summarizeExistingAttempts(attempts: List<LearningAttemptEntity>): SnapshotValues {
-        val latest = attempts.filter { it.isCorrect != null }
+        val latest = attempts.filter { it.isCorrect != null && it.isFinalAttempt }
             .groupBy { it.activityId }
             .mapValues { (_, rows) ->
                 rows.maxWithOrNull(
