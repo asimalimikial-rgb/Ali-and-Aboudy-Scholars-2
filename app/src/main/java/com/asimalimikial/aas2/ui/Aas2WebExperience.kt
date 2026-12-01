@@ -24,13 +24,30 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 private class Aas2NativeBridge(
-    private val legacyProgressProvider: (String) -> String
+    private val webView: WebView,
+    private val bridgeScope: CoroutineScope,
+    private val legacyProgressProvider: suspend (String) -> String
 ) {
     @JavascriptInterface
-    fun legacyProgress(learnerId: String): String =
-        runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
+    fun requestLegacyProgress(learnerId: String, requestId: String) {
+        if (learnerId !in setOf("ali", "aboudy") || requestId.isBlank() || requestId.length > 128) return
+        bridgeScope.launch {
+            val payload = runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
+            val script = "if(typeof window.__aas2LegacyProgressResult==='function'){" +
+                "window.__aas2LegacyProgressResult(${JSONObject.quote(requestId)},${JSONObject.quote(payload)});}"
+            webView.post {
+                if (webView.isAttachedToWindow) webView.evaluateJavascript(script, null)
+            }
+        }
+    }
 }
 
 @Composable
@@ -42,9 +59,10 @@ fun Aas2WebExperience(
     val assetLoader = remember(context) {
         WebViewAssetLoader.Builder().addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
     }
-    val webView = remember(context, assetLoader) {
+    val bridgeScope = remember(context) { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
+    val webView = remember(context, assetLoader, bridgeScope) {
         WebView(context).apply {
-            addJavascriptInterface(Aas2NativeBridge(legacyProgressProvider), "AAS2Native")
+            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, legacyProgressProvider), "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
             overScrollMode = android.view.View.OVER_SCROLL_NEVER
@@ -99,5 +117,11 @@ fun Aas2WebExperience(
         }
     }
     AndroidView(modifier = modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), factory = { webView })
-    DisposableEffect(webView) { onDispose { webView.stopLoading(); webView.destroy() } }
+    DisposableEffect(webView, bridgeScope) {
+        onDispose {
+            bridgeScope.cancel()
+            webView.stopLoading()
+            webView.destroy()
+        }
+    }
 }
