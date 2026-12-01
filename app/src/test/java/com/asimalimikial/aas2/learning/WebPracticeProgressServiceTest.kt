@@ -163,4 +163,19 @@ class WebPracticeProgressServiceTest {
         assertEquals(2, attempts.rows.size)
     }
 
+    @Test
+    fun roomOnlyMigrationCollapsesHistoricalRetriesByLatestActivityResult() = runBlocking<Unit> {
+        val attempts = Attempts(
+            listOf(
+                LearningAttemptEntity("old-wrong", "ali", "q1", "counting", false, false, 100L),
+                LearningAttemptEntity("old-correct", "ali", "q1", "counting", true, false, 200L)
+            )
+        )
+        val result = org.json.JSONObject(service(attempts).synchronize("ali", null))
+        assertEquals(1, result.getInt("answered"))
+        assertEquals(1, result.getInt("correct"))
+        assertEquals(2, result.getInt("attempts"))
+        assertEquals(1, result.getJSONArray("seen").length())
+    }
+
 }
