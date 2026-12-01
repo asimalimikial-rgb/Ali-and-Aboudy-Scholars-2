@@ -32,7 +32,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
-import java.io.ByteArrayInputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import com.asimalimikial.aas2.learning.WebPracticeProgressService
 
