@@ -9,6 +9,8 @@ const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
 const androidHtml = fs.readFileSync("app/src/main/assets/learner/index.html", "utf8");
 const webHtml = fs.readFileSync("docs/index.html", "utf8");
+const androidCss = fs.readFileSync("app/src/main/assets/learner/styles.css", "utf8");
+const webCss = fs.readFileSync("docs/styles.css", "utf8");
 const vercelHeaders = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 const docsVercelHeaders = JSON.parse(fs.readFileSync("docs/vercel.json", "utf8"));
 
@@ -16,6 +18,7 @@ assert.equal(androidJs, webJs, "Android and Vercel learner JavaScript must remai
 assert.equal((androidJs.match(/const save=/g) || []).length, 1, "Learner progress must have exactly one save adapter");
 assert.equal((androidJs.match(/onclick="/g) || []).length, 0, "Learner shell must not contain inline event handlers");
 assert.equal(androidHtml, webHtml, "Android and Vercel learner HTML shells must remain identical");
+assert.equal(androidCss, webCss, "Android and Vercel learner styles must remain identical");
 assert.ok(androidHtml.includes("Content-Security-Policy"), "Learner HTML must declare a CSP");
 assert.deepEqual(vercelHeaders, docsVercelHeaders, "Root and docs Vercel header policies must match");
 const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key === "Content-Security-Policy");
