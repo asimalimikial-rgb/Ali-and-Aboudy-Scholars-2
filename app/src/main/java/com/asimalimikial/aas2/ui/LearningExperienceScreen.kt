@@ -471,6 +471,7 @@ fun LearningExperienceScreen(
                         practicedCount = practicedCount,
                         activityCount = lessonItems.size + lessonTasks.size,
                         enabled = lessonItems.isNotEmpty() || lessonTasks.isNotEmpty(),
+                        reviewPending = lesson.reviewStatus == "REVIEW_PENDING",
                         onClick = {
                             selectedLessonId = lesson.lessonId
                             if (lessonItems.isNotEmpty()) {
@@ -497,6 +498,7 @@ fun LearningExperienceScreen(
                         practicedCount = practicedCount,
                         activityCount = unitItems.size + unitTasks.size,
                         enabled = unitItems.isNotEmpty() || unitTasks.isNotEmpty(),
+                        reviewPending = unit.reviewStatus == "REVIEW_PENDING",
                         onClick = { selectedUnitId = unit.unitId }
                     )
                 }
@@ -684,6 +686,7 @@ private fun UnitCard(
     practicedCount: Int,
     activityCount: Int,
     enabled: Boolean = true,
+    reviewPending: Boolean = false,
     onClick: () -> Unit
 ) {
     Card(
@@ -699,10 +702,14 @@ private fun UnitCard(
                 Text(stringResource(R.string.unit_number_title, unit.sequence, unit.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
                 Text(
-                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
-                    else "Not ready yet · no approved activities",
+                    when {
+                        !enabled -> "Not ready yet · no approved activities"
+                        reviewPending -> "Review pending · $activityCount activities"
+                        else -> stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
+                    color = if (!enabled) Color(0xFF9AA5B4)
+                    else if (reviewPending) Color(0xFF9A713A) else Color(0xFF8290A2)
                 )
             }
             Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
@@ -716,6 +723,7 @@ private fun LessonCard(
     practicedCount: Int,
     activityCount: Int,
     enabled: Boolean = true,
+    reviewPending: Boolean = false,
     onClick: () -> Unit
 ) {
     Card(
@@ -731,10 +739,14 @@ private fun LessonCard(
                 Text(stringResource(R.string.lesson_number_title, lesson.sequence, lesson.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
                 Text(
-                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
-                    else "Not ready yet · no approved activities",
+                    when {
+                        !enabled -> "Not ready yet · no approved activities"
+                        reviewPending -> "Review pending · $activityCount activities"
+                        else -> stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
+                    color = if (!enabled) Color(0xFF9AA5B4)
+                    else if (reviewPending) Color(0xFF9A713A) else Color(0xFF8290A2)
                 )
             }
             Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
