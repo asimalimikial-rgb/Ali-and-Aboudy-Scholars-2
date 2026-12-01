@@ -45,7 +45,7 @@ class WebPracticeProgressService(
             // The former localStorage value was populated from Room on some
             // installations. Prefer it only when its event count is at least
             // the existing Room event count; otherwise use the richer Room log.
-            val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.size) {
+            val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.count { it.isCorrect != null }) {
                 browserSnapshot
             } else {
                 roomSnapshot
@@ -176,30 +176,20 @@ class WebPracticeProgressService(
         val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson)
         val allAttempts = learningAttemptDao.observeForLearner(learnerId).first()
         val newAttempts = allAttempts.filterNot { it.attemptId in oldBaselineIds }
-        val latest = newAttempts.filter { it.isCorrect != null && it.isFinalAttempt }
-            .groupBy { it.activityId }
-            .mapValues { (_, rows) ->
-                rows.maxWithOrNull(
-                    compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
-                )
-            }
-        var answered = baseline?.answered ?: 0
-        var correct = baseline?.correct ?: 0
-        val seen = oldSeen.toMutableSet()
+        val completed = newAttempts.filter { it.isCorrect != null && it.isFinalAttempt }
+        val latest = completed.groupBy { it.activityId }.mapValues { (_, rows) ->
+            rows.maxWithOrNull(
+                compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+            )
+        }
+        val answered = (baseline?.answered ?: 0) + completed.size
+        val correct = (baseline?.correct ?: 0) + completed.count { it.isCorrect == true }
+        val seen = oldSeen.toMutableSet().apply { addAll(completed.map { it.activityId }) }
         val needsReview = oldNeedsReview.toMutableSet()
         latest.forEach { (activityId, attempt) ->
-            val isCorrect = attempt?.isCorrect == true
-            if (activityId in oldSeen) {
-                if (activityId in oldNeedsReview && isCorrect) correct++
-                if (activityId !in oldNeedsReview && !isCorrect) correct--
-            } else {
-                answered++
-                if (isCorrect) correct++
-            }
-            seen += activityId
-            if (isCorrect) needsReview -= activityId else needsReview += activityId
+            if (attempt?.isCorrect == true) needsReview -= activityId else needsReview += activityId
         }
-        val ordered = latest.values.filterNotNull().sortedWith(
+        val ordered = completed.sortedWith(
             compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
         )
         var streak = 0
@@ -243,14 +233,13 @@ class WebPracticeProgressService(
     }
 
     private fun summarizeExistingAttempts(attempts: List<LearningAttemptEntity>): SnapshotValues {
-        val latest = attempts.filter { it.isCorrect != null && it.isFinalAttempt }
-            .groupBy { it.activityId }
-            .mapValues { (_, rows) ->
-                rows.maxWithOrNull(
-                    compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
-                )
-            }
-        val ordered = latest.values.filterNotNull().sortedWith(
+        val completed = attempts.filter { it.isCorrect != null && it.isFinalAttempt }
+        val latest = completed.groupBy { it.activityId }.mapValues { (_, rows) ->
+            rows.maxWithOrNull(
+                compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+            )
+        }
+        val ordered = completed.sortedWith(
             compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
         )
         var streak = 0
@@ -263,13 +252,12 @@ class WebPracticeProgressService(
                 streak = 0
             }
         }
-        val seen = latest.keys
         return SnapshotValues(
-            answered = latest.size,
-            correct = latest.values.count { it?.isCorrect == true },
+            answered = completed.size,
+            correct = completed.count { it.isCorrect == true },
             bestStreak = best,
-            attempts = attempts.size,
-            seen = seen,
+            attempts = attempts.count { it.isCorrect != null },
+            seen = latest.keys,
             needsReview = latest.filterValues { it?.isCorrect == false }.keys
         )
     }
