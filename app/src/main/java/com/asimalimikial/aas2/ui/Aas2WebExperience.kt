@@ -32,6 +32,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import java.io.ByteArrayInputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import com.asimalimikial.aas2.learning.WebPracticeProgressService
 
@@ -141,6 +142,14 @@ fun Aas2WebExperience(
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                     if (request.isForMainFrame && !isTrustedLearnerAssetUrl(request.url.toString())) {
                         trustedOrigin.set(false)
+                        return WebResourceResponse(
+                            "text/plain",
+                            "UTF-8",
+                            403,
+                            "Blocked",
+                            mapOf("Cache-Control" to "no-store"),
+                            ByteArrayInputStream(ByteArray(0))
+                        )
                     }
                     return assetLoader.shouldInterceptRequest(request.url) ?: super.shouldInterceptRequest(view, request)
                 }
