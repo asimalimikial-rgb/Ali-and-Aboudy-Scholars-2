@@ -30,28 +30,64 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import com.asimalimikial.aas2.learning.WebPracticeProgressService
 
 private class Aas2NativeBridge(
     private val webView: WebView,
     private val bridgeScope: CoroutineScope,
-    private val legacyProgressProvider: suspend (String) -> String
+    private val progressService: WebPracticeProgressService
 ) {
     @JavascriptInterface
-    fun requestLegacyProgress(learnerId: String, requestId: String) {
-        if (learnerId !in setOf("ali", "aboudy") || requestId.isBlank() || requestId.length > 128) return
+    fun synchronizeProgress(learnerId: String, requestId: String, legacyProgressJson: String) {
+        if (!validLearner(learnerId) || !validRequestId(requestId)) return
         bridgeScope.launch {
-            val payload = runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
-            val script = "if(typeof window.__aas2LegacyProgressResult==='function'){" +
-                "window.__aas2LegacyProgressResult(${JSONObject.quote(requestId)},${JSONObject.quote(payload)});}"
-            webView.post { runCatching { webView.evaluateJavascript(script, null) } }
+            val result = runCatching { progressService.synchronize(learnerId, legacyProgressJson) }
+            dispatch("window.__aas2ProgressResult", requestId, result)
         }
     }
-}
 
+    @JavascriptInterface
+    fun submitPracticeAttempt(
+        learnerId: String,
+        activityId: String,
+        selectedOptionId: String,
+        usedHint: Boolean,
+        requestId: String
+    ) {
+        if (!validLearner(learnerId) || !validRequestId(requestId)) return
+        bridgeScope.launch {
+            val result = runCatching {
+                progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId)
+            }
+            dispatch("window.__aas2AttemptResult", requestId, result)
+        }
+    }
+
+    @JavascriptInterface
+    fun resetPracticeProgress(learnerId: String, requestId: String) {
+        if (!validLearner(learnerId) || !validRequestId(requestId)) return
+        bridgeScope.launch {
+            val result = runCatching { progressService.reset(learnerId) }
+            dispatch("window.__aas2ResetResult", requestId, result)
+        }
+    }
+
+    private fun dispatch(callback: String, requestId: String, result: Result<String>) {
+        val payload = JSONObject.quote(result.getOrDefault("{}"))
+        val error = JSONObject.quote(result.exceptionOrNull()?.message.orEmpty())
+        val script = "if(typeof $callback==='function'){$callback(" +
+            "${JSONObject.quote(requestId)},$payload,$error);}"
+        webView.post { runCatching { webView.evaluateJavascript(script, null) } }
+    }
+
+    private fun validLearner(learnerId: String) = learnerId == "ali" || learnerId == "aboudy"
+    private fun validRequestId(requestId: String) =
+        requestId.matches(Regex("[A-Za-z0-9._-]{8,120}"))
+}
 @Composable
 fun Aas2WebExperience(
     modifier: Modifier = Modifier,
-    legacyProgressProvider: suspend (String) -> String = { "{}" }
+    progressService: WebPracticeProgressService
 ) {
     val context = LocalContext.current
     val assetLoader = remember(context) {
@@ -60,7 +96,7 @@ fun Aas2WebExperience(
     val bridgeScope = remember(context) { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
     val webView = remember(context, assetLoader, bridgeScope) {
         WebView(context).apply {
-            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, legacyProgressProvider), "AAS2Native")
+            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, progressService), "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
             overScrollMode = android.view.View.OVER_SCROLL_NEVER
