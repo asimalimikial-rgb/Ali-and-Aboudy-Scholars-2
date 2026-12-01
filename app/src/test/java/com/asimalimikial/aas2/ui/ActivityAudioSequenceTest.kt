@@ -24,6 +24,14 @@ class ActivityAudioSequenceTest {
     }
 
     @Test
+    fun optionsStillPlayInOrderWhenQuestionRecordingIsAbsent() {
+        assertEquals(
+            listOf("option-a.ogg", "option-b.ogg", "option-c.ogg"),
+            ActivityAudioSequence.question(null, listOf("option-a.ogg", "option-b.ogg", "option-c.ogg"))
+        )
+    }
+
+    @Test
     fun answerFeedbackPrecedesTheSpokenCorrectAnswer() {
         assertEquals(
             listOf("well-done.ogg", "option-b.ogg"),
