@@ -3,7 +3,7 @@ const p=JSON.parse(fs.readFileSync("app/src/main/assets/content-packs/aas2-grade
 const e=JSON.parse(fs.readFileSync("content/staging/english-world-level2-original-activity-drafts-v0.1.json","utf8"));
 const m=JSON.parse(fs.readFileSync("content/staging/mathematics-books-original-activity-drafts-v0.1.json","utf8"));
 const scienceFiles=["content/staging/science-g2-unit-03-senses-draft-v0.1.json","content/staging/science-g2-unit-04-materials-draft-v0.1.json","content/staging/science-g2-unit-05-night-sky-draft-v0.1.json"].map(x=>JSON.parse(fs.readFileSync(x,"utf8")));
-assert.equal(p.version,"0.4.8");assert.equal(p.books.length,5);assert.equal(p.units.length,46);assert.equal(p.lessons.length,76);assert.equal(p.activities.length,367);
+assert.equal(p.version,"0.4.9");assert.equal(p.books.length,5);assert.equal(p.units.length,46);assert.equal(p.lessons.length,76);assert.equal(p.activities.length,367);
 const lessonSkills=new Map();for(const lesson of p.lessons)for(const skill of lesson.skillIds){if(!lessonSkills.has(skill))lessonSkills.set(skill,[]);lessonSkills.get(skill).push(lesson.lessonId);}
 const english=p.activities.filter(x=>x.activityId.startsWith("aas2-ew2-"));assert.equal(english.length,52);assert.equal(e.summary.runtimeMapped,52);
 for(const x of e.records){const a=p.activities.find(y=>y.activityId===x.activityId);assert.ok(a,"English activity missing: "+x.activityId);assert.equal(a.skillId,x.skillId);assert.equal(lessonSkills.get(x.skillId)?.length,1);assert.equal(lessonSkills.get(x.skillId)[0],x.lessonId);}
