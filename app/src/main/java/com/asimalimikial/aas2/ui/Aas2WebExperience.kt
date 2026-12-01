@@ -56,7 +56,7 @@ private class Aas2NativeBridge(
         isFinalAttempt: Boolean,
         requestId: String
     ) {
-        if (!validLearner(learnerId) || !validRequestId(requestId)) return
+        if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
         bridgeScope.launch {
             val result = runCatching {
                 progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId, isFinalAttempt)
@@ -67,7 +67,7 @@ private class Aas2NativeBridge(
 
     @JavascriptInterface
     fun resetPracticeProgress(learnerId: String, requestId: String) {
-        if (!validLearner(learnerId) || !validRequestId(requestId)) return
+        if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
         bridgeScope.launch {
             val result = runCatching { progressService.reset(learnerId) }
             dispatch("window.__aas2ResetResult", requestId, result)
