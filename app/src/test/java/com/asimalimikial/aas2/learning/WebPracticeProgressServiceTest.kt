@@ -57,6 +57,7 @@ class WebPracticeProgressServiceTest {
             rows[snapshot.learnerId] = snapshot
             return 1L
         }
+        override suspend fun replace(snapshot: LegacyProgressSnapshotEntity) { rows[snapshot.learnerId] = snapshot }
         override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
         override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
     }
@@ -132,8 +133,15 @@ class WebPracticeProgressServiceTest {
         assertEquals(0, reset.getInt("answered"))
         assertTrue(attempts.rows.none { it.learnerId == "ali" })
         assertTrue(attempts.rows.any { it.learnerId == "aboudy" })
-        assertEquals(null, snapshots.findForLearner("ali"))
+        val tombstone = snapshots.findForLearner("ali")
+        assertTrue(tombstone != null)
+        assertEquals(0, tombstone?.answered)
         assertTrue(snapshots.findForLearner("aboudy") != null)
+        val afterRetry = org.json.JSONObject(
+            service.synchronize("ali", """{"answered":9,"correct":9,"bestStreak":9,"attempts":12,"seen":["q1"],"needsReview":[]}""")
+        )
+        assertEquals(0, afterRetry.getInt("answered"))
+        assertEquals(0, afterRetry.getInt("attempts"))
     }
     @Test
     fun intermediateWrongRetryIsStoredButDoesNotCountAsCompletedQuestion() = runBlocking<Unit> {
