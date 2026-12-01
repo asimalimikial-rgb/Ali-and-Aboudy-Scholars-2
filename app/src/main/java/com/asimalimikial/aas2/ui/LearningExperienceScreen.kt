@@ -430,29 +430,21 @@ fun LearningExperienceScreen(
             }
 
             selectedLesson != null -> {
-                Text(selectedLesson.title, style = MaterialTheme.typography.headlineSmall)
-                lessonActivities.forEachIndexed { index, activity ->
-                    ActivityCatalogueCard(
-                        index = index + 1,
-                        activity = activity,
-                        isPractised = activity.activityId in practicedActivityIds,
-                        onClick = { selectedGuidedTaskId = null; selectedActivityId = activity.activityId }
-                    )
-                }
                 val lessonGuidedTasks = guidedTasks.filter { it.lessonId == selectedLessonId }
-                lessonGuidedTasks.forEachIndexed { index, task ->
-                    GuidedTaskCatalogueCard(
-                        index = lessonActivities.size + index + 1,
-                        task = task,
-                        isCompleted = task.activityId in completedGuidedTaskIds,
-                        onClick = { selectedActivityId = null; selectedGuidedTaskId = task.activityId }
-                    )
+                LaunchedEffect(selectedLessonId, lessonActivities, lessonGuidedTasks) {
+                    if (selectedActivityId == null && selectedGuidedTaskId == null) {
+                        if (lessonActivities.isNotEmpty()) {
+                            selectedActivityId = lessonActivities.first().activityId
+                        } else {
+                            selectedGuidedTaskId = lessonGuidedTasks.firstOrNull()?.activityId
+                        }
+                    }
                 }
                 if (lessonActivities.isEmpty() && lessonGuidedTasks.isEmpty()) {
                     Text(
-                        stringResource(R.string.lesson_activities_in_preparation),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        "Not ready yet · no approved activities are mapped to this lesson.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFF78859A)
                     )
                 }
             }
@@ -658,21 +650,24 @@ private fun BookCard(
     activityCount: Int,
     onClick: () -> Unit
 ) {
-    Card(modifier = modifier.fillMaxWidth().heightIn(min = 150.dp).clickable(onClick = onClick),
-        shape = RoundedCornerShape(21.dp), colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
-        Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+    Card(
+        modifier = modifier.fillMaxWidth().heightIn(min = 150.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(21.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
             Text("📚", style = MaterialTheme.typography.headlineMedium)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(book.title, style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(
-                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
-                    else "Not ready yet · no approved activities",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
-                )
-            }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(book.title, style = MaterialTheme.typography.titleMedium,
+                color = Color(0xFF263D5B), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.learning_area_progress, practicedCount, activityCount),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF8290A2)
+            )
         }
     }
 }
@@ -697,10 +692,14 @@ private fun UnitCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(R.string.unit_number_title, unit.sequence, unit.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+                Text(
+                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    else "Not ready yet · no approved activities",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
+                )
             }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
         }
     }
 }
@@ -725,10 +724,14 @@ private fun LessonCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(R.string.lesson_number_title, lesson.sequence, lesson.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+                Text(
+                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    else "Not ready yet · no approved activities",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
+                )
             }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
         }
     }
 }
