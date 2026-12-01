@@ -89,7 +89,15 @@ jobs:
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
           EXPECTED="4F:AE:5E:8A:16:1B:A0:AD:68:33:26:3D:3A:FA:2C:48:C4:BD:84:10:96:8F:6C:E8:CD:42:42:BC:B8:82:28:7C"
-          grep -F "$EXPECTED" "$RUNNER_TEMP/apk-signature.txt"
+          EXPECTED_NORMALIZED="$(printf '%s' "$EXPECTED" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          ACTUAL_NORMALIZED="$(awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print tolower($2); exit}' "$RUNNER_TEMP/apk-signature.txt" | tr -d ':')"
+          if [ "$ACTUAL_NORMALIZED" != "$EXPECTED_NORMALIZED" ]; then
+            echo "::error::APK certificate fingerprint does not match the configured release certificate."
+            echo "Expected SHA-256: $EXPECTED_NORMALIZED"
+            echo "Actual SHA-256:   $ACTUAL_NORMALIZED"
+            exit 1
+          fi
+          echo "APK signature verified and certificate fingerprint matched."
           BYTES="$(stat -c '%s' "$APK")"
           SHA="$(sha256sum "$APK" | awk '{print $1}')"
           echo "apk_sha=$SHA" >> "$GITHUB_OUTPUT"
