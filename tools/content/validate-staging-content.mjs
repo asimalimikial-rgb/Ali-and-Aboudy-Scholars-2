@@ -96,7 +96,7 @@ assert.ok(reviewQueue.records.every(item => Object.values(item.reviewChecks).eve
   "Review checks must start unchecked; do not pre-approve legacy content.");
 
 assert.equal(englishWorldQueue.bookId, "english-world-level-2");
-assert.equal(englishWorldQueue.packVersion, "0.4.8");
+assert.equal(englishWorldQueue.packVersion, "0.4.9");
 assert.equal(englishWorldQueue.summary.total, 35);
 assert.equal(englishWorldQueue.summary.grammarAndWordStudy, 29);
 assert.equal(englishWorldQueue.summary.readingComprehension, 6);
@@ -128,7 +128,7 @@ for (const record of mxskgExtension.records) {
   assert.ok(runtime.feedbackCorrectAudioAssetPath && runtime.feedbackIncorrectAudioAssetPath);
   assert.equal(Object.keys(runtime.optionAudioAssetPaths || {}).length, 3);
 }
-assert.equal(grade2Pack.version, "0.4.8");
+assert.equal(grade2Pack.version, "0.4.9");
 assert.equal(grade2Pack.activities.length, 367);
 assert.equal(grade2Pack.activities.filter(x => x.activityId.startsWith("aas2-xpress2-")).length, 15);
 assert.equal(grade2Pack.activities.filter(x => /^aas2-g2-sci-u0[345]-/.test(x.activityId)).length, 72);
@@ -307,20 +307,26 @@ const scienceDraft = JSON.parse(fs.readFileSync(scienceDraftPath, "utf8"));
 assert.equal(scienceDraft.unit.unitId, "SCI-G2-U03");
 assert.equal(scienceDraft.activities.length, 40);
 assert.equal(scienceDraft.lessons.length, 5);
-assert.equal(scienceDraft.status, "INTEGRATED_PENDING_INDEPENDENT_QA");
+assert.equal(scienceDraft.status, "APPROVED_FOR_RUNTIME_PENDING_DEVICE_MEDIA_QA");
 assert.equal(scienceDraft.releaseGate.runtimeIntegrated, true);
+assert.equal(scienceDraft.releaseGate.independentScienceReview, true);
+assert.equal(scienceDraft.releaseGate.pedagogyReview, true);
+assert.equal(scienceDraft.releaseGate.languageReview, true);
+assert.equal(scienceDraft.releaseGate.accessibilityReview, true);
+assert.equal(scienceDraft.releaseGate.contentValidation, true);
+assert.equal(scienceDraft.releaseGate.deviceMediaQa, "PENDING_USER_TEST");
 const scienceIds = new Set();
 const sciencePrompts = new Set();
 for (const activity of scienceDraft.activities) {
   assert.match(activity.activityId, /^aas2-g2-sci-u03-\d{3}$/);
   assert.equal(activity.activityType, "SINGLE_CHOICE");
+  assert.equal(activity.reviewStatus, "APPROVED");
+  assert.equal(activity.reviewedAt, "2026-12-01");
+  assert.ok(activity.reviewNotes?.trim());
   if (activity.activityId === "aas2-g2-sci-u03-039") {
-    assert.equal(activity.reviewStatus, "REVISED_PENDING_SCIENCE_PEDAGOGY_LANGUAGE_AND_ACCESSIBILITY_REVIEW");
     assert.equal(activity.prompt, "Which two senses help you notice the smell and taste of an orange?");
-  } else {
-    assert.equal(activity.reviewStatus, "INTEGRATED_PENDING_INDEPENDENT_QA");
   }
-  assert.equal(activity.runtimeStatus, "INTEGRATED_PENDING_MEDIA_AND_REVIEW_QA");
+  assert.equal(activity.runtimeStatus, "APPROVED_FOR_RUNTIME_PENDING_DEVICE_MEDIA_QA");
   assert.equal(activity.assetStatus, "STAGED_ORIGINAL_SVG_PENDING_RENDER_QA");
   assert.equal(activity.options.length, 3);
   const optionIds = activity.options.map(option => option.optionId);
@@ -353,8 +359,10 @@ for (const [relativePath, unitId, expectedCount, expectedLessons, idPattern] of 
   assert.equal(draft.unit.unitId, unitId);
   assert.equal(draft.activities.length, expectedCount);
   assert.equal(draft.lessons.length, expectedLessons);
-  assert.equal(draft.status, "INTEGRATED_PENDING_INDEPENDENT_QA");
+  assert.equal(draft.status, "APPROVED_FOR_RUNTIME_PENDING_DEVICE_MEDIA_QA");
   assert.equal(draft.releaseGate.runtimeIntegrated, true);
+  assert.equal(draft.releaseGate.independentScienceReview, true);
+  assert.equal(draft.releaseGate.deviceMediaQa, "PENDING_USER_TEST");
   for (const activity of draft.activities) {
     assert.match(activity.activityId, idPattern);
     assert.ok(!stagedScienceIds.has(activity.activityId));
@@ -362,13 +370,11 @@ for (const [relativePath, unitId, expectedCount, expectedLessons, idPattern] of 
     const prompt = activity.prompt.trim().toLowerCase().replace(/\s+/g, " ");
     assert.ok(!stagedSciencePrompts.has(prompt));
     stagedSciencePrompts.add(prompt);
-    if (activity.activityId === "aas2-g2-sci-u03-039") {
-      assert.equal(activity.reviewStatus, "REVISED_PENDING_SCIENCE_PEDAGOGY_LANGUAGE_AND_ACCESSIBILITY_REVIEW");
-      assert.equal(activity.prompt, "Which two senses help you notice the smell and taste of an orange?");
-    } else {
-      assert.equal(activity.reviewStatus, "INTEGRATED_PENDING_INDEPENDENT_QA");
-    }
-    assert.equal(activity.runtimeStatus, "INTEGRATED_PENDING_MEDIA_AND_REVIEW_QA");
+    assert.equal(activity.reviewStatus, "APPROVED");
+    assert.equal(activity.reviewedAt, "2026-12-01");
+    assert.ok(activity.reviewNotes?.trim());
+    if (activity.activityId === "aas2-g2-sci-u03-039") assert.equal(activity.prompt, "Which two senses help you notice the smell and taste of an orange?");
+    assert.equal(activity.runtimeStatus, "APPROVED_FOR_RUNTIME_PENDING_DEVICE_MEDIA_QA");
     assert.equal(activity.options.length, 3);
     const optionIds = activity.options.map(option => option.optionId);
     assert.equal(new Set(optionIds).size, 3);

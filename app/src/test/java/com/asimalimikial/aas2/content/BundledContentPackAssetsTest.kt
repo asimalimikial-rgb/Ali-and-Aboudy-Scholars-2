@@ -55,7 +55,7 @@ class BundledContentPackAssetsTest {
     fun grade2PackLoadsBookUnitLessonAndExpandedEnglishScienceContent() = runBlocking<Unit> {
         val pack = repository.load("aas2-grade2-foundation")
         assertEquals("GRADE_2", pack.learnerPath)
-        assertEquals("0.4.8", pack.version)
+        assertEquals("0.4.9", pack.version)
         assertEquals(4, pack.schemaVersion)
         assertEquals(94, pack.skills.size)
         assertEquals(367, pack.activities.size)
@@ -91,6 +91,26 @@ class BundledContentPackAssetsTest {
         val measureActivity = pack.activities.single { it.activityId == "g2-measure-02-en" }
         assertTrue(measureActivity.prompt.contains("120 cm"))
         assertEquals("a", measureActivity.correctOptionId)
+    }
+
+    @Test
+    fun scienceUnitsThreeToFiveAreIndividuallyReviewedAndApproved() = runBlocking<Unit> {
+        val pack = repository.load("aas2-grade2-foundation")
+        val units = setOf("SCI-G2-U03", "SCI-G2-U04", "SCI-G2-U05")
+        val reviewed = pack.activities.filter { it.unitId in units }
+        assertEquals(72, reviewed.size)
+        assertEquals(72, reviewed.map { it.activityId }.distinct().size)
+        assertTrue(reviewed.all { it.reviewStatus == "APPROVED" && it.reviewedAt == "2026-12-01" && !it.reviewNotes.isNullOrBlank() })
+        assertTrue(reviewed.all { it.options.size == 3 && it.options.map { o -> o.text }.distinct().size == 3 })
+        assertTrue(reviewed.all { it.options.count { o -> o.optionId == it.correctOptionId } == 1 })
+        assertTrue(reviewed.all { it.optionRationales.keys == it.options.map { o -> o.optionId }.toSet() })
+        assertTrue(reviewed.all { it.optionRationales.values.all(String::isNotBlank) })
+        assertTrue(reviewed.all { it.promptImageAssetPath?.startsWith("question-art/") == true })
+        assertTrue(reviewed.all { it.promptAudioAssetPath?.startsWith("speech/") == true })
+        assertTrue(reviewed.all { it.options.all { o -> it.optionAudioAssetPaths[o.optionId]?.startsWith("speech/") == true } })
+        assertTrue(pack.units.filter { it.unitId in units }.all { it.reviewStatus == "APPROVED" })
+        assertTrue(pack.lessons.filter { it.unitId in units }.all { it.reviewStatus == "APPROVED" })
+        assertTrue(ContentPackValidator.validate(pack).errors.joinToString(), ContentPackValidator.validate(pack).isValid)
     }
 
     @Test

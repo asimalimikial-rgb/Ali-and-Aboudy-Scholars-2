@@ -2,7 +2,7 @@
 
 **Draft:** v0.1  
 **Learner:** Aboudy — Grade 2  
-**Status:** The 40 draft activities are present in the current Vercel catalogue and Android runtime pack. They remain **Review pending** and are not approved for production use until the independent science, pedagogy, safety and media QA gates below pass.
+**Status:** Approved on 1 December 2026 after individual review of all 40 questions. Physical-device audio and image QA remains pending until APK installation and user testing.
 
 ## Scope
 
@@ -48,3 +48,13 @@ This original AAS2 unit follows the scope-level sequence for Macmillan Science L
 ## Audio regeneration update — 24 November 2026
 
 The revised prompt for `aas2-g2-sci-u03-039` now has a regenerated prompt clip in the 432-file staging audio batch. The item remains pending transcript verification, native-speaker pronunciation/accent review, acoustic playback QA and Android playback validation.
+
+
+## Final content approval — 1 December 2026
+
+All questions in this unit passed individual science accuracy, answer-key uniqueness, distractor rationale, Grade 2 language, safety and lesson-alignment review. Each item carries `reviewStatus = APPROVED` and `reviewedAt = 2026-12-01`. See `docs/units/science-g2-units-03-05-qa-review-v1.0.md` for the item-level register. Physical-device audio and image acceptance remains pending until the new APK is installed.
+
+
+## Final content approval — 1 December 2026
+
+All questions in this unit passed individual science accuracy, answer-key uniqueness, distractor rationale, Grade 2 language, safety and lesson-alignment review. Each item carries `reviewStatus = APPROVED` and `reviewedAt = 2026-12-01`. See `docs/units/science-g2-units-03-05-qa-review-v1.0.md` for the item-level register. Physical-device audio and image acceptance remains pending until the new APK is installed.

@@ -77,6 +77,19 @@ class ContentPackValidatorTest {
         assertTrue(result.errors.joinToString(), result.isValid)
     }
 
+    @Test fun approvedActivityRequiresReviewDateAndNotes() {
+        val result = ContentPackValidator.validate(validPack(activities = listOf(validActivity().copy(reviewStatus = "APPROVED"))))
+        assertFalse(result.isValid)
+        assertTrue(result.errors.any { it.contains("valid reviewedAt date") })
+        assertTrue(result.errors.any { it.contains("reviewNotes") })
+    }
+
+    @Test fun approvedActivityWithReviewEvidenceIsAccepted() {
+        val activity = validActivity().copy(reviewStatus = "APPROVED", reviewedAt = "2026-12-01", reviewNotes = "Science, key, language and safety review passed.")
+        val result = ContentPackValidator.validate(validPack(activities = listOf(activity)))
+        assertTrue(result.errors.joinToString(), result.isValid)
+    }
+
     @Test fun arabicScriptIsRejectedFromEnglishPromptsOptionsAndRationales() {
         val activity = validActivity().copy(
             prompt = "كم تفاحة ترى؟",

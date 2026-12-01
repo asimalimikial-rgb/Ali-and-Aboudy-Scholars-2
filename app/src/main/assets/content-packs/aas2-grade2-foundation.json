@@ -1,6 +1,6 @@
 {
   "packId": "aas2-grade2-foundation",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "schemaVersion": 4,
   "learnerPath": "GRADE_2",
   "sourceReferences": [
@@ -13481,7 +13481,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d89c240a6b810c25796aac1deb39035dd4642f85c5a5d0b56d34bfbd70c2644b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ca1e278ae6f6f555e28b9a6e3890556f07f6d287b9dfab146251328c5c0adf80.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-001.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-001.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-002",
@@ -13528,7 +13531,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d89d4de907f4fb6661ed0a90b6f6460f7443228745aef0c20a7fb79e1323189d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d961cee7dd76e484337c5537845c46c82ea84f36c09722d5de49e1c4ea169d47.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-002.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-002.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-003",
@@ -13574,7 +13580,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7be84d84bddc0923e6ba4450b75c4f09323eefafde49e106fe751f0c6e25135b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/cce5091fa9c0a3610817bb5d63d0bc3a5e01e929c33697f7ef0c0540c1299684.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-003.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-003.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-004",
@@ -13620,7 +13629,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d1ea1938d3fb8694c8cdde0954ebbc513587bd019ff68f72e59510a215001931.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/42c90e566a55daad0fed2b3182b5301806338fb85927b7916c33623474d9f377.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-004.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-004.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-005",
@@ -13667,7 +13679,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b1d59fbd8a708d6f3c6a1bf57043098dabb7056e6e1ed5d125199a1fa432940f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/bfe99d5880a820aa3796306a49f50932e9ac35eb8d54da467f9965adf7010655.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-005.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-005.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-006",
@@ -13714,7 +13729,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/427db5aa72080b9bc35d873cca9aa6d84166348c169fb5a01e386b1e06ff501d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4a8bfaf49af70da62a5ce145e453e83b9dca86a6a27180801fea745163fcd0a4.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-006.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-006.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-007",
@@ -13761,7 +13779,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/e8a0b410c1cb5ec0c6219221443b3b01f23e69a90735fa7bf4f3d7b01335326d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7cf149fdfaf166dc9f14aa52a5a8fb9c3a6c3a34774b9230d541a94280c8ee0b.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-007.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-007.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-008",
@@ -13808,7 +13829,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7a745d6fdde8404f837586b941e2075a3ca24b76c9a60bd009a6c04cf0516b61.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/97f31847490c99a5e5fa746fbf03d400cea1f375f59559e723f0a01cc4cc5d0f.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-008.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-008.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-009",
@@ -13852,7 +13876,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/1a90b99374a40083d64cab5ce99afe2e0f6f64426503eece956141f5e44883d5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/42018fd4d80461d7959e027283ef3b249eb721d02c1b41dfa5b5658bc617c032.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-009.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-009.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-010",
@@ -13898,7 +13925,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/ad807b5f0e3c5f392341bd9c29c74630b5a356fc5f6c6d42f1b072d457286763.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4b2a0c0f77e2a3496b47d3bcb6b650f7a716cf4573a0b634ffaec9b6d0dd7bce.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-010.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-010.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-011",
@@ -13944,7 +13974,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/fbef97cc3fdc3620d1685557126a8b42af64dfe19667eeea1bf6129c5f2346d3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c966308b13344887103dd5ea65025ded9b9544bdb07a6fb87077b9d3fb720fc1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-011.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-011.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-012",
@@ -13988,7 +14021,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/4891cb16e760e53601326927c13ecbb58b0a7d3eadfc65491be08db09d64fd53.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ccacbd3964198ae8bd7554332fa6c52036e15caf1cc4b7dd972e22449de442b1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-012.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-012.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-013",
@@ -14033,7 +14069,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/4d5ad8079e487d447cb913fa08cc7ccc61dabaac8522acc6054c7d45e37f163f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8099a2862a19ca0a4273eaa9d236dbdca2a76bf3417c6e5eca207668df06b8fb.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-013.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-013.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-014",
@@ -14079,7 +14118,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/12583032ed1f743ca3f3843a28ce458978e021f44e0015b70f99179ca8b8644d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/17cf4de0dc3310ce94217ef5fe3cf8c4619590d19098fdfbe615bf37f49c5cf1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-014.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-014.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-015",
@@ -14124,7 +14166,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/e75523df6c3f5d6087961fd7f7c7801b4cb5b72e0749716b962e83a006cb9797.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9429e6c37f57d39285e1f5791def8532c7c6c33e1eefcb325586426c91629306.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-015.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-015.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-016",
@@ -14170,7 +14215,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/66aa1ff42b5f8c14f4176d8801adc9e24a69520c2a4a1e04f6420003f413c6cc.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e39ee5f1791d7599365ac5b7cbf140426997f1b225653d3861213474249fbbc1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-016.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-016.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-017",
@@ -14217,7 +14265,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/241c3f4ad17c89452560950eead1ded76ae07088f2c1409da04619c96bb843c5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/65aa14ba3214509d1d5947ef9314e85363b63b01fad33ff0e8300946174f1997.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-017.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-017.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-018",
@@ -14264,7 +14315,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/800ba13da2f980565317481d6df84db4a7716d80adf6d79f4343106ed688801c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e58e2d3ac847d39701c3f7ec97a94cc29c68bfb5f47894eba143ca40fdef9052.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-018.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-018.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-019",
@@ -14311,7 +14365,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/9772d4fe82562f27a1bf87ba949d133487b810efd3341c54fa070f8defe30eb0.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/27ccb6a57aa53a75065a26af77620fb19402f690dba5d6d9b5bd3f9b3bc6db0a.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-019.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-019.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-020",
@@ -14358,7 +14415,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7e1bc06bcfd01635be889a57f7b4b98b3c50139b79c3696ac35f140c4dc5c1c7.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/597c286244fb771fd177773edef9a0c7859f3d2e869fac12e6171d22a7e2f464.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-020.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-020.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-021",
@@ -14405,7 +14465,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/ea5778b26e574b6e329f3e78c3e24b547f8442bd1f82bb2d37166385c2c78c41.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/afec65452c997f0193f48365021f3319cbb1791ca9341749af15e997ebc8f9ed.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-021.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-021.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-022",
@@ -14451,7 +14514,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/9f38119062eddc898872441854a4fe3389a71454f1128f8ed5abac1da6ee1c62.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6b12978166edbca3b2bde1ffe2165a24b0485b9fc4847a0f49874c5e34822ec1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-022.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-022.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-023",
@@ -14498,7 +14564,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/aa3da5dd38a1b2aad5d8a1d6f3580c8a200bb2df6b52be392fd2176bf7f05fe1.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/fd8c10769edaad7b5f00baca4dc34dfa65b4d81e16c470d5bc22982911bbe1ea.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-023.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-023.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-024",
@@ -14544,7 +14613,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/8414ac306a45c4b7b5cf037865cdb5f5cd9c375eb24c15c6f261ad3aa6a1187c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/abc42b6aff47dca0ecce0a6e5cff6944eedba34acfa5c82ad0f79115eb2c73f9.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-024.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-024.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-025",
@@ -14588,7 +14660,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/cd62e1893c895b0810c1bd6d3fb68a22ecd3e7642fa7571025192a10d36a1ced.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d6d8b58e62e79336404e13ec2d76e6be48818edb7863bb415479db1410b49a0e.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-025.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-025.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-026",
@@ -14635,7 +14710,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/2ae63b3b001c84d911d37b488eb6f320a048261268301fd1b69c1ffee06e7128.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4c97cce5ad01152b7a4898b22e2b8fe4554a963d08697df2db843beb87c69008.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-026.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-026.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-027",
@@ -14682,7 +14760,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5bd9760389d61d01cda9f636f7fafb1c287f83c70c9988048ceed746951e9cb3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5af4c490b4f510055526d20c0c7fc61b70a2ceb4abbee0b66e663064a30d6b10.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-027.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-027.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-028",
@@ -14728,7 +14809,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b5bf92460472f40c46c15d3209ba1439f6a616692001341af797d59e90a4e90b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4e64ab78676a26d475e8a1980bff2d12533e8f9bfdec68846da323235909dd04.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-028.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-028.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-029",
@@ -14773,7 +14857,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/bf9cd7ecb57f2bd06b3d4e84f0a85ba72a5bce156e93ec4585350f11a190f72e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/903554f6eee350d13dbc96747f339649067d3d47a10d2fd14f056628b6c216cf.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-029.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-029.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-030",
@@ -14820,7 +14907,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/9c467c10d319bc660a210a81a6414c1fe456501082beea1ff16db2cda282996f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7052d6ce95f2454a278bcc8b67c60d7217062330100198a81161313a7d39c8fb.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-030.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-030.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-031",
@@ -14866,7 +14956,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/4d90a6a79c18a0968ed7d4044c2844a22b9eea73ea6adea66ebe9c56e98f07ac.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/b8b65f0239f7fd1a53114731a0add4add878823d5dfa59ca2a42b6730326cd76.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-031.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-031.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-032",
@@ -14911,7 +15004,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/74584a8b630e70d9fea9828b93244a3c9e62bd186003c5635ab915ca018d2bac.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/95c8133b385e14243000299eaeecd7c1ba9868a16cb1a9ad129a6464e6437784.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-032.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-032.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-033",
@@ -14958,7 +15054,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/feb852233549291ae6237bb5bc142282ae398468862c060d9e9720ca1066bdce.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d1032ce3c9e0fbd603fb75e75209b8af735a796d328058d71e7e8a781e3cccc1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-033.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-033.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-034",
@@ -15003,7 +15102,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/3c276f502b5fbf2e7a3fc1e85c5b3879929690be9084da73647ad30ee8c1823e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/3d785e41b5d1db3e8a81a423ebd3f0447d8a6b9eee9b4d8405c6ef859e987ed5.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-034.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-034.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-035",
@@ -15047,7 +15149,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/bbbb1a4b31589a677b3e9e1d7279fa7f833d95e513b01c1ea9097af8de2a1a68.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/cf3de6807a020d6c3cb6d66e84fa9fa9f0ccf1796065dbf23074b4a257f926d1.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-035.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-035.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-036",
@@ -15093,7 +15198,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/9c495152510702b45fa55097849f3cc306593feaf1d291bce3984cdb4e2386c4.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dc913ba238f8a4e07771dfd36ee5b5b692c879264045e11169a6d651dcf6ff7a.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-036.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-036.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-037",
@@ -15138,7 +15246,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/beb3723c1130066c3b6a2fed8cd3207e05fe111cb619dad35b9b49899ea14b3e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f1d4eacdb2cd24d4a6cf42fbe586b9e299ea3ebfae52bd88c432ff56e954cee6.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-037.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-037.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-038",
@@ -15183,7 +15294,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/101ea9c1d9f56b02e0e34cd1d47eccfe36182c88e0e1fbf6b701a4801a053922.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/44601c46aa1b647075d164ff6a08e8216139221604ed1ecd700e2e7e82052b8c.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-038.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-038.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-039",
@@ -15230,7 +15344,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/bb84ce100320c118d287903171b52547458a27f512ed59dcba1f29dbc39c94ea.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/55be1ab35322ddf2989a15bb7781e954d8c10ea58345de35721089d0bd357aeb.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-039.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-039.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u03-040",
@@ -15274,7 +15391,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/a11aaaf2970bf18afecaf39caa8bbcc4ee51fac69ab3d3d2a194bb09c55f78f1.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/564ea79401e6b5f5405d0c021cf7ac5f2136a33fbb2325320e6b430db48d4f7e.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-040.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u03-040.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-001",
@@ -15321,7 +15441,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/910276c86427b6db4bddebedeb8d570d296ad7369c604cd491c90efc944516ba.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/773030cc31f20c49a93f568702297f6e2593f1678d312b627ffa3b37096410f0.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-001.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-001.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-002",
@@ -15365,7 +15488,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/99fb42f740455619e0eba40cf3a73c1a9997ead5fe85027cb98e575dbdbc991f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ab49fce1d613bda84cab5f76ad58389b307b0b3f60ab2457766ead4b1f1d3e09.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-002.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-002.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-003",
@@ -15412,7 +15538,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/196a50d1287a80cb55485df7dbbdfd06df6570b505fc96a59f31431197b5eb65.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0173eb8b9c361c0cd51a52de5fa5904ec336de0f50e167912fd0728282c71012.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-003.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-003.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-004",
@@ -15459,7 +15588,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/02076ba00001f1b7a11cf957c1c5773e364a0d33bd76b3c078fd33fd208880ed.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ab01a4d40af7c80e453ce2f23a82cab0e1b6258859ffb8b58efae9db4a94e363.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-004.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-004.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-005",
@@ -15506,7 +15638,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/6ec874d6eed49efdd9ae7ab1a2824f6cbaeb9abf3089c2c62dbb4c4030db9e56.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8e3688a2cb3e96923901f27f8499f1b857ed21fe55237146f15bcd17ebea5bf7.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-005.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-005.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-006",
@@ -15553,7 +15688,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/bc5fd9aaeeaa7e66bc9fc6b16b5cefb11ad77a42f95569a0c1a8682382711f2d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/eea012a5e54b5c38c8435556edbb4ce8b0eebf605f1e64433e1a6144a360c033.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-006.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-006.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-007",
@@ -15600,7 +15738,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/c9938f14337341c54e42dac6347c7403906bdd262906e19bc36f0c5fa2692ec3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/35ae86efd5485759b9b724491af7d6674940095ead942a3b45b6fd44b4dbb54b.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-007.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-007.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-008",
@@ -15647,7 +15788,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/fd9f91f70124cc3a34af36c2522847ac2aa00776c67fc8cb7b75dfa4c69ed64f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/b12cb3292df12b5f1b572bbd603e467f0acf1af608aa07e8ce8f0a4e959bbc7c.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-008.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-008.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-009",
@@ -15692,7 +15836,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/2ffbb05e106f8116dec73b3c77b89d472129de766a21f546c74d8b1d1c65d944.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d79b6a3b57cf02a52972812f50418471fd87c6cba5c9afa6af7518f25301533e.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-009.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-009.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-010",
@@ -15739,7 +15886,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d496845a14cef87d7163b53f3fbcabcd056731e73a0b44322f81b158e573ae58.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a8306ed5085c47dfd2deba149247e2288a99cbd384503887a1310ad10e9a454f.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-010.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-010.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-011",
@@ -15785,7 +15935,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/67e844ea58dd6ed2f42995ba4ed3f5311b8632e1132beb7a91c5f4f9a54b9d14.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f87f0909747f1abac1452a360593dbf3da4aefd50b6ab3e740003f866bf691fc.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-011.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-011.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-012",
@@ -15829,7 +15982,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/a67ebc50a0103ae9c0b4c0e0aeba6a8823ea02c49c55d8077d9bd8a728b3c5bb.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/2bba26e3d49392ebffddb5f846195f90d86b1508ab533b6e96f27d01aa960607.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-012.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-012.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-013",
@@ -15874,7 +16030,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5a48eb49dbb0fcc70a3d46939b15f3394aece185243625006053e88d41c01cc5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e683485b13968c74f7fc589ac8d56b6fe1177ef3ba7df04210614e80efee59c3.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-013.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-013.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-014",
@@ -15919,7 +16078,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5605f447f568ace96a7c5b10ed8968f55a08ec17489c89b80f78db9770106556.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8930a87280c11694b2850b3984c0c433fdc7a2d5a76579af5e38e5fc80a3c90b.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-014.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-014.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-015",
@@ -15965,7 +16127,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/8735371fa4cb11eb5a1775a7e0c0ad1dba29fdb6ea0d3b5dd40300380a7edab0.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/22826fca6ef97a5cd14e02c4ded6201f7b3f822ac4224edb25af0cab5e61f58e.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-015.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-015.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-016",
@@ -16012,7 +16177,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/714afed54417613785e0b7b26b44b8690c94c372d4d002f1090ec54ee9b8ac7b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ee08fc4b7cff2ad3aeeff71ad61a977ac715fc0111eafcf0573f0d8d794165df.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-016.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-016.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-017",
@@ -16057,7 +16225,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d8fca7bbbadcd7931aa657cfc353e73c48b06d460138c4e02e5b3d3fad68b2cc.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4dd4b96bdb99d6a63a383d0dc4cde5b980ffea2d49a147e5531d7e25cee38205.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-017.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-017.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-018",
@@ -16104,7 +16275,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/406e4a30d89691710f7af1052353ddeba7d55cab637e94e8064ead6f3505c14c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/1c6e4b0f248cc27c66ca5e75f6f25fdefe25481bb3289931863bd14c02def33b.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-018.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-018.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-019",
@@ -16148,7 +16322,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/f42ce4d652ef045fbc7cb17f639599e94a8f64659cca4fe03a7621a20d816b06.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/b80e4100fa657ee62464a19723d212b0d623299e4aaa02a43906611e2df1d8b5.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-019.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-019.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u04-020",
@@ -16194,7 +16371,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/a08d600f2d695cea7fefb3a995d4cb528a7958ae10220be353109445f0b403c0.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f8f5bd50b9a324b1bb9a80f7490edb0a85a62142e98c4f968714ff5d6a4f3875.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-020.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u04-020.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-001",
@@ -16240,7 +16420,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/42330f90562940f9513f4392be3773ba28cab39fc36bbb69818e57d3bcdb1417.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4e18d7240370b19040a32d4ccaf794a13cbb51f33bfe8c04449f05d8fdbea7e2.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-001.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-001.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-002",
@@ -16287,7 +16470,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/77f0c2197a850c43e220b48bca14b2644bd19963be573e5594910c2827740176.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/3158e6babcc0e1deccc6e520eab5d9692e5ad04846b8a7e8c12cde29c195a399.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-002.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-002.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-003",
@@ -16332,7 +16518,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/c827de3d06a523fae60ad97ad815235d0027c0f9f4624d7ea9de8b4e04896247.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7a6210d7718e2661955dea541bf169d763a71158fc9a26b2c0518aebb0150e1d.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-003.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-003.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-004",
@@ -16376,7 +16565,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7551da0f80c7dd9434f84f3674cc4cfe41bdfa09d35004975faa7318a0c92bac.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c0918e16f9c72e3e44b88e9e9499ec56dc72132de006a5fad81193d6692e236d.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-004.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-004.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-005",
@@ -16422,7 +16614,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5ecdaeca9cae751f18e74922011e3326dd8902afd05c47f19c0e54f8035c943e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a7f6fe5f181d0de4368705a12e86700193070b367fd1e30926950076bf8f5674.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-005.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-005.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-006",
@@ -16469,7 +16664,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/c7d98ecd0b59b4698aaa470e5f81854396d76174b2b39be4c076d17baf38fa11.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/aafd398cb35d3ddd7ce3169e2376e95123aca5aaac3106f76aee36b13a693eca.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-006.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-006.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-007",
@@ -16516,7 +16714,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/47dc2922c8a2d1623b9e9380db3716ab83786d4dd50047432d5749f309cf9a0d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e0275e6ba638524966442fd42f38bd93e6302c8dc92b0a9edc5b69967ca91f2f.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-007.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-007.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-008",
@@ -16561,7 +16762,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/3927957e9288b3a255b30d939d2aca10044952302efcf656e651a34a9778e442.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f5f882202a2f937d2b73c612763c02594a7057c551a57400c1462e929ce41da6.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-008.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-008.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-009",
@@ -16608,7 +16812,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/aafcb8570c73749e4aa108f84c066e88c1ceffde4c5df71739816a8e26e64e95.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0980194e5d736369a3173e925d42930dd637759231c8edbcf8adbb5ce6f7dbd0.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-009.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-009.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-010",
@@ -16655,7 +16862,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/dec779dd76f3c3c053e9a81c7da786da8fd8117558e1df4423ef51826b42e311.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/84a69e52308ece3825de5d7da9d008e79f6491a934176305392faff931fc0ea8.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-010.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-010.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-011",
@@ -16701,7 +16911,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b5b2e9b10157222bccb15e6288cd78214ea6a62ac38656aa46696e21ef2a3913.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/32ac3f5e3b4f369f1196bd3f7f9ddbe8d1103836ce2319d10a581d3fb53fb3ad.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-011.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-011.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     },
     {
       "activityId": "aas2-g2-sci-u05-012",
@@ -16747,7 +16960,10 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/4edadb201fb2267251bbebabfe23dcaf105727b5aabefa4abb12417999055c81.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a7914f576f93342c2b6e0adda51d2b06713b64a25aebbf7d0c2b9c88503f5a3a.ogg",
-      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-012.svg"
+      "promptImageAssetPath": "question-art/aas2-g2-sci-u05-012.svg",
+      "reviewStatus": "APPROVED",
+      "reviewedAt": "2026-12-01",
+      "reviewNotes": "Individual science, answer-key, distractor, Grade 2 language, safety and lesson-alignment review passed. Physical-device audio/image QA is separate."
     }
   ],
   "books": [
@@ -17218,7 +17434,7 @@
         "SCI-G2-U03-L4",
         "SCI-G2-U03-L5"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "unitId": "SCI-G2-U04",
@@ -17231,7 +17447,7 @@
         "SCI-G2-U04-L3",
         "SCI-G2-U04-L4"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "unitId": "SCI-G2-U05",
@@ -17243,7 +17459,7 @@
         "SCI-G2-U05-L2",
         "SCI-G2-U05-L3"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     }
   ],
   "lessons": [
@@ -17848,7 +18064,7 @@
       "skillIds": [
         "SCI-G2-SEN-01"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U03-L2",
@@ -17858,7 +18074,7 @@
       "skillIds": [
         "SCI-G2-SEN-02"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U03-L3",
@@ -17868,7 +18084,7 @@
       "skillIds": [
         "SCI-G2-SEN-03"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U03-L4",
@@ -17878,7 +18094,7 @@
       "skillIds": [
         "SCI-G2-SEN-04"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U03-L5",
@@ -17888,7 +18104,7 @@
       "skillIds": [
         "SCI-G2-SEN-05"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U04-L1",
@@ -17898,7 +18114,7 @@
       "skillIds": [
         "SCI-G2-MAT-01"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U04-L2",
@@ -17908,7 +18124,7 @@
       "skillIds": [
         "SCI-G2-MAT-02"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U04-L3",
@@ -17918,7 +18134,7 @@
       "skillIds": [
         "SCI-G2-MAT-02"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U04-L4",
@@ -17928,7 +18144,7 @@
       "skillIds": [
         "SCI-G2-MAT-03"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U05-L1",
@@ -17938,7 +18154,7 @@
       "skillIds": [
         "SCI-G2-SKY-01"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U05-L2",
@@ -17948,7 +18164,7 @@
       "skillIds": [
         "SCI-G2-SKY-01"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     },
     {
       "lessonId": "SCI-G2-U05-L3",
@@ -17958,7 +18174,7 @@
       "skillIds": [
         "SCI-G2-SKY-01"
       ],
-      "reviewStatus": "REVIEW_PENDING"
+      "reviewStatus": "APPROVED"
     }
   ]
 }

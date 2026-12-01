@@ -70,6 +70,7 @@ import com.asimalimikial.aas2.learning.ActivitySubmissionService
 import com.asimalimikial.aas2.learning.GuidedTaskCompletionService
 import com.asimalimikial.aas2.learning.LearnerPracticeSummaryCalculator
 import com.asimalimikial.aas2.learning.LearningCoachRecommendationEngine
+import com.asimalimikial.aas2.ui.Aas2WebExperience
 import com.asimalimikial.aas2.ui.LearningExperienceScreen
 import com.asimalimikial.aas2.ui.LearningToolsScreen
 import com.asimalimikial.aas2.ui.ParentDashboardScreen
@@ -130,145 +131,8 @@ class MainActivity : ComponentActivity() {
             )
         }
 
-        setContent {
-            val profiles by profileDao.observeProfiles().collectAsState(initial = emptyList())
-            val selectedLearnerId by userPreferences.selectedLearnerId.collectAsState(initial = null)
-            val parentAppLanguage by userPreferences.parentAppLanguage.collectAsState(
-                initial = ParentAppLanguagePolicy.SYSTEM
-            )
-            val selectedProfile = LearnerSelectionPolicy.selectedProfile(selectedLearnerId, profiles)
-            var showLearningExperience by rememberSaveable { mutableStateOf(false) }
-            var showLearningTools by rememberSaveable { mutableStateOf(false) }
-            var selectedLearningArea by rememberSaveable { mutableStateOf<String?>(null) }
-            var showParentDashboard by rememberSaveable { mutableStateOf(false) }
-            var showParentSettings by rememberSaveable { mutableStateOf(false) }
-            val parentSurfaceActive = showParentDashboard || showParentSettings
-            val appLocale = remember(parentAppLanguage, parentSurfaceActive) {
-                ParentAppLanguagePolicy.localeForActiveScreen(parentSurfaceActive, parentAppLanguage)
-            }
-            val baseConfiguration = LocalConfiguration.current
-            val localizedConfiguration = remember(baseConfiguration, appLocale) {
-                Configuration(baseConfiguration).apply {
-                    setLocale(appLocale)
-                    setLayoutDirection(appLocale)
-                }
-            }
-            val baseContext = LocalContext.current
-            val localizedContext = remember(baseContext, localizedConfiguration) {
-                baseContext.createConfigurationContext(localizedConfiguration)
-            }
+        setContent { Aas2WebExperience() }
 
-            var previousLearnerId by rememberSaveable { mutableStateOf<String?>(null) }
-            LaunchedEffect(selectedProfile?.learnerId) {
-                val currentLearnerId = selectedProfile?.learnerId
-                if (previousLearnerId != null && currentLearnerId != previousLearnerId) {
-                    showLearningExperience = false
-                    showLearningTools = false
-                    selectedLearningArea = null
-                    showParentDashboard = false
-                    showParentSettings = false
-                }
-                if (currentLearnerId != null) previousLearnerId = currentLearnerId
-            }
-
-            LaunchedEffect(selectedLearnerId, profiles) {
-                if (LearnerSelectionPolicy.shouldClearSelection(selectedLearnerId, profiles)) {
-                    userPreferences.clearSelectedLearner()
-                }
-            }
-
-            CompositionLocalProvider(
-                LocalConfiguration provides localizedConfiguration,
-                LocalContext provides localizedContext,
-                LocalLayoutDirection provides if (ParentAppLanguagePolicy.isRightToLeft(appLocale)) {
-                    LayoutDirection.Rtl
-                } else {
-                    LayoutDirection.Ltr
-                }
-            ) {
-                MaterialTheme {
-                    Surface(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-                    if (selectedProfile == null) {
-                        LearnerProfileSelection(
-                            profiles = LearnerSelectionPolicy.activeProfiles(profiles),
-                            isLoading = profiles.isEmpty(),
-                            onSelect = { profile ->
-                                lifecycleScope.launch {
-                                    // Persist only a learner that still exists and is active.
-                                    val currentProfile = profileDao.findById(profile.learnerId)
-                                    if (currentProfile?.isActive == true) {
-                                        userPreferences.setSelectedLearner(profile.learnerId)
-                                    }
-                                }
-                            }
-                        )
-                    } else if (showParentSettings) {
-                        ParentSettingsScreen(
-                            userPreferences = userPreferences,
-                            onBack = { showParentSettings = false },
-                            onLeaveForeground = {
-                                showParentSettings = false
-                                showParentDashboard = false
-                            }
-                        )
-                    } else if (showParentDashboard) {
-                        ParentDashboardScreen(
-                            profile = selectedProfile,
-                            learnerName = localizedLearnerName(selectedProfile),
-                            pathwayLabel = localizedPathway(selectedProfile.pathway),
-                            contentPackRepository = contentPackRepository,
-                            learningAttemptDao = database.learningAttemptDao(),
-                            onOpenSettings = { showParentSettings = true },
-                            onExit = { showParentDashboard = false; showParentSettings = false }
-                        )
-                    } else if (showLearningTools) {
-                        LearningToolsScreen(
-                            learnerId = selectedProfile.learnerId,
-                            learnerPathway = selectedProfile.pathway,
-                            contentPackRepository = contentPackRepository,
-                            learningAttemptDao = database.learningAttemptDao(),
-                            submissionService = submissionService,
-                            userPreferences = userPreferences,
-                            onBack = { showLearningTools = false }
-                        )
-                    } else if (showLearningExperience) {
-                        LearningExperienceScreen(
-                            learnerId = selectedProfile.learnerId,
-                            learnerPathway = selectedProfile.pathway,
-                            contentPackRepository = contentPackRepository,
-                            learningAttemptDao = database.learningAttemptDao(),
-                            submissionService = submissionService,
-                            guidedTaskCompletionService = guidedTaskCompletionService,
-                            initialDomain = selectedLearningArea,
-                            onExit = { showLearningExperience = false; selectedLearningArea = null }
-                        )
-                    } else {
-                        LearnerHome(
-                            profile = selectedProfile,
-                            contentPackRepository = contentPackRepository,
-                            learningAttemptDao = database.learningAttemptDao(),
-                            onStartLearning = { selectedLearningArea = null; showLearningExperience = true },
-                            onOpenLearningTools = { showLearningTools = true },
-                            onOpenLearningArea = { subject -> selectedLearningArea = subject; showLearningExperience = true },
-                            onOpenParentDashboard = {
-                                requestParentGate(localizedContext) { showParentDashboard = true }
-                            },
-                            onSwitchLearner = {
-                                showLearningExperience = false
-                                showLearningTools = false
-                                selectedLearningArea = null
-                                showParentDashboard = false
-                                showParentSettings = false
-                                lifecycleScope.launch {
-                                    userPreferences.clearSelectedLearner()
-                                }
-                            }
-                        )
-                    }
-                }
-            }
-            }
-        }
     }
 
     @Suppress("DEPRECATION")
