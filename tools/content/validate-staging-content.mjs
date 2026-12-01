@@ -96,7 +96,7 @@ assert.ok(reviewQueue.records.every(item => Object.values(item.reviewChecks).eve
   "Review checks must start unchecked; do not pre-approve legacy content.");
 
 assert.equal(englishWorldQueue.bookId, "english-world-level-2");
-assert.equal(englishWorldQueue.packVersion, "0.4.8");
+assert.equal(englishWorldQueue.packVersion, "0.4.9");
 assert.equal(englishWorldQueue.summary.total, 35);
 assert.equal(englishWorldQueue.summary.grammarAndWordStudy, 29);
 assert.equal(englishWorldQueue.summary.readingComprehension, 6);
@@ -128,7 +128,7 @@ for (const record of mxskgExtension.records) {
   assert.ok(runtime.feedbackCorrectAudioAssetPath && runtime.feedbackIncorrectAudioAssetPath);
   assert.equal(Object.keys(runtime.optionAudioAssetPaths || {}).length, 3);
 }
-assert.equal(grade2Pack.version, "0.4.8");
+assert.equal(grade2Pack.version, "0.4.9");
 assert.equal(grade2Pack.activities.length, 367);
 assert.equal(grade2Pack.activities.filter(x => x.activityId.startsWith("aas2-xpress2-")).length, 15);
 assert.equal(grade2Pack.activities.filter(x => /^aas2-g2-sci-u0[345]-/.test(x.activityId)).length, 72);

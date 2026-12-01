@@ -25,3 +25,8 @@ The unit illustration is staged as an original SVG. Audio transcript/acoustic QA
 ## Final content approval — 1 December 2026
 
 All questions in this unit passed individual science accuracy, answer-key uniqueness, distractor rationale, Grade 2 language, safety and lesson-alignment review. Each item carries `reviewStatus = APPROVED` and `reviewedAt = 2026-12-01`. See `docs/units/science-g2-units-03-05-qa-review-v1.0.md` for the item-level register. Physical-device audio and image acceptance remains pending until the new APK is installed.
+
+
+## Final content approval — 1 December 2026
+
+All questions in this unit passed individual science accuracy, answer-key uniqueness, distractor rationale, Grade 2 language, safety and lesson-alignment review. Each item carries `reviewStatus = APPROVED` and `reviewedAt = 2026-12-01`. See `docs/units/science-g2-units-03-05-qa-review-v1.0.md` for the item-level register. Physical-device audio and image acceptance remains pending until the new APK is installed.
