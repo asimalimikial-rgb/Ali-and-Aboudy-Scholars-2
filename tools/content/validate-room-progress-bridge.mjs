@@ -32,6 +32,9 @@ for (const marker of [
   "fun synchronizeProgress(",
   "fun submitPracticeAttempt(",
   "fun resetPracticeProgress(",
+  "private fun trustedOrigin(): Boolean",
+  "uri.host == \"appassets.androidplatform.net\"",
+  "override fun shouldOverrideUrlLoading("
   "progressService.submitAttempt(",
   "progressService.synchronize(",
   "progressService.reset("
