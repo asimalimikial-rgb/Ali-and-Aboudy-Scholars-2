@@ -48,7 +48,7 @@ for (const marker of [
   "override fun shouldOverrideUrlLoading(",
   "request.isForMainFrame",
   "WebResourceResponse(",
-  "AtomicBoolean"
+  "AtomicBoolean",
   "progressService.submitAttempt(",
   "progressService.synchronize(",
   "progressService.reset("
