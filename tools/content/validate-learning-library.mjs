@@ -55,6 +55,21 @@ for (const book of library.books) {
   }
 }
 
+const science = library.books.find(book => book.bookId === "macmillan-science-level2");
+const pendingScienceUnits = new Set(["SCI-G2-U03", "SCI-G2-U04", "SCI-G2-U05"]);
+for (const unit of science.units.filter(item => pendingScienceUnits.has(item.id))) {
+  assert.equal(unit.reviewStatus, "REVIEW_PENDING", `${unit.id}: draft science content must remain visibly review pending`);
+  for (const lesson of unit.lessons) {
+    assert.equal(lesson.reviewStatus, "REVIEW_PENDING", `${lesson.id}: draft science lesson must remain visibly review pending`);
+  }
+}
+assert.equal(
+  science.units.filter(unit => pendingScienceUnits.has(unit.id))
+    .reduce((sum, unit) => sum + unit.lessons.reduce((count, lesson) => count + (lesson.activityIds ?? []).length, 0), 0),
+  72,
+  "Science Units 3-5 must retain all 72 review-pending activities"
+);
+
 const hop = library.books.find(book => book.bookId === "hop-skip-jump-senior-kg");
 assert.deepEqual(hop.subjects, ["English", "Language and Communication"]);
 const discovery = library.books.find(book => book.bookId === "aas2-my-world-discovery-kg2");
