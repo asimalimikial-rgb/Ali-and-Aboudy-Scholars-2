@@ -15,3 +15,28 @@ internal val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("ALTER TABLE `learning_attempts` ADD COLUMN `feedbackText` TEXT")
     }
 }
+
+
+/**
+ * Stores the former WebView aggregate in a dedicated Room row. No old attempts
+ * are deleted or rewritten; their IDs are captured in the snapshot baseline.
+ */
+internal val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `legacy_progress_snapshots` (" +
+                "`learnerId` TEXT NOT NULL, " +
+                "`answered` INTEGER NOT NULL, " +
+                "`correct` INTEGER NOT NULL, " +
+                "`bestStreak` INTEGER NOT NULL, " +
+                "`attempts` INTEGER NOT NULL, " +
+                "`seenJson` TEXT NOT NULL, " +
+                "`needsReviewJson` TEXT NOT NULL, " +
+                "`baselineAttemptIdsJson` TEXT NOT NULL, " +
+                "`importedAtEpochMillis` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`learnerId`), " +
+                "FOREIGN KEY(`learnerId`) REFERENCES `learner_profiles`(`learnerId`) " +
+                "ON UPDATE NO ACTION ON DELETE RESTRICT)"
+        )
+    }
+}
