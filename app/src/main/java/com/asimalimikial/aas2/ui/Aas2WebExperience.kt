@@ -1,5 +1,6 @@
 package com.asimalimikial.aas2.ui
 import android.app.Activity
+import android.net.Uri
 import android.app.AlertDialog
 import android.text.InputType
 import android.webkit.JavascriptInterface
@@ -39,7 +40,7 @@ private class Aas2NativeBridge(
 ) {
     @JavascriptInterface
     fun synchronizeProgress(learnerId: String, requestId: String, legacyProgressJson: String) {
-        if (!validLearner(learnerId) || !validRequestId(requestId)) return
+        if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
         bridgeScope.launch {
             val result = runCatching { progressService.synchronize(learnerId, legacyProgressJson) }
             dispatch("window.__aas2ProgressResult", requestId, result)
@@ -81,6 +82,13 @@ private class Aas2NativeBridge(
         webView.post { runCatching { webView.evaluateJavascript(script, null) } }
     }
 
+    private fun trustedOrigin(): Boolean {
+        val uri = runCatching { Uri.parse(webView.url.orEmpty()) }.getOrNull() ?: return false
+        return uri.scheme == "https" &&
+            uri.host == "appassets.androidplatform.net" &&
+            uri.path?.startsWith("/assets/learner/") == true
+    }
+
     private fun validLearner(learnerId: String) = learnerId == "ali" || learnerId == "aboudy"
     private fun validRequestId(requestId: String) =
         requestId.matches(Regex("[A-Za-z0-9._-]{8,120}"))
@@ -114,6 +122,14 @@ fun Aas2WebExperience(
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             }
             webViewClient = object : WebViewClientCompat() {
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val uri = request.url
+                    val trusted = uri.scheme == "https" &&
+                        uri.host == "appassets.androidplatform.net" &&
+                        uri.path?.startsWith("/assets/") == true
+                    return !trusted
+                }
+
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                     assetLoader.shouldInterceptRequest(request.url) ?: super.shouldInterceptRequest(view, request)
             }
