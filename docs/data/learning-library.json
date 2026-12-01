@@ -1986,7 +1986,8 @@
                 "aas2-g2-sci-u03-007",
                 "aas2-g2-sci-u03-008"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U03-L2",
@@ -2004,7 +2005,8 @@
                 "aas2-g2-sci-u03-015",
                 "aas2-g2-sci-u03-016"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U03-L3",
@@ -2022,7 +2024,8 @@
                 "aas2-g2-sci-u03-023",
                 "aas2-g2-sci-u03-024"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U03-L4",
@@ -2040,7 +2043,8 @@
                 "aas2-g2-sci-u03-031",
                 "aas2-g2-sci-u03-032"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U03-L5",
@@ -2058,9 +2062,11 @@
                 "aas2-g2-sci-u03-039",
                 "aas2-g2-sci-u03-040"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             }
-          ]
+          ],
+          "reviewStatus": "REVIEW_PENDING"
         },
         {
           "id": "SCI-G2-U04",
@@ -2080,7 +2086,8 @@
                 "aas2-g2-sci-u04-004",
                 "aas2-g2-sci-u04-005"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U04-L2",
@@ -2095,7 +2102,8 @@
                 "aas2-g2-sci-u04-009",
                 "aas2-g2-sci-u04-010"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U04-L3",
@@ -2110,7 +2118,8 @@
                 "aas2-g2-sci-u04-014",
                 "aas2-g2-sci-u04-015"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U04-L4",
@@ -2125,9 +2134,11 @@
                 "aas2-g2-sci-u04-019",
                 "aas2-g2-sci-u04-020"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             }
-          ]
+          ],
+          "reviewStatus": "REVIEW_PENDING"
         },
         {
           "id": "SCI-G2-U05",
@@ -2146,7 +2157,8 @@
                 "aas2-g2-sci-u05-003",
                 "aas2-g2-sci-u05-004"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U05-L2",
@@ -2160,7 +2172,8 @@
                 "aas2-g2-sci-u05-007",
                 "aas2-g2-sci-u05-008"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             },
             {
               "id": "SCI-G2-U05-L3",
@@ -2174,9 +2187,11 @@
                 "aas2-g2-sci-u05-011",
                 "aas2-g2-sci-u05-012"
               ],
-              "guidedTaskIds": []
+              "guidedTaskIds": [],
+              "reviewStatus": "REVIEW_PENDING"
             }
-          ]
+          ],
+          "reviewStatus": "REVIEW_PENDING"
         }
       ]
     },
