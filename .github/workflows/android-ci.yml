@@ -100,6 +100,8 @@ jobs:
           schema="$schema_dir/3.json"
           test -s "$schema"
           git ls-files --error-unmatch "$schema" >/dev/null
+          echo "Room schema v3 generated-versus-committed diff:"
+          git diff -- "$schema" || true
           python - <<'PY'
           import json, pathlib, subprocess
           path = "app/schemas/com.asimalimikial.aas2.data.AppDatabase/3.json"
