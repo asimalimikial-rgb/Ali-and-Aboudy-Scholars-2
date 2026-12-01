@@ -474,7 +474,7 @@ private fun LearnerHome(
                 modifier = Modifier.semantics { contentDescription = switchLearnerLabel },
                 onClick = onSwitchLearner,
                 shape = RoundedCornerShape(14.dp)
-            ) { Text("⇄", color = Color(0xFF253D5B)) }
+            ) { Text(stringResource(R.string.switch_learner), color = Color(0xFF253D5B)) }
         }
 
         Card(
