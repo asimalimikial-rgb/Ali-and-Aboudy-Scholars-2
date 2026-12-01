@@ -7,6 +7,7 @@ import com.asimalimikial.aas2.data.LearningAttemptEntity
 import com.asimalimikial.aas2.data.LegacyProgressSnapshotDao
 import com.asimalimikial.aas2.data.LegacyProgressSnapshotEntity
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
@@ -30,6 +31,7 @@ class WebPracticeProgressService(
 ) {
     @Volatile
     private var library: JSONObject? = null
+    private val lastAttemptTimestamp = AtomicLong(0L)
 
     suspend fun synchronize(learnerId: String, legacyProgressJson: String?): String {
         requireLearnerId(learnerId)
@@ -104,7 +106,7 @@ class WebPracticeProgressService(
         val isCorrect = selectedOptionId == correctOptionId
         val feedback = definition.optString(if (isCorrect) "correct" else "incorrect")
         val attemptId = "web-$requestId"
-        val createdAt = nowEpochMillis().coerceAtLeast(0L)
+        val createdAt = nextAttemptTimestamp()
         val attempt = LearningAttemptEntity(
             attemptId = attemptId,
             learnerId = learnerId,
@@ -143,6 +145,16 @@ class WebPracticeProgressService(
         legacySnapshotDao.deleteForLearner(learnerId)
         learningAttemptDao.deleteForLearner(learnerId)
         return progressJson(learnerId)
+    }
+
+
+    private fun nextAttemptTimestamp(): Long {
+        val now = nowEpochMillis().coerceAtLeast(0L)
+        while (true) {
+            val previous = lastAttemptTimestamp.get()
+            val next = maxOf(now, previous + 1L)
+            if (lastAttemptTimestamp.compareAndSet(previous, next)) return next
+        }
     }
 
     private suspend fun ensureProfiles() {
