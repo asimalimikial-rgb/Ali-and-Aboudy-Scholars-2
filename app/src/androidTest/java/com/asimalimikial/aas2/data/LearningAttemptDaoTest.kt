@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
@@ -94,4 +96,50 @@ class LearningAttemptDaoTest {
             // Expected: the learnerId foreign key protects data integrity.
         }
     }
+    @Test
+    fun webProgressSnapshotAndAttemptWritesAreIdempotentAndLearnerScoped() = runBlocking {
+        val profiles = database.learnerProfileDao()
+        profiles.insertDefaultsIfMissing(
+            listOf(
+                LearnerProfileEntity("ali", "Ali", "KG2"),
+                LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+            )
+        )
+        val snapshots = database.legacyProgressSnapshotDao()
+        val snapshot = LegacyProgressSnapshotEntity(
+            learnerId = "ali",
+            answered = 3,
+            correct = 2,
+            bestStreak = 2,
+            attempts = 4,
+            seenJson = """["q1","q2","q3"]""",
+            needsReviewJson = """["q3"]""",
+            baselineAttemptIdsJson = "[]",
+            importedAtEpochMillis = 10L
+        )
+
+        assertTrue(snapshots.insertIfAbsent(snapshot) > 0L)
+        assertEquals(-1L, snapshots.insertIfAbsent(snapshot))
+        assertEquals(snapshot, snapshots.findForLearner("ali"))
+
+        val attempt = LearningAttemptEntity(
+            attemptId = "web-request-0001",
+            learnerId = "ali",
+            activityId = "q4",
+            skillId = "counting",
+            isCorrect = false,
+            usedHint = true,
+            createdAtEpochMillis = 20L,
+            isFinalAttempt = false
+        )
+        assertTrue(database.learningAttemptDao().insertIfAbsent(attempt) > 0L)
+        assertEquals(-1L, database.learningAttemptDao().insertIfAbsent(attempt))
+        assertEquals(attempt, database.learningAttemptDao().findByAttemptId(attempt.attemptId))
+
+        database.learningAttemptDao().deleteForLearner("ali")
+        snapshots.deleteForLearner("ali")
+        assertNull(snapshots.findForLearner("ali"))
+        assertEquals(0, database.learningAttemptDao().countForLearner("ali"))
+    }
+
 }
