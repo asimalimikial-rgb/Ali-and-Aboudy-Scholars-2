@@ -10,6 +10,9 @@ interface LegacyProgressSnapshotDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun replace(snapshot: LegacyProgressSnapshotEntity)
+
     @Query("SELECT * FROM legacy_progress_snapshots WHERE learnerId = :learnerId LIMIT 1")
     suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity?
 
