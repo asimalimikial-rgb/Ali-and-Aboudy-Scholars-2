@@ -1,5 +1,5 @@
 const URL_DATA="./data/learning-library.json",APP=document.getElementById("app");
-const S={data:null,profile:null,subject:null,book:null,queue:[],index:0,round:"",answered:false,attempts:0,streak:0,audioReady:false};
+const S={data:null,profile:null,subject:null,book:null,queue:[],index:0,round:"",answered:false,attempts:0,streak:0,audioReady:false,nativeProgress:null,pendingAttempt:false,failedAttemptRequest:null,hintUsed:false};
 let activeAudioPlayer=null,audioSequenceToken=0;
 const META={"Early Numeracy":["🔢","Counting and number confidence"],"English":["📖","Sounds, words and reading"],"English Language":["📝","Vocabulary and sentences"],"Language and Communication":["🔤","Listening and first sounds"],"Mathematics":["🧩","Numbers, shapes and problem-solving"],"Science":["🔬","Explore the world around you"],"Science and Discovery":["🌱","Plants, nature and discovery"]};
 const ORDER=["Early Numeracy","English","English Language","Language and Communication","Mathematics","Science","Science and Discovery"];
@@ -10,39 +10,66 @@ const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const acts=()=>S.data.activities.filter(a=>a.profile===S.profile);
 const book=()=>S.data.books.find(b=>b.bookId===S.book);
 const emptyProgress=()=>({answered:0,correct:0,bestStreak:0,attempts:0,seen:[],needsReview:[]});
+const hasNativeProgress=()=>typeof window.AAS2Native?.synchronizeProgress==="function";
 const progress=()=>{
-  try{
-    const raw=JSON.parse(localStorage.getItem(KEY+S.profile)||"null");
-    if(!raw||typeof raw!=="object"||Array.isArray(raw))return emptyProgress();
-    const safeCount=value=>Number.isFinite(value)&&value>=0?Math.floor(value):0;
-    const answered=safeCount(raw.answered);
-    return {answered,correct:Math.min(answered,safeCount(raw.correct)),bestStreak:safeCount(raw.bestStreak),attempts:safeCount(raw.attempts),seen:Array.isArray(raw.seen)?[...new Set(raw.seen.filter(id=>typeof id==="string"&&id.length>0))]:[],needsReview:Array.isArray(raw.needsReview)?[...new Set(raw.needsReview.filter(id=>typeof id==="string"&&id.length>0))]:[]};
-  }catch{return emptyProgress()}
+ if(hasNativeProgress()){
+  const p=S.nativeProgress||emptyProgress();
+  return {...p,seen:[...(p.seen||[])],needsReview:[...(p.needsReview||[])]};
+ }
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY+S.profile)||"null");
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return emptyProgress();
+  const safeCount=value=>Number.isFinite(value)&&value>=0?Math.floor(value):0;
+  const answered=safeCount(raw.answered);
+  return {answered,correct:Math.min(answered,safeCount(raw.correct)),bestStreak:safeCount(raw.bestStreak),attempts:safeCount(raw.attempts),seen:Array.isArray(raw.seen)?[...new Set(raw.seen.filter(id=>typeof id==="string"&&id.length>0))]:[],needsReview:Array.isArray(raw.needsReview)?[...new Set(raw.needsReview.filter(id=>typeof id==="string"&&id.length>0))]:[]};
+ }catch{return emptyProgress()}
 };
-const save=p=>{try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
-function migrateLegacyProgress(profile){
- const key=KEY+profile;
- if(localStorage.getItem(key)||typeof window.AAS2Native?.requestLegacyProgress!=="function")return;
- const requestId=profile+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
- window.__aas2LegacyProgressResult=(returnedId,raw)=>{
-  if(returnedId!==requestId||S.profile!==profile||localStorage.getItem(key))return;
-  try{
-   const legacy=JSON.parse(raw);
-   if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy)&&Number(legacy.answered)>0){
-    localStorage.setItem(key,JSON.stringify({...emptyProgress(),...legacy}));
-   }
-  }catch{}
-  if(S.profile===profile&&S.subject===null&&S.book===null)dashboard();
+const save=p=>{if(hasNativeProgress()){S.nativeProgress=p;return}try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
+const makeRequestId=prefix=>prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+function syncNativeProgress(profile){
+ if(!hasNativeProgress())return;
+ const requestId=makeRequestId("sync"),legacy=localStorage.getItem(KEY+profile)||"";
+ window.__aas2ProgressResult=(returnedId,raw,error)=>{
+  if(returnedId!==requestId||S.profile!==profile)return;
+  if(error){toast("Progress sync could not finish. Existing browser data has been kept.");return}
+  try{S.nativeProgress=JSON.parse(raw);localStorage.removeItem(KEY+profile)}catch{toast("Progress data could not be read safely.");return}
+  if(S.profile===profile&&S.subject===null&&S.book===null&&!S.assessment)dashboard();
  };
- try{window.AAS2Native.requestLegacyProgress(profile,requestId)}catch{}
+ try{window.AAS2Native.synchronizeProgress(profile,requestId,legacy)}catch{toast("Progress sync could not start. Existing data has been kept.")}
 }
+function persistNativeAttempt(q,optionId,done){
+ if(!hasNativeProgress()){done(true);return}
+ const key=[S.profile,q.id,optionId,S.hintUsed?"1":"0"].join("|");
+ const requestId=S.failedAttemptRequest?.key===key?S.failedAttemptRequest.requestId:makeRequestId("practice");
+ S.pendingAttempt=true;
+ window.__aas2AttemptResult=(returnedId,raw,error)=>{
+  if(returnedId!==requestId)return;
+  S.pendingAttempt=false;
+  if(error){S.failedAttemptRequest={key,requestId};done(false,error);return}
+  S.failedAttemptRequest=null;
+  try{S.nativeProgress=JSON.parse(raw)}catch{done(false,"Saved progress response was invalid");return}
+  done(true);
+ };
+ try{window.AAS2Native.submitPracticeAttempt(S.profile,q.id,optionId,S.hintUsed,requestId)}
+ catch(error){S.pendingAttempt=false;S.failedAttemptRequest={key,requestId};done(false,String(error))}
+}
+const save=p=>{try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
 const groups=list=>{const m=new Map();list.forEach(a=>{if(!m.has(a.skillId))m.set(a.skillId,[]);m.get(a.skillId).push(a)});return [...m].map(([id,items])=>({id,title:SKILL_LABELS[id]||items[0].skillTitle,items,outcome:items[0].outcome}))};
 function art(k){return k==="ali"?'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Growing tree"><path d="M72 145V78" stroke="#956344" stroke-width="16"/><circle cx="57" cy="55" r="30" fill="#78b98a"/><circle cx="91" cy="42" r="32" fill="#91c99a"/><circle cx="110" cy="73" r="24" fill="#6eae80"/><circle cx="75" cy="76" r="30" fill="#85c38e"/></svg>':'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Rocket"><path d="M77 17C55 35 49 63 54 104l22 20 23-20c5-41-1-69-22-87z" fill="#6c9fe0"/><path d="M54 81 34 104l20 4M100 81l20 23-20 4" fill="#ef8b76"/><circle cx="77" cy="68" r="13" fill="#fff"/><circle cx="77" cy="68" r="7" fill="#4a729e"/><path d="M63 115 69 142 77 131 85 142 92 115" fill="#f1a54e"/></svg>'}
 function header(back){return '<header class="topbar">'+(back?'<button class="back-button" id="back">'+back+'</button>':'<span class="brand"><span class="brand-mark">A<span>&</span>A</span><span>Ali & Aboudy Scholars 2</span></span>')+'<span class="crumb">'+(S.profile?(S.profile==="ali"?"ALI · KG2":"ABOUDY · GRADE 2"):"TWO LEARNERS · TWO WORLDS")+'</span></header>'}
 function banner(){const p=progress(),l=(Array.isArray(S.data.learners)?S.data.learners.find(x=>x.id===S.profile):S.data.learners?.[S.profile])||{name:S.profile,label:S.profile,level:""};return '<section class="profile-banner '+(S.profile==="aboudy"?"aboudy":"")+'"><div class="mini-art">'+(S.profile==="ali"?"🌳":"🚀")+'</div><div><h1>'+esc(l.name||l.label||S.profile)+'’s World</h1><p>'+esc(l.level)+' · Your own books and discoveries</p></div><div class="profile-metrics"><div class="metric"><b>'+p.answered+'</b><span>Answered</span></div><div class="metric"><b>'+(p.answered?Math.round(p.correct/p.answered*100):0)+'%</b><span>Accuracy</span></div><div class="metric"><b>'+p.bestStreak+'</b><span>Best streak</span></div></div></section>'}
 function back(fn){const b=document.getElementById("back");const handler=fn?()=>{stopAutoAudio();fn()}:null;window.__aas2BackHandler=handler;if(b)b.onclick=handler}
-function home(){stopAutoAudio();window.__aas2BackHandler=null;S.profile=null;S.subject=null;S.book=null;APP.innerHTML=header("")+'<section class="welcome"><p class="welcome-kicker">YOUR ADVENTURE STARTS HERE</p><h1>Who is ready to explore?</h1><p>Choose your picture to open your own books and learning adventures.</p></section><section class="profile-grid"><button class="profile-card" data-profile="ali"><span class="profile-copy"><span class="profile-eyebrow">KINDERGARTEN · KG2</span><h2>Ali</h2><p>Letters, numbers and little discoveries.</p><span class="profile-enter">Enter Ali’s world →</span></span>'+art("ali")+'</button><button class="profile-card aboudy" data-profile="aboudy"><span class="profile-copy"><span class="profile-eyebrow">PRIMARY · GRADE 2</span><h2>Aboudy</h2><p>Big questions and clever challenges.</p><span class="profile-enter">Enter Aboudy’s world →</span></span>'+art("aboudy")+'</button></section><p class="home-note">Each learner has a separate journey and saved progress.</p><footer class="footer">Made for curious minds · Learning content in English</footer>';document.querySelectorAll("[data-profile]").forEach(b=>b.onclick=()=>{S.profile=b.dataset.profile;migrateLegacyProgress(S.profile);dashboard()})}
-function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.domain))],sub=ORDER.filter(x=>domains.includes(x));APP.innerHTML=header("← Home")+banner()+'<div class="section-head"><div><h2>All Subjects</h2><p>Tap a subject picture. Your books are waiting inside.</p></div></div><section class="subject-grid">'+sub.map(s=>'<button class="subject-card" data-subject="'+esc(s)+'"><span class="subject-arrow">↗</span><span class="subject-icon">'+(META[s]?.[0]||"📚")+'</span><h3>'+esc(s)+'</h3><p>'+acts().filter(a=>a.domain===s).length+' activities</p></button>').join("")+'</section>'+childAssessmentCards()+'<details class="parent-panel"><summary>Parent progress summary</summary><div class="parent-stats"><div><b>'+p.answered+'</b><span>Answered</span></div><div><b>'+p.correct+'</b><span>Correct</span></div><div><b>'+p.seen.length+'</b><span>Unique activities</span></div></div><button class="secondary-button" id="reset">Reset this learner’s progress</button><button class="secondary-button" id="assessment-manager">Manage assessments</button></details>';back(home);document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{S.subject=b.dataset.subject;subject()});const reset=document.getElementById("reset");reset.onclick=async()=>{if(!(await parentGate()))return;if(confirm("Reset saved progress for this learner?")){localStorage.removeItem(KEY+S.profile);dashboard()}};const manager=document.getElementById("assessment-manager");if(manager)manager.onclick=async()=>{if(await parentGate()){A.learner=S.profile||"ali";A.bookId="";A.unitId="";A.lessonId="";A.skillId="";A.editId=null;assessmentManager()}};document.querySelectorAll("[data-run-assessment]").forEach(b=>b.onclick=()=>startAssessment(b.dataset.runAssessment))}
+function home(){stopAutoAudio();window.__aas2BackHandler=null;S.profile=null;S.subject=null;S.book=null;APP.innerHTML=header("")+'<section class="welcome"><p class="welcome-kicker">YOUR ADVENTURE STARTS HERE</p><h1>Who is ready to explore?</h1><p>Choose your picture to open your own books and learning adventures.</p></section><section class="profile-grid"><button class="profile-card" data-profile="ali"><span class="profile-copy"><span class="profile-eyebrow">KINDERGARTEN · KG2</span><h2>Ali</h2><p>Letters, numbers and little discoveries.</p><span class="profile-enter">Enter Ali’s world →</span></span>'+art("ali")+'</button><button class="profile-card aboudy" data-profile="aboudy"><span class="profile-copy"><span class="profile-eyebrow">PRIMARY · GRADE 2</span><h2>Aboudy</h2><p>Big questions and clever challenges.</p><span class="profile-enter">Enter Aboudy’s world →</span></span>'+art("aboudy")+'</button></section><p class="home-note">Each learner has a separate journey and saved progress.</p><footer class="footer">Made for curious minds · Learning content in English</footer>';document.querySelectorAll("[data-profile]").forEach(b=>b.onclick=()=>{S.profile=b.dataset.profile;S.nativeProgress=hasNativeProgress()?emptyProgress():null;S.failedAttemptRequest=null;syncNativeProgress(S.profile);dashboard()})}
+function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.domain))],sub=ORDER.filter(x=>domains.includes(x));APP.innerHTML=header("← Home")+banner()+'<div class="section-head"><div><h2>All Subjects</h2><p>Tap a subject picture. Your books are waiting inside.</p></div></div><section class="subject-grid">'+sub.map(s=>'<button class="subject-card" data-subject="'+esc(s)+'"><span class="subject-arrow">↗</span><span class="subject-icon">'+(META[s]?.[0]||"📚")+'</span><h3>'+esc(s)+'</h3><p>'+acts().filter(a=>a.domain===s).length+' activities</p></button>').join("")+'</section>'+childAssessmentCards()+'<details class="parent-panel"><summary>Parent progress summary</summary><div class="parent-stats"><div><b>'+p.answered+'</b><span>Answered</span></div><div><b>'+p.correct+'</b><span>Correct</span></div><div><b>'+p.seen.length+'</b><span>Unique activities</span></div></div><button class="secondary-button" id="reset">Reset this learner’s progress</button><button class="secondary-button" id="assessment-manager">Manage assessments</button></details>';back(home);document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{S.subject=b.dataset.subject;subject()});const reset=document.getElementById("reset");reset.onclick=async()=>{if(!(await parentGate()))return;if(confirm("Reset saved progress for this learner?")){
+ if(!hasNativeProgress()){localStorage.removeItem(KEY+S.profile);dashboard();return}
+ const profile=S.profile,requestId=makeRequestId("reset");
+ window.__aas2ResetResult=(returnedId,raw,error)=>{
+  if(returnedId!==requestId||S.profile!==profile)return;
+  if(error){toast("Progress could not be reset. No data was removed.");return}
+  try{S.nativeProgress=JSON.parse(raw);localStorage.removeItem(KEY+profile);dashboard()}catch{toast("Reset completed but the response could not be read.")}
+ };
+ try{window.AAS2Native.resetPracticeProgress(profile,requestId)}catch{toast("Progress reset could not start.")}
+ }};const manager=document.getElementById("assessment-manager");if(manager)manager.onclick=async()=>{if(await parentGate()){A.learner=S.profile||"ali";A.bookId="";A.unitId="";A.lessonId="";A.skillId="";A.editId=null;assessmentManager()}};document.querySelectorAll("[data-run-assessment]").forEach(b=>b.onclick=()=>startAssessment(b.dataset.runAssessment))}
 function subject(){const list=S.data.books.filter(b=>b.learner===S.profile&&(b.subjects||[]).includes(S.subject));const mapped=new Set(S.data.books.filter(x=>x.learner===S.profile).flatMap(x=>Array.isArray(x.activityIds)?x.activityIds:[]));const extraItems=acts().filter(a=>a.domain===S.subject&&!mapped.has(a.id));const extras=groups(extraItems);APP.innerHTML=header("← All subjects")+banner()+'<div class="section-head"><div><h2>'+(META[S.subject]?.[0]||"📚")+' '+esc(S.subject)+'</h2><p>Choose one of your books.</p></div></div>'+(list.length?'<section class="book-grid">'+list.map(bookCard).join("")+'</section>':'<div class="empty-card">No book is linked to this subject yet.</div>')+'<div class="section-head"><div><h2>Extra practice · '+extraItems.length+'</h2><p>'+extras.length+' skill collections · '+extraItems.length+' activities not assigned to a book lesson.</p></div></div><section class="collection-grid">'+extras.map(g=>collectionCard(g)).join("")+'</section>';back(dashboard);document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>{S.book=b.dataset.book;bookPage()});wireCollections(subject)}
 function bookCard(b){const a=ART[b.bookId]||["📘","#6a9bd4","#edf4ff"];const status=b.bookId==="macmillan-science-level2"?"Five units · mapped lessons":b.unitMode==="PUBLISHER_SEQUENCE"?"Publisher sequence · mapped lessons":b.unitMode==="SKILL_COLLECTIONS"?"Skill collections · unit sequence not verified":"Book sequence not verified";const count=Array.isArray(b.activityIds)?b.activityIds.length:0;return '<button class="book-card" data-book="'+esc(b.bookId)+'"><span class="book-art" style="--book-accent:'+a[1]+';--book-tint:'+a[2]+'"><b>'+a[0]+'</b><small>'+esc(b.title)+'</small></span><span class="book-copy"><strong>'+esc(b.title)+'</strong><small>'+esc(b.publisher)+'</small><span class="book-count">'+count+' mapped activities</span><span class="book-status">'+status+'</span></span><span class="collection-go">→</span></button>'}
 function collectionCard(g){return '<button class="collection-card" data-skill="'+esc(g.id)+'"><span class="book-cover">✨</span><span class="collection-copy"><h3>'+esc(g.title)+'</h3><p>'+g.items.length+' activities · Explore this skill</p></span><span class="collection-go">→</span></button>'}
@@ -62,8 +89,54 @@ function mediaUrl(path){
 function audioUrl(path){if(!path)return "";const clean=String(path);return location.hostname==="appassets.androidplatform.net"?"../"+clean:"https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/"+clean}
 function stopAutoAudio(){audioSequenceToken++;if(activeAudioPlayer){try{activeAudioPlayer.pause();activeAudioPlayer.currentTime=0}catch{}activeAudioPlayer=null}}
 async function playAutoAudio(paths){stopAutoAudio();const token=audioSequenceToken,deadline=Date.now()+30000;for(const path of (paths||[]).filter(Boolean)){if(token!==audioSequenceToken||Date.now()>=deadline)return;await new Promise(resolve=>{const player=new Audio(audioUrl(path));activeAudioPlayer=player;let settled=false;let timeoutId=null;const finish=()=>{if(settled)return;settled=true;if(timeoutId!==null)clearTimeout(timeoutId);player.onended=null;player.onerror=null;player.onabort=null;player.onstalled=null;if(activeAudioPlayer===player)activeAudioPlayer=null;try{player.pause()}catch{}resolve()};player.onended=finish;player.onerror=finish;player.onabort=finish;timeoutId=setTimeout(finish,Math.min(12000,Math.max(1000,deadline-Date.now())));try{const started=player.play();if(started&&typeof started.catch==="function")started.catch(finish)}catch{finish()}})}}
-function question(){stopAutoAudio();const q=S.queue[S.index];if(!q)return complete();S.answered=false;S.attempts=0;S.audioReady=false;const img=q.image?'<img class="question-visual" src="'+esc(mediaUrl(q.image))+'" alt="Learning illustration">':"";APP.innerHTML=header("← Leave activity")+'<section class="question-shell"><div class="question-top"><span>'+esc(S.round)+'</span><span>Question '+(S.index+1)+' of '+S.queue.length+'</span></div><div class="question-progress"><span style="width:'+Math.round((S.index+1)/S.queue.length*100)+'%"></span></div>'+img+'<h1 class="question-prompt">'+esc(q.prompt)+'</h1><div class="audio-status" id="audio-status" aria-live="polite">Listening to the question and choices…</div><button class="hint-button" id="hint">💡 Need a clue?</button><div id="hint-slot"></div><div class="answer-grid">'+q.options.map(o=>'<button class="answer-option" data-answer="'+esc(o.id)+'" disabled>'+(o.image?'<img class="option-visual" src="'+esc(mediaUrl(o.image))+'" alt="">':"")+'<span>'+esc(o.text)+'</span></button>').join("")+'</div><div id="feedback" aria-live="polite"></div><div class="question-actions"><button class="secondary-button" id="leave">Back to learning</button><button class="primary-button" id="next" hidden>Next question →</button></div></section>';back(S.practiceBack||bookPage);$("leave").onclick=()=>{stopAutoAudio();(S.practiceBack||bookPage)()};$("hint").onclick=()=>{$("hint-slot").innerHTML='<div class="hint-box">'+esc(q.outcome||"Look carefully at the picture and think about the skill you are practising.")+'</div>';$("hint").disabled=true};document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));void playAutoAudio([q.promptAudioAssetPath,...q.options.map(o=>q.optionAudioAssetPaths?.[o.id])]).catch(()=>{}).then(()=>{if(S.queue[S.index]!==q)return;S.audioReady=true;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=false);const status=$("audio-status");if(status)status.remove()})}
-function answer(id){if(S.answered||!S.audioReady)return;const q=S.queue[S.index],ok=id===q.answer,p=progress();S.attempts++;p.attempts=(p.attempts||0)+1;if(!ok&&S.attempts===1){save(p);const selected=document.querySelector('[data-answer="'+CSS.escape(id)+'"]');if(selected){selected.disabled=true;selected.classList.add("wrong")}$("feedback").innerHTML='<div class="feedback try">🌱 '+esc(q.incorrect||"Good try. Have one more go.")+'</div>';void playAutoAudio([q.feedbackIncorrectAudioAssetPath]);return}S.answered=true;p.answered++;p.seen=[...new Set([...(p.seen||[]),q.id])];if(ok){p.correct++;p.needsReview=(p.needsReview||[]).filter(x=>x!==q.id);S.streak++;p.bestStreak=Math.max(p.bestStreak||0,S.streak)}else{p.needsReview=[...new Set([...(p.needsReview||[]),q.id])];S.streak=0}save(p);document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===q.answer)b.classList.add("correct");else if(b.dataset.answer===id)b.classList.add("wrong")});const answerText=q.options.find(o=>o.id===q.answer)?.text||"the correct answer";$("feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"★ "+esc(q.correct):"🌱 "+esc(q.incorrect)+" · Correct answer: "+esc(answerText))+'</div>';void playAutoAudio([ok?q.feedbackCorrectAudioAssetPath:q.feedbackIncorrectAudioAssetPath,q.optionAudioAssetPaths?.[q.answer]]);const n=$("next");n.hidden=false;n.textContent=S.index===S.queue.length-1?"Finish this collection":"Next question →";n.onclick=()=>{S.index++;question()}}
+function question(){stopAutoAudio();const q=S.queue[S.index];if(!q)return complete();S.answered=false;S.attempts=0;S.audioReady=false;S.hintUsed=false;const img=q.image?'<img class="question-visual" src="'+esc(mediaUrl(q.image))+'" alt="Learning illustration">':"";APP.innerHTML=header("← Leave activity")+'<section class="question-shell"><div class="question-top"><span>'+esc(S.round)+'</span><span>Question '+(S.index+1)+' of '+S.queue.length+'</span></div><div class="question-progress"><span style="width:'+Math.round((S.index+1)/S.queue.length*100)+'%"></span></div>'+img+'<h1 class="question-prompt">'+esc(q.prompt)+'</h1><div class="audio-status" id="audio-status" aria-live="polite">Listening to the question and choices…</div><button class="hint-button" id="hint">💡 Need a clue?</button><div id="hint-slot"></div><div class="answer-grid">'+q.options.map(o=>'<button class="answer-option" data-answer="'+esc(o.id)+'" disabled>'+(o.image?'<img class="option-visual" src="'+esc(mediaUrl(o.image))+'" alt="">':"")+'<span>'+esc(o.text)+'</span></button>').join("")+'</div><div id="feedback" aria-live="polite"></div><div class="question-actions"><button class="secondary-button" id="leave">Back to learning</button><button class="primary-button" id="next" hidden>Next question →</button></div></section>';back(S.practiceBack||bookPage);$("leave").onclick=()=>{stopAutoAudio();(S.practiceBack||bookPage)()};$("hint").onclick=()=>{S.hintUsed=true;$("hint-slot").innerHTML='<div class="hint-box">'+esc(q.outcome||"Look carefully at the picture and think about the skill you are practising.")+'</div>';$("hint").disabled=true};document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));void playAutoAudio([q.promptAudioAssetPath,...q.options.map(o=>q.optionAudioAssetPaths?.[o.id])]).catch(()=>{}).then(()=>{if(S.queue[S.index]!==q)return;S.audioReady=true;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=false);const status=$("audio-status");if(status)status.remove()})}
+function answer(id){
+ if(S.answered||!S.audioReady||S.pendingAttempt)return;
+ const q=S.queue[S.index],ok=id===q.answer,p=progress(),native=hasNativeProgress();
+ S.attempts++;
+ const showRetry=()=>{
+  const selected=document.querySelector('[data-answer="'+CSS.escape(id)+'"]');
+  if(selected){selected.disabled=true;selected.classList.add("wrong")}
+  $("feedback").innerHTML='<div class="feedback try">🌱 '+esc(q.incorrect||"Good try. Have one more go.")+'</div>';
+  void playAutoAudio([q.feedbackIncorrectAudioAssetPath]);
+ };
+ const showFinal=()=>{
+  S.answered=true;
+  if(!native){
+   p.answered++;p.seen=[...new Set([...(p.seen||[]),q.id])];
+   if(ok){p.correct++;p.needsReview=(p.needsReview||[]).filter(x=>x!==q.id);S.streak++;p.bestStreak=Math.max(p.bestStreak||0,S.streak)}
+   else{p.needsReview=[...new Set([...(p.needsReview||[]),q.id])];S.streak=0}
+   save(p);
+  }
+  document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===q.answer)b.classList.add("correct");else if(b.dataset.answer===id)b.classList.add("wrong")});
+  const answerText=q.options.find(o=>o.id===q.answer)?.text||"the correct answer";
+  $("feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"★ "+esc(q.correct):"🌱 "+esc(q.incorrect)+" · Correct answer: "+esc(answerText))+'</div>';
+  void playAutoAudio([ok?q.feedbackCorrectAudioAssetPath:q.feedbackIncorrectAudioAssetPath,q.optionAudioAssetPaths?.[q.answer]]);
+  const n=$("next");n.hidden=false;n.textContent=S.index===S.queue.length-1?"Finish this collection":"Next question →";n.onclick=()=>{S.index++;question()};
+ };
+ if(!ok&&S.attempts===1){
+  if(!native){p.attempts=(p.attempts||0)+1;save(p);showRetry();return}
+  document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
+  $("feedback").innerHTML='<div class="feedback try">Saving your answer…</div>';
+  persistNativeAttempt(q,id,success=>{
+   if(!success){S.attempts--;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=false);$("feedback").innerHTML="";toast("Could not save this attempt. Please try again.");return}
+   showRetry();
+   document.querySelectorAll("[data-answer]").forEach(b=>{if(b.dataset.answer!==id)b.disabled=false});
+  });
+  return;
+ }
+ if(native){
+  document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
+  $("feedback").innerHTML='<div class="feedback try">Saving your progress…</div>';
+  persistNativeAttempt(q,id,success=>{
+   if(!success){S.answered=false;S.attempts--;document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=false;b.classList.remove("correct","wrong")});$("feedback").innerHTML="";toast("Could not save this answer. Please try again.");return}
+   showFinal();
+  });
+ }else{
+  p.attempts=(p.attempts||0)+1;
+  showFinal();
+ }
+}
 function complete(){const p=progress();APP.innerHTML=header("← Back to book")+'<section class="question-shell round-complete"><div class="trophy">🏆</div><h2>Wonderful exploring!</h2><p>You finished '+esc(S.round)+'. Your progress has been saved.</p><div class="parent-stats"><div><b>'+S.queue.length+'</b><span>Activities</span></div><div><b>'+p.correct+'</b><span>Correct total</span></div><div><b>'+p.bestStreak+'</b><span>Best streak</span></div></div><button class="primary-button" id="completeback">Back to book</button></section>';back(S.practiceBack||bookPage);document.getElementById("completeback").onclick=()=>{(S.practiceBack||bookPage)()}}
 function $(id){return document.getElementById(id)}
 function toast(t){const n=document.createElement("div");n.className="toast";n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),2200)}
