@@ -317,10 +317,25 @@ private fun LearnerProfileSelection(
             .padding(horizontal = 22.dp, vertical = 30.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Text("ALI & ABOUDY SCHOLAR", color = Color(0xFF71829A), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold)
-        Text(stringResource(R.string.app_title), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black, color = Color(0xFF263D5B))
-        Text(stringResource(R.string.choose_learner), style = MaterialTheme.typography.titleLarge, color = Color(0xFF52647C), fontWeight = FontWeight.Bold)
-        Text(stringResource(R.string.learner_separation_note), style = MaterialTheme.typography.bodyMedium, color = Color(0xFF78869A))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(30.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF253D5B)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("YOUR ADVENTURE STARTS HERE", color = Color(0xFFD5E7F3),
+                    style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Black)
+                Text("Who is ready to explore?", color = Color.White,
+                    style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black)
+                Text("Choose your picture to open your own books and learning adventures.",
+                    color = Color(0xFFE0EAF2), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Text(stringResource(R.string.choose_learner), style = MaterialTheme.typography.titleLarge,
+            color = Color(0xFF253D5B), fontWeight = FontWeight.Black)
+        Text(stringResource(R.string.learner_separation_note), style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFF78859A))
         when {
             isLoading -> Text(stringResource(R.string.preparing_profiles), style = MaterialTheme.typography.bodyLarge)
             profiles.isEmpty() -> Text(stringResource(R.string.no_active_profiles), style = MaterialTheme.typography.bodyLarge)
@@ -366,12 +381,14 @@ private fun LearnerHome(
     val displayPathway = localizedPathway(profile.pathway)
     val switchLearnerLabel = stringResource(R.string.switch_learner)
     val isAli = profile.learnerId == "ali"
-    val accent = if (isAli) Color(0xFFE87968) else Color(0xFF4D88CF)
-    val soft = if (isAli) Color(0xFFFFF0EA) else Color(0xFFEDF4FF)
+    val accent = if (isAli) Color(0xFFF17D69) else Color(0xFF568BD1)
+    val soft = if (isAli) Color(0xFFFFF0EB) else Color(0xFFEDF4FF)
     val attempts by learningAttemptDao.observeForLearner(profile.learnerId).collectAsState(initial = emptyList())
     var availableSubjects by remember(profile.learnerId) { mutableStateOf<List<Pair<String, Int>>>(emptyList()) }
     var loadedPack by remember(profile.learnerId) { mutableStateOf<ContentPack?>(null) }
     var isLoadingSubjects by remember(profile.learnerId) { mutableStateOf(true) }
+    var showParentTools by rememberSaveable(profile.learnerId) { mutableStateOf(false) }
+
     LaunchedEffect(profile.learnerId, profile.pathway) {
         isLoadingSubjects = true
         val packId = ContentPackSelectionPolicy.packIdForPathway(profile.pathway)
@@ -390,6 +407,7 @@ private fun LearnerHome(
                         ContentPackSelectionPolicy.subjectForDomain(domain, profile.pathway)
                     }
                     .map { (subject, subjectActivities) -> subject to subjectActivities.size }
+                    .sortedBy { it.first }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -399,10 +417,10 @@ private fun LearnerHome(
             }
         }
     }
+
     val practiceSummary = remember(profile.learnerId, attempts) {
         LearnerPracticeSummaryCalculator.summarize(profile.learnerId, attempts)
     }
-    val accuracy = practiceSummary.accuracyPercent
     val activitiesTried = remember(loadedPack, attempts) {
         val currentPackId = loadedPack?.packId
         if (currentPackId == null) 0 else attempts
@@ -422,142 +440,198 @@ private fun LearnerHome(
                 attempts = attempts,
                 nowEpochMillis = System.currentTimeMillis()
             )
-            val skill = recommendation?.let { item ->
-                pack.skills.firstOrNull { it.skillId == item.skillId }
-            }
+            val skill = recommendation?.let { item -> pack.skills.firstOrNull { it.skillId == item.skillId } }
             skill?.domain?.let { ContentPackSelectionPolicy.subjectForDomain(it, profile.pathway) }
         }
     }
+
     Column(
         modifier = Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(soft, Color(0xFFF8FAFD), Color.White)))
+            .background(Color(0xFFF7F8FC))
             .verticalScroll(androidx.compose.foundation.rememberScrollState())
-            .padding(horizontal = 18.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween) {
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(stringResource(R.string.child_home_eyebrow), color = accent, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black)
-                Text(stringResource(R.string.welcome_name, displayName), style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Black, color = Color(0xFF263D5B))
-                Text(displayPathway, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF77859A))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Card(shape = RoundedCornerShape(15.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFF253D5B))) {
+                    Text("A&A", modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                        color = Color.White, fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text("Ali & Aboudy Scholar", color = Color(0xFF253D5B), fontWeight = FontWeight.Black,
+                        style = MaterialTheme.typography.titleSmall)
+                    Text("TWO LEARNERS · TWO WORLDS", color = Color(0xFF8A95A7),
+                        style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
             }
             OutlinedButton(
                 modifier = Modifier.semantics { contentDescription = switchLearnerLabel },
                 onClick = onSwitchLearner,
-                shape = RoundedCornerShape(16.dp)
-            ) { Text("⇄") }
+                shape = RoundedCornerShape(14.dp)
+            ) { Text("⇄", color = Color(0xFF253D5B)) }
         }
-        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF397CC7)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)) {
-            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (activitiesTried == 0) stringResource(R.string.child_home_ready_title)
-                    else stringResource(R.string.child_home_progress_title, displayName),
-                    style = MaterialTheme.typography.titleLarge, color = Color.White, fontWeight = FontWeight.ExtraBold
-                )
-                Text(
-                    if (activitiesTried == 0) stringResource(R.string.child_home_ready_body)
-                    else stringResource(R.string.child_home_progress_body),
-                    style = MaterialTheme.typography.bodyMedium, color = Color(0xFFDCE7F2)
-                )
-                Button(modifier = Modifier.fillMaxWidth().height(60.dp), onClick = onStartLearning,
-                    shape = RoundedCornerShape(18.dp), colors = ButtonDefaults.buttonColors(containerColor = accent)) {
-                    Text(stringResource(R.string.start_learning), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleMedium)
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(23.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Column(modifier = Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+                    Card(shape = RoundedCornerShape(19.dp), colors = CardDefaults.cardColors(containerColor = soft)) {
+                        Text(if (isAli) "🌳" else "🚀", modifier = Modifier.padding(12.dp),
+                            style = MaterialTheme.typography.displaySmall)
+                    }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(if (isAli) "ALI · KG2" else "ABOUDY · GRADE 2",
+                            color = accent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Black)
+                        Text("$displayName’s World", style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Black, color = Color(0xFF253D5B))
+                        Text("$displayPathway · Your own books and discoveries",
+                            style = MaterialTheme.typography.bodySmall, color = Color(0xFF78859A))
+                    }
                 }
-            }
-        }
-        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp),
-            colors = CardDefaults.cardColors(containerColor = soft)) {
-            Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(if (isAli) "🌳" else "🚀", style = MaterialTheme.typography.displaySmall)
-                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(stringResource(R.string.child_mascot_message), style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold, color = Color(0xFF314763))
-                    Text(stringResource(R.string.child_sibling_cheer), style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF718096))
-                }
-            }
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            listOf(
-                Triple(activitiesTried.toString(), stringResource(R.string.child_stat_activities), "📚"),
-                Triple(practiceSummary.correctAnswers.toString(), stringResource(R.string.child_stat_correct), "✓"),
-                Triple(if (practiceSummary.scoredAttempts == 0) "—" else "$accuracy%", stringResource(R.string.child_stat_accuracy), "🎯")
-            ).forEach { item ->
-                Card(modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)) {
-                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 13.dp, horizontal = 7.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(item.third, style = MaterialTheme.typography.titleLarge)
-                        Text(item.first, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = accent)
-                        Text(item.second, style = MaterialTheme.typography.labelSmall, color = Color(0xFF8491A2))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(
+                        Triple(activitiesTried.toString(), "Answered", "📚"),
+                        Triple(if (practiceSummary.scoredAttempts == 0) "—" else "${practiceSummary.accuracyPercent}%", "Accuracy", "🎯"),
+                        Triple(practiceSummary.correctAnswers.toString(), "Correct", "✓")
+                    ).forEach { metric ->
+                        Card(
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF6F8FB))
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp, horizontal = 5.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(metric.third, style = MaterialTheme.typography.titleMedium)
+                                Text(metric.first, color = Color(0xFF253D5B),
+                                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
+                                Text(metric.second, color = Color(0xFF78859A),
+                                    style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             }
         }
-        Text(stringResource(R.string.choose_subject), style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Black, color = Color(0xFF263D5B))
+
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("All Subjects", style = MaterialTheme.typography.titleLarge,
+                color = Color(0xFF253D5B), fontWeight = FontWeight.Black)
+            Text("Tap a subject picture. Your books are waiting inside.",
+                style = MaterialTheme.typography.bodySmall, color = Color(0xFF78859A))
+        }
+
         when {
             isLoadingSubjects -> Text(stringResource(R.string.loading_learning_areas), style = MaterialTheme.typography.bodyMedium)
-            availableSubjects.isEmpty() -> Text(stringResource(R.string.no_learning_areas), style = MaterialTheme.typography.bodyMedium)
-            else -> availableSubjects.forEachIndexed { index, (subject, activityCount) ->
-                val icon = when {
-                    subject.contains("English", ignoreCase = true) || subject.contains("Language", ignoreCase = true) -> "📖"
-                    subject.contains("Math", ignoreCase = true) || subject.contains("Numeracy", ignoreCase = true) -> "🔢"
-                    subject.contains("Science", ignoreCase = true) || subject.contains("Discovery", ignoreCase = true) -> "🔬"
-                    else -> listOf("🧩", "🎨", "🌱")[index % 3]
+            availableSubjects.isEmpty() -> {
+                Text(stringResource(R.string.no_learning_areas), style = MaterialTheme.typography.bodyMedium)
+                Button(onClick = onStartLearning, shape = RoundedCornerShape(15.dp)) {
+                    Text(stringResource(R.string.start_learning), fontWeight = FontWeight.Bold)
                 }
-                Card(modifier = Modifier.fillMaxWidth().clickable { onOpenLearningArea(subject) }, shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
-                    Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(icon, style = MaterialTheme.typography.headlineMedium)
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(subject, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color(0xFF314763))
-                            Text(stringResource(R.string.available_activity_count, activityCount), style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+            }
+            else -> availableSubjects.chunked(2).forEachIndexed { rowIndex, rowItems ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                    rowItems.forEachIndexed { columnIndex, (subject, activityCount) ->
+                        val icon = when {
+                            subject.contains("English", ignoreCase = true) || subject.contains("Language", ignoreCase = true) -> "📖"
+                            subject.contains("Math", ignoreCase = true) || subject.contains("Numeracy", ignoreCase = true) -> "🔢"
+                            subject.contains("Science", ignoreCase = true) || subject.contains("Discovery", ignoreCase = true) -> "🔬"
+                            else -> listOf("🧩", "🎨", "🌱")[(rowIndex + columnIndex) % 3]
                         }
-                        Text("›", style = MaterialTheme.typography.headlineMedium, color = accent)
+                        val tint = when (icon) {
+                            "📖" -> Color(0xFFFFF3DC)
+                            "🔢" -> Color(0xFFE9F6F2)
+                            "🔬" -> Color(0xFFEDF2FF)
+                            else -> Color(0xFFFFF0EB)
+                        }
+                        Card(
+                            modifier = Modifier.weight(1f).heightIn(min = 145.dp).clickable {
+                                onOpenLearningArea(subject)
+                            },
+                            shape = RoundedCornerShape(22.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(15.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = tint)) {
+                                        Text(icon, modifier = Modifier.padding(10.dp), style = MaterialTheme.typography.headlineSmall)
+                                    }
+                                    Text("↗", color = Color(0xFF9AA6B5), style = MaterialTheme.typography.titleLarge)
+                                }
+                                Text(subject, color = Color(0xFF253D5B), fontWeight = FontWeight.Black,
+                                    style = MaterialTheme.typography.titleMedium, maxLines = 2)
+                                Text("$activityCount activities", color = Color(0xFF78859A),
+                                    style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
+                    if (rowItems.size == 1) Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }
+
         if (recommendedLearningArea != null) {
-            Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFEAF6F2))) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(21.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFEAF6F2))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     Text(stringResource(R.string.child_learning_coach_title), style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = Color(0xFF285B4D))
                     Text(stringResource(R.string.child_learning_coach_recommendation, recommendedLearningArea),
                         style = MaterialTheme.typography.bodyMedium, color = Color(0xFF496E62))
                     Button(modifier = Modifier.fillMaxWidth(), onClick = { onOpenLearningArea(recommendedLearningArea) },
-                        shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF35AFA5))) {
+                        shape = RoundedCornerShape(15.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF35AFA5))) {
                         Text(stringResource(R.string.child_learning_coach_start), fontWeight = FontWeight.Bold)
                     }
                 }
             }
         }
-        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF7E5))) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(stringResource(R.string.child_keep_growing_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color(0xFF80602B))
-                Text(
-                    if (activitiesTried == 0) stringResource(R.string.child_keep_growing_first)
-                    else stringResource(R.string.child_keep_growing_progress, activitiesTried),
-                    style = MaterialTheme.typography.bodyMedium, color = Color(0xFF8A744B)
-                )
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { showParentTools = !showParentTools },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("Parent area", color = Color(0xFF64738A),
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black)
+                    Text(if (showParentTools) "−" else "+", color = Color(0xFF64738A),
+                        style = MaterialTheme.typography.titleLarge)
+                }
+                if (showParentTools) {
+                    OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onOpenParentDashboard,
+                        shape = RoundedCornerShape(15.dp)) {
+                        Text(stringResource(R.string.open_parent_dashboard), fontWeight = FontWeight.Bold)
+                    }
+                    OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onOpenLearningTools,
+                        shape = RoundedCornerShape(15.dp)) {
+                        Text(stringResource(R.string.learning_studio_open), fontWeight = FontWeight.Bold)
+                    }
+                }
             }
-        }
-        OutlinedButton(modifier = Modifier.fillMaxWidth().height(54.dp), onClick = onOpenParentDashboard,
-            shape = RoundedCornerShape(17.dp)) { Text(stringResource(R.string.open_parent_dashboard), fontWeight = FontWeight.Bold) }
-        OutlinedButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = onSwitchLearner,
-            shape = RoundedCornerShape(17.dp)) { Text(stringResource(R.string.switch_learner)) }
-        OutlinedButton(modifier = Modifier.fillMaxWidth().height(54.dp), onClick = onOpenLearningTools, shape = RoundedCornerShape(17.dp)) {
-            Text(stringResource(R.string.learning_studio_open), fontWeight = FontWeight.Bold)
         }
     }
 }
