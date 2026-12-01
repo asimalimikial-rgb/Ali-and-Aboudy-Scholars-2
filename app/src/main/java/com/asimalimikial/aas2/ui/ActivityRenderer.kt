@@ -253,11 +253,6 @@ fun ActivityRenderer(
 }
 
 /**
- * Plays a generated, bundled audio file only. There is no TTS engine, network request,
- * or silent fallback in the Android playback path.
- */
-@Composable
-private /**
  * Loads an optional raster illustration from the app's bundled assets.
  * Missing, corrupt, or unsupported images resolve to null; the answer label remains usable.
  * The path is already checked by ContentPackValidator before a pack reaches this renderer.
