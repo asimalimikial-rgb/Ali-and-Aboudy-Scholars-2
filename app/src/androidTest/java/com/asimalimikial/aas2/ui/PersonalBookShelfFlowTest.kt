@@ -21,8 +21,7 @@ class PersonalBookShelfFlowTest {
     fun learningCatalogueShowsOnlyTheSelectedLearnersBooks() {
         waitForText("Ali · KG2")
         composeRule.onNodeWithText("Ali · KG2").performClick()
-        waitForText("Start learning")
-        composeRule.onNodeWithText("Start learning").performClick()
+        waitForText("All Subjects")
 
         waitForText("English & Literacy")
         composeRule.onNodeWithText("English & Literacy").performClick()
@@ -45,8 +44,7 @@ class PersonalBookShelfFlowTest {
 
         waitForText("Aboudy · Grade 2")
         composeRule.onNodeWithText("Aboudy · Grade 2").performClick()
-        waitForText("Start learning")
-        composeRule.onNodeWithText("Start learning").performClick()
+        waitForText("All Subjects")
 
         waitForText("English")
         composeRule.onNodeWithText("English").performClick()
