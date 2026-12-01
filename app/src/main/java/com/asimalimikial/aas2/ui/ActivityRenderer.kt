@@ -83,16 +83,27 @@ fun ActivityRenderer(
     val isFinalIncorrect = currentEvaluation?.let { !it.isCorrect && !canRetry } == true
     LaunchedEffect(activity.activityId, currentEvaluation, canRetry) {
         if (currentEvaluation == null) {
-            activity.promptAudioAssetPath?.let { audioController.play(it) }
-        } else {
-            // Stop the question clip even when this activity has no feedback recording.
-            audioController.stop()
-            val encouragementAudio = when {
-                currentEvaluation.isCorrect -> activity.feedbackCorrectAudioAssetPath
-                canRetry -> activity.feedbackIncorrectAudioAssetPath
-                else -> null
+            val questionAndOptions = buildList {
+                activity.promptAudioAssetPath?.let(::add)
+                activity.options.forEach { option ->
+                    activity.optionAudioAssetPaths[option.optionId]?.let(::add)
+                }
             }
-            encouragementAudio?.let { audioController.play(it) }
+            audioController.playSequence(questionAndOptions)
+        } else {
+            val answerAndFeedback = buildList {
+                val feedback = if (currentEvaluation.isCorrect || canRetry) {
+                    if (currentEvaluation.isCorrect) activity.feedbackCorrectAudioAssetPath
+                    else activity.feedbackIncorrectAudioAssetPath
+                } else {
+                    activity.feedbackIncorrectAudioAssetPath
+                }
+                feedback?.let(::add)
+                if (currentEvaluation.isCorrect || isFinalIncorrect) {
+                    activity.optionAudioAssetPaths[activity.correctOptionId]?.let(::add)
+                }
+            }
+            audioController.playSequence(answerAndFeedback)
         }
     }
     val layoutDirection = if (activity.language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -115,14 +126,6 @@ fun ActivityRenderer(
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                activity.promptAudioAssetPath?.let { path ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        AudioClipButton(audioController, path, stringResource(R.string.audio_listen_question))
-                    }
-                }
                 activity.promptImageAssetPath?.let { path ->
                     OptionImage(assetPath = path, contentDescription = activity.prompt)
                 }
@@ -179,9 +182,6 @@ fun ActivityRenderer(
                                 Text(if (isSelected) "✓  $optionLabel" else optionLabel)
                             }
                         }
-                        activity.optionAudioAssetPaths[option.optionId]?.let { path ->
-                            AudioClipButton(audioController, path, stringResource(R.string.audio_listen_option))
-                        }
                     }
                 }
                 if (currentEvaluation == null) {
@@ -208,14 +208,6 @@ fun ActivityRenderer(
                         color = if (currentEvaluation.isCorrect) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    val feedbackAudio = when {
-                        currentEvaluation.isCorrect -> activity.feedbackCorrectAudioAssetPath
-                        canRetry -> activity.feedbackIncorrectAudioAssetPath
-                        else -> null
-                    }
-                    feedbackAudio?.let { path ->
-                        AudioClipButton(audioController, path, stringResource(R.string.audio_listen_feedback))
-                    }
                     if (isFinalIncorrect) {
                         val correctAnswer = activity.options.firstOrNull {
                             it.optionId == activity.correctOptionId
@@ -265,36 +257,7 @@ fun ActivityRenderer(
  * or silent fallback in the Android playback path.
  */
 @Composable
-private fun AudioClipButton(
-    controller: OfflineAudioController,
-    assetPath: String,
-    label: String,
-    modifier: Modifier = Modifier
-) {
-    val isActive = controller.activeAssetPath == assetPath
-    val hasError = controller.failedAssetPath == assetPath
-    val buttonLabel = when {
-        isActive && controller.isLoading -> stringResource(R.string.audio_loading)
-        isActive && controller.isPlaying -> stringResource(R.string.audio_stop)
-        else -> label
-    }
-    Button(
-        modifier = modifier.widthIn(min = 68.dp),
-        enabled = true,
-        onClick = { controller.toggle(assetPath) }
-    ) {
-        Text(buttonLabel)
-    }
-    if (hasError) {
-        Text(
-            stringResource(R.string.audio_error),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
-        )
-    }
-}
-
-/**
+private /**
  * Loads an optional raster illustration from the app's bundled assets.
  * Missing, corrupt, or unsupported images resolve to null; the answer label remains usable.
  * The path is already checked by ContentPackValidator before a pack reaches this renderer.
