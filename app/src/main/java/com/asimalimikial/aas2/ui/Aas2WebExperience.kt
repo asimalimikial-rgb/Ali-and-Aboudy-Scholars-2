@@ -31,12 +31,21 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.util.concurrent.atomic.AtomicBoolean
 import com.asimalimikial.aas2.learning.WebPracticeProgressService
+
+private fun isTrustedLearnerAssetUrl(url: String): Boolean {
+    val uri = runCatching { Uri.parse(url) }.getOrNull() ?: return false
+    return uri.scheme == "https" &&
+        uri.host == "appassets.androidplatform.net" &&
+        uri.path?.startsWith("/assets/learner/") == true
+}
 
 private class Aas2NativeBridge(
     private val webView: WebView,
     private val bridgeScope: CoroutineScope,
-    private val progressService: WebPracticeProgressService
+    private val progressService: WebPracticeProgressService,
+    private val trustedOrigin: AtomicBoolean
 ) {
     @JavascriptInterface
     fun synchronizeProgress(learnerId: String, requestId: String, legacyProgressJson: String) {
@@ -82,12 +91,7 @@ private class Aas2NativeBridge(
         webView.post { runCatching { webView.evaluateJavascript(script, null) } }
     }
 
-    private fun trustedOrigin(): Boolean {
-        val uri = runCatching { Uri.parse(webView.url.orEmpty()) }.getOrNull() ?: return false
-        return uri.scheme == "https" &&
-            uri.host == "appassets.androidplatform.net" &&
-            uri.path?.startsWith("/assets/learner/") == true
-    }
+    private fun trustedOrigin(): Boolean = trustedOrigin.get()
 
     private fun validLearner(learnerId: String) = learnerId == "ali" || learnerId == "aboudy"
     private fun validRequestId(requestId: String) =
@@ -103,9 +107,10 @@ fun Aas2WebExperience(
         WebViewAssetLoader.Builder().addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
     }
     val bridgeScope = remember(context) { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
-    val webView = remember(context, assetLoader, bridgeScope) {
+    val trustedOrigin = remember(context) { AtomicBoolean(true) }
+    val webView = remember(context, assetLoader, bridgeScope, trustedOrigin) {
         WebView(context).apply {
-            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, progressService), "AAS2Native")
+            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, progressService, trustedOrigin), "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
             overScrollMode = android.view.View.OVER_SCROLL_NEVER
@@ -122,16 +127,22 @@ fun Aas2WebExperience(
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             }
             webViewClient = object : WebViewClientCompat() {
+                override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                    trustedOrigin.set(isTrustedLearnerAssetUrl(url))
+                }
+
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                    val uri = request.url
-                    val trusted = uri.scheme == "https" &&
-                        uri.host == "appassets.androidplatform.net" &&
-                        uri.path?.startsWith("/assets/") == true
+                    val trusted = isTrustedLearnerAssetUrl(request.url.toString())
+                    if (trusted) trustedOrigin.set(true)
                     return !trusted
                 }
 
-                override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                    assetLoader.shouldInterceptRequest(request.url) ?: super.shouldInterceptRequest(view, request)
+                override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                    if (request.isForMainFrame && !isTrustedLearnerAssetUrl(request.url.toString())) {
+                        trustedOrigin.set(false)
+                    }
+                    return assetLoader.shouldInterceptRequest(request.url) ?: super.shouldInterceptRequest(view, request)
+                }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onJsAlert(view: WebView?, url: String?, message: String?, result: JsResult): Boolean {
