@@ -73,6 +73,16 @@ class GuidedTaskCompletionServiceTest {
     private class RecordingLearningAttemptDao : LearningAttemptDao {
         val saved = mutableListOf<LearningAttemptEntity>()
         override suspend fun insert(attempt: LearningAttemptEntity) { saved += attempt }
+        override suspend fun insertIfAbsent(attempt: LearningAttemptEntity): Long {
+            if (saved.any { it.attemptId == attempt.attemptId }) return -1L
+            saved += attempt
+            return 1L
+        }
+        override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
+            saved.firstOrNull { it.attemptId == attemptId }
+        override suspend fun deleteForLearner(learnerId: String) {
+            saved.removeAll { it.learnerId == learnerId }
+        }
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
             flowOf(saved.filter { it.learnerId == learnerId })
         override fun observeForLearnerAndSkill(learnerId: String, skillId: String): Flow<List<LearningAttemptEntity>> =
