@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import java.io.File
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -25,6 +26,8 @@ class OfflineAudioController(context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var playJob: Job? = null
     private var player: MediaPlayer? = null
+    private var activeCompletion: CompletableDeferred<Unit>? = null
+    private var sequenceGeneration = 0L
 
     var activeAssetPath by mutableStateOf<String?>(null)
         private set
@@ -37,12 +40,36 @@ class OfflineAudioController(context: Context) {
     var failedAssetPath by mutableStateOf<String?>(null)
         private set
 
+    /** Reads clips in order and waits for each clip to finish before starting the next. */
+    suspend fun playSequence(assetPaths: List<String>) {
+        val generation = ++sequenceGeneration
+        try {
+            for (assetPath in assetPaths.filter(String::isNotBlank)) {
+                if (generation != sequenceGeneration) break
+                val completion = CompletableDeferred<Unit>()
+                startPlayback(assetPath, completion)
+                completion.await()
+            }
+        } catch (cancelled: CancellationException) {
+            stop()
+            throw cancelled
+        }
+    }
+
     fun toggle(assetPath: String) {
-        if (activeAssetPath == assetPath && (isLoading || isPlaying)) stop() else play(assetPath)
+        if (activeAssetPath == assetPath && (isLoading || isPlaying)) stop()
+        else startPlayback(assetPath, null)
     }
 
     fun play(assetPath: String) {
+        startPlayback(assetPath, null)
+    }
+
+    private fun startPlayback(assetPath: String, completion: CompletableDeferred<Unit>?) {
         playJob?.cancel()
+        playJob = null
+        activeCompletion?.complete(Unit)
+        activeCompletion = completion
         stopInternal()
         hasError = false
         failedAssetPath = null
@@ -81,6 +108,8 @@ class OfflineAudioController(context: Context) {
                         activeAssetPath = null
                         isLoading = false
                         isPlaying = false
+                        activeCompletion?.complete(Unit)
+                        activeCompletion = null
                     }
                     runCatching { completed.release() }
                 }
@@ -92,6 +121,8 @@ class OfflineAudioController(context: Context) {
                         isPlaying = false
                         hasError = true
                         failedAssetPath = assetPath
+                        activeCompletion?.complete(Unit)
+                        activeCompletion = null
                     }
                     runCatching { failed.release() }
                     true
@@ -101,6 +132,10 @@ class OfflineAudioController(context: Context) {
             } catch (cancelled: CancellationException) {
                 created?.let { runCatching { it.release() } }
                 if (player === created) player = null
+                if (activeCompletion === completion) {
+                    activeCompletion?.complete(Unit)
+                    activeCompletion = null
+                }
                 throw cancelled
             } catch (_: Exception) {
                 created?.let { runCatching { it.release() } }
@@ -110,13 +145,20 @@ class OfflineAudioController(context: Context) {
                 hasError = true
                 failedAssetPath = assetPath
                 activeAssetPath = null
+                if (activeCompletion === completion) {
+                    activeCompletion?.complete(Unit)
+                    activeCompletion = null
+                }
             }
         }
     }
 
     fun stop() {
+        sequenceGeneration++
         playJob?.cancel()
         playJob = null
+        activeCompletion?.complete(Unit)
+        activeCompletion = null
         stopInternal()
         isLoading = false
         isPlaying = false
@@ -126,8 +168,11 @@ class OfflineAudioController(context: Context) {
     }
 
     fun release() {
+        sequenceGeneration++
         playJob?.cancel()
         playJob = null
+        activeCompletion?.complete(Unit)
+        activeCompletion = null
         scope.cancel()
         stopInternal()
         isLoading = false
