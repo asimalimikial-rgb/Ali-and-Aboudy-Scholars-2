@@ -268,7 +268,7 @@ class WebPracticeProgressService(
                 compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
             )
         }
-        val ordered = completed.sortedWith(
+        val ordered = latest.values.filterNotNull().sortedWith(
             compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
         )
         var streak = 0
@@ -282,8 +282,8 @@ class WebPracticeProgressService(
             }
         }
         return SnapshotValues(
-            answered = completed.size,
-            correct = completed.count { it.isCorrect == true },
+            answered = latest.size,
+            correct = latest.values.count { it?.isCorrect == true },
             bestStreak = best,
             attempts = attempts.count { it.isCorrect != null },
             seen = latest.keys,
