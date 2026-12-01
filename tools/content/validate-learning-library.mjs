@@ -3,6 +3,19 @@ import assert from "node:assert/strict";
 
 const library = JSON.parse(readFileSync("docs/data/learning-library.json", "utf8"));
 const activities = new Map(library.activities.map(item => [item.id, item]));
+const allActivityIds = library.activities.map(item => item.id);
+assert.equal(new Set(allActivityIds).size, allActivityIds.length, "duplicate activity IDs in web library");
+for (const activity of library.activities) {
+  assert.ok(activity.prompt?.trim(), `${activity.id}: missing question prompt`);
+  assert.equal(activity.options?.length, 3, `${activity.id}: expected exactly three answer options`);
+  assert.ok(activity.options.some(option => option.id === activity.answer), `${activity.id}: correct answer does not match an option`);
+  assert.ok(activity.correct?.trim(), `${activity.id}: missing correct feedback`);
+  assert.ok(activity.incorrect?.trim(), `${activity.id}: missing incorrect feedback`);
+  for (const image of [activity.image, ...(activity.options ?? []).map(option => option.image)].filter(Boolean)) {
+    assert.ok(!image.includes("/feature/two-attempt-question-flow/"), `${activity.id}: illustration still points to a legacy feature branch`);
+  }
+}
+
 const expectedCounts = {
   "hop-skip-jump-senior-kg": 46,
   "maths-xpress-senior-kg": 41,
