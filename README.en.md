@@ -1,6 +1,6 @@
 # Ali & Aboudy Scholars 2
 
-An independent, offline-first learning product with a native Android app and companion web experience for two separate learner pathways:
+An independent, offline-first learning product for two separate learner pathways. The Android host is Kotlin-based; the active learner UI runs in WebView to preserve visual parity with the Vercel companion experience:
 
 - **Ali** — KG2
 - **Aboudy** — Grade 2
@@ -9,15 +9,15 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 
 ## Current status — 1 December 2026
 
-- **Canonical branch:** main. Android app, web companion and content share this source of truth.
+- **Canonical published branch:** main. Android app, web companion and content share this source of truth. The current code-review remediation is tracked separately in PR #28 until its CI gates pass.
 - **Merged Android learning work:** [PR #16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) — durable learner-scoped checkpoints, spaced review, review-first Learning Coach, Learning Studio, Word Collector, quiz game modes and Error Notebook.
 - **Merged web assessment work:** [PR #17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) — parent-gated assessment authoring, preview, editing, duplicate/archive/restore, learner/book/unit/lesson/skill scoping, and separate assessment results.
 - **Canonical source:** main with PR #16 and #17 merged. Android v0.3.0 was built from CI-validated app commit dafa2ea.
-- **Android CI:** [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165) passed JVM tests, Debug/AndroidTest compilation, Room schema, SHA-256 and API 35 emulator instrumentation.
+- **Android CI:** [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165) is the last fully passing main-branch run. PR #28 adds Android lint, Room schema v3 and Room-backed WebView progress contract coverage.
 - **Content Validation:** [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) passed on current main.
 - **Debug APK delivery:** [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163) succeeded. App version 0.3.0, versionCode 4.
 - **Production web site:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel Ready for current main.
-- **Repository housekeeping:** no open pull requests or issues. Historical branches remain preserved.
+- **Release safety:** production signing and publishing are manual-only via workflow_dispatch; ordinary source or workflow changes cannot trigger a production release.
 - **Parent assessment data:** browser-local only (PIN hash, definitions and results); no server authentication or cross-device sync.
 
 ### Current learning and feature snapshot
@@ -67,9 +67,9 @@ The mapping validator confirms that every book's activity IDs match the unique I
 - **Production website:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel deployment is READY for merge commit `7403876`.
 - **Release gates:** content validation is automated; independent teacher review of lesson alignment and science content, plus physical-device acceptance of Android audio/visual behaviour, remain required before a production release. Debug preview builds are for testing only.
 
-Active product-development phase. `main` is the canonical branch and contains the Android app, restored learning website, launcher/PWA icon, and shared content assets. `foundation/slice-0-android` is retained as a working/history branch and is not the primary branch.
+Active product-development phase. `main` remains the canonical published branch. The Android learner presentation currently runs in WebView, aligned with the Vercel learner app. Room is the canonical Android practice-progress store; browser localStorage is used only by the browser/Vercel adapter. `foundation/slice-0-android` is retained as a working/history branch and is not the primary branch.
 
-**Build policy:** Debug pre-releases for personal device testing are allowed only after Android CI validation. Production signing and production releases remain disabled.
+**Build policy:** Debug previews for personal device testing are allowed only after Android CI validation. The production signing workflow is manual-only; signing secrets, keystore and certificate fingerprint are preserved.
 
 ### Latest Android preview build — 1 December 2026
 
