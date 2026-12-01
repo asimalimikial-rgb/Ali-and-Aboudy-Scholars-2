@@ -52,6 +52,21 @@ Consequences:
 4. Audit release workflow triggers, Gradle wrapper/toolchain consistency, lint, CSP, and documentation.
 5. Only after evidence-based runtime/test coverage, decide whether unused Compose code should be removed or connected.
 
+## Implementation status — 2 December 2026
+
+The first implementation slice is now present on the review branch:
+
+- Room schema v3 adds `legacy_progress_snapshots` and the `isFinalAttempt` marker. Migration 2→3 is additive; historical attempts are retained.
+- `WebPracticeProgressService` validates the learner and activity against the bundled learner library, validates the selected option, and records attempts with an idempotency key.
+- The old WebView progress snapshot is imported once into Room. The snapshot records existing Room attempt IDs so the same history is not counted twice.
+- Android's JavaScript bridge uses asynchronous IO callbacks for sync, answer submission and reset. The Android practice path no longer writes its progress to `localStorage`; browser/Vercel keeps its browser adapter.
+- First incorrect selections are stored as intermediate retries; only the completed answer increments the completed-question counters.
+- Parent-gated reset writes an empty Room snapshot before removing that learner's practice rows, preventing stale browser data from restoring progress after a reset.
+- Android and Vercel learner JavaScript are kept byte-for-byte aligned. The native bridge is restricted to the local appassets origin, and the learner shell has a restrictive CSP plus Vercel response security headers.
+- The signed production release workflow is manual-only. Signing secrets, keystore, certificate fingerprint, package ID and app version were not changed.
+
+The source-validation workflow covers the JS/bridge contract and the Android CI workflow now includes lint, Room schema export checks, JVM tests, debug compilation and API 35 instrumentation. A green result from each run and physical-device acceptance are still required before merging or publishing a release.
+
 ## Acceptance criteria
 
 - Android learner UI remains visually aligned with the current Vercel learner UI.
