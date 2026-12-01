@@ -30,7 +30,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: aas2-source-ci-${{ github.ref }}
+  group: aas2-source-ci-v2-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
