@@ -52,12 +52,13 @@ private class Aas2NativeBridge(
         activityId: String,
         selectedOptionId: String,
         usedHint: Boolean,
+        isFinalAttempt: Boolean,
         requestId: String
     ) {
         if (!validLearner(learnerId) || !validRequestId(requestId)) return
         bridgeScope.launch {
             val result = runCatching {
-                progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId)
+                progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId, isFinalAttempt)
             }
             dispatch("window.__aas2AttemptResult", requestId, result)
         }
