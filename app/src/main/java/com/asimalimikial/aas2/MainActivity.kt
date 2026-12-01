@@ -62,6 +62,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
+import org.json.JSONObject
 import com.asimalimikial.aas2.content.AndroidAssetContentPackTextSource
 import com.asimalimikial.aas2.content.AssetContentPackRepository
 import com.asimalimikial.aas2.content.ContentPackSelectionPolicy
@@ -102,12 +106,13 @@ class MainActivity : ComponentActivity() {
         val database = AppDatabase.getInstance(applicationContext)
         val profileDao = database.learnerProfileDao()
         val userPreferences = UserPreferences(applicationContext)
+        val attemptDao = database.learningAttemptDao()
         val contentPackRepository = AssetContentPackRepository(
             AndroidAssetContentPackTextSource(applicationContext)
         )
         val submissionService = ActivitySubmissionService(
             learnerProfileDao = profileDao,
-            learningAttemptDao = database.learningAttemptDao()
+            learningAttemptDao = attemptDao
         )
         val guidedTaskCompletionService = GuidedTaskCompletionService(
             learnerProfileDao = profileDao,
@@ -131,7 +136,48 @@ class MainActivity : ComponentActivity() {
             )
         }
 
-        setContent { Aas2WebExperience() }
+        setContent {
+            Aas2WebExperience(legacyProgressProvider = { learnerId ->
+                runBlocking {
+                    val attempts = attemptDao.observeForLearner(learnerId).first()
+                    val latestScored = attempts
+                        .filter { it.isCorrect != null }
+                        .groupBy { it.activityId }
+                        .mapValues { (_, rows) ->
+                            rows.maxWithOrNull(
+                                compareBy<com.asimalimikial.aas2.data.LearningAttemptEntity> { it.createdAtEpochMillis }
+                                    .thenBy { it.attemptId }
+                            )
+                        }
+                    val ordered = latestScored.values.filterNotNull().sortedWith(
+                        compareBy<com.asimalimikial.aas2.data.LearningAttemptEntity> { it.createdAtEpochMillis }
+                            .thenBy { it.attemptId }
+                    )
+                    var streak = 0
+                    var bestStreak = 0
+                    ordered.forEach { attempt ->
+                        if (attempt.isCorrect == true) {
+                            streak += 1
+                            bestStreak = maxOf(bestStreak, streak)
+                        } else {
+                            streak = 0
+                        }
+                    }
+                    val seen = JSONArray().apply { latestScored.keys.sorted().forEach { put(it) } }
+                    val needsReview = JSONArray().apply {
+                        latestScored.filterValues { it?.isCorrect == false }.keys.sorted().forEach { put(it) }
+                    }
+                    JSONObject()
+                        .put("answered", latestScored.size)
+                        .put("correct", latestScored.values.count { it?.isCorrect == true })
+                        .put("bestStreak", bestStreak)
+                        .put("attempts", attempts.size)
+                        .put("seen", seen)
+                        .put("needsReview", needsReview)
+                        .toString()
+                }
+            })
+        }
 
     }
 
