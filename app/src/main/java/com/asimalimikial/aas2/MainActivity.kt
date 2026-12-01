@@ -464,7 +464,7 @@ private fun LearnerHome(
                         color = Color.White, fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    Text("Ali & Aboudy Scholar", color = Color(0xFF253D5B), fontWeight = FontWeight.Black,
+                    Text("Ali & Aboudy Scholars 2", color = Color(0xFF253D5B), fontWeight = FontWeight.Black,
                         style = MaterialTheme.typography.titleSmall)
                     Text("TWO LEARNERS · TWO WORLDS", color = Color(0xFF8A95A7),
                         style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
