@@ -323,10 +323,15 @@ fun LearningExperienceScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(
-            modifier = Modifier.clickable { navigateBack() }.padding(vertical = 8.dp),
+            modifier = Modifier.padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(7.dp)
         ) {
-            Text("←", style = MaterialTheme.typography.labelLarge, color = Color(0xFF66758B))
+            Text(
+                "←",
+                modifier = Modifier.clickable { navigateBack() },
+                style = MaterialTheme.typography.labelLarge,
+                color = Color(0xFF66758B)
+            )
             Text(
                 stringResource(
                     when {
@@ -338,6 +343,7 @@ fun LearningExperienceScreen(
                         else -> R.string.back_to_learning_space
                     }
                 ),
+                modifier = Modifier.clickable { navigateBack() },
                 style = MaterialTheme.typography.labelLarge,
                 color = Color(0xFF66758B)
             )
