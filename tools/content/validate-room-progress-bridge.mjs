@@ -46,6 +46,9 @@ for (const marker of [
   "private fun trustedOrigin(): Boolean",
   "uri.host == \"appassets.androidplatform.net\"",
   "override fun shouldOverrideUrlLoading(",
+  "request.isForMainFrame",
+  "WebResourceResponse(",
+  "AtomicBoolean"
   "progressService.submitAttempt(",
   "progressService.synchronize(",
   "progressService.reset("
