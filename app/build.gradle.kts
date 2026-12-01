@@ -14,8 +14,8 @@ android {
         applicationId = "com.asimalimikial.aas2"
         minSdk = 23
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.3.2"
+        versionCode = 7
+        versionName = "0.3.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -77,4 +77,4 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
-// CI build trigger: v0.3.1 preview with Vercel-aligned learner UI and automatic offline audio.
+// CI build trigger: v0.3.3 preview with Vercel-aligned learner UI and automatic offline audio.

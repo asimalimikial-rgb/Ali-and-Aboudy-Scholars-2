@@ -2,6 +2,7 @@ package com.asimalimikial.aas2.ui
 import android.app.Activity
 import android.app.AlertDialog
 import android.text.InputType
+import android.webkit.JavascriptInterface
 import android.webkit.JsPromptResult
 import android.webkit.JsResult
 import android.webkit.WebChromeClient
@@ -25,13 +26,25 @@ import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 
 @Composable
-fun Aas2WebExperience(modifier: Modifier = Modifier) {
+private class Aas2NativeBridge(
+    private val legacyProgressProvider: (String) -> String
+) {
+    @JavascriptInterface
+    fun legacyProgress(learnerId: String): String =
+        runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
+}
+
+fun Aas2WebExperience(
+    modifier: Modifier = Modifier,
+    legacyProgressProvider: (String) -> String = { "{}" }
+) {
     val context = LocalContext.current
     val assetLoader = remember(context) {
         WebViewAssetLoader.Builder().addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
     }
     val webView = remember(context, assetLoader) {
         WebView(context).apply {
+            addJavascriptInterface(Aas2NativeBridge(legacyProgressProvider), "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
             overScrollMode = android.view.View.OVER_SCROLL_NEVER
