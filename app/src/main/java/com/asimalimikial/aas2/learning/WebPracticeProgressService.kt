@@ -1,0 +1,291 @@
+package com.asimalimikial.aas2.learning
+
+import com.asimalimikial.aas2.data.LearnerProfileDao
+import com.asimalimikial.aas2.data.LearnerProfileEntity
+import com.asimalimikial.aas2.data.LearningAttemptDao
+import com.asimalimikial.aas2.data.LearningAttemptEntity
+import com.asimalimikial.aas2.data.LegacyProgressSnapshotDao
+import com.asimalimikial.aas2.data.LegacyProgressSnapshotEntity
+import java.util.UUID
+import kotlinx.coroutines.flow.first
+import org.json.JSONArray
+import org.json.JSONObject
+
+fun interface LearnerLibraryTextSource {
+    fun readText(): String
+}
+
+/**
+ * Owns the Android WebView practice-progress boundary. Room stores the one-time
+ * legacy aggregate and every new answer attempt; the WebView only receives
+ * snapshots/callbacks and never writes Android progress to localStorage.
+ */
+class WebPracticeProgressService(
+    private val learnerProfileDao: LearnerProfileDao,
+    private val learningAttemptDao: LearningAttemptDao,
+    private val legacySnapshotDao: LegacyProgressSnapshotDao,
+    private val libraryTextSource: LearnerLibraryTextSource,
+    private val nowEpochMillis: () -> Long = System::currentTimeMillis,
+    private val attemptIdFactory: () -> String = { UUID.randomUUID().toString() }
+) {
+    @Volatile
+    private var library: JSONObject? = null
+
+    suspend fun synchronize(learnerId: String, legacyProgressJson: String?): String {
+        requireLearnerId(learnerId)
+        ensureProfiles()
+        val existing = legacySnapshotDao.findForLearner(learnerId)
+        if (existing == null) {
+            val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+            val browserSnapshot = parseLegacySnapshot(legacyProgressJson)
+            val roomSnapshot = summarizeExistingAttempts(currentAttempts)
+            // The former localStorage value was populated from Room on some
+            // installations. Prefer it only when its event count is at least
+            // the existing Room event count; otherwise use the richer Room log.
+            val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.size) {
+                browserSnapshot
+            } else {
+                roomSnapshot
+            }
+            legacySnapshotDao.insertIfAbsent(
+                LegacyProgressSnapshotEntity(
+                    learnerId = learnerId,
+                    answered = chosen.answered,
+                    correct = chosen.correct,
+                    bestStreak = chosen.bestStreak,
+                    attempts = chosen.attempts,
+                    seenJson = JSONArray(chosen.seen.sorted()).toString(),
+                    needsReviewJson = JSONArray(chosen.needsReview.sorted()).toString(),
+                    baselineAttemptIdsJson = JSONArray().apply {
+                        currentAttempts.forEach { put(it.attemptId) }
+                    }.toString(),
+                    importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                )
+            )
+        }
+        return progressJson(learnerId)
+    }
+
+    suspend fun submitAttempt(
+        learnerId: String,
+        activityId: String,
+        selectedOptionId: String,
+        usedHint: Boolean,
+        requestId: String
+    ): String {
+        requireLearnerId(learnerId)
+        require(activityId.isNotBlank() && activityId.length <= 160) { "Invalid activity ID" }
+        require(selectedOptionId.isNotBlank() && selectedOptionId.length <= 160) { "Invalid option ID" }
+        require(requestId.matches(Regex("[A-Za-z0-9._-]{8,120}"))) { "Invalid attempt request ID" }
+        ensureProfiles()
+        val learner = learnerProfileDao.findById(learnerId)
+            ?: throw IllegalArgumentException("Unknown learner")
+        require(learner.isActive) { "Inactive learner cannot submit practice" }
+
+        val definition = activitiesFor(learnerId).singleOrNull { it.optString("id") == activityId }
+            ?: throw IllegalArgumentException("Activity does not belong to this learner")
+        val options = definition.optJSONArray("options")
+            ?: throw IllegalArgumentException("Activity options are missing")
+        val selectedCount = (0 until options.length()).count {
+            options.optJSONObject(it)?.optString("id") == selectedOptionId
+        }
+        val correctOptionId = definition.optString("answer")
+        val correctCount = (0 until options.length()).count {
+            options.optJSONObject(it)?.optString("id") == correctOptionId
+        }
+        require(selectedCount == 1 && correctCount == 1) { "Answer option is not valid for this activity" }
+        val skillId = definition.optString("skillId")
+        require(skillId.isNotBlank() && skillId != "null") { "Activity skill mapping is missing" }
+
+        val isCorrect = selectedOptionId == correctOptionId
+        val feedback = definition.optString(if (isCorrect) "correct" else "incorrect")
+        val attemptId = "web-$requestId"
+        val createdAt = nowEpochMillis().coerceAtLeast(0L)
+        val attempt = LearningAttemptEntity(
+            attemptId = attemptId,
+            learnerId = learnerId,
+            activityId = activityId,
+            skillId = skillId,
+            isCorrect = isCorrect,
+            usedHint = usedHint,
+            createdAtEpochMillis = createdAt,
+            contentPackId = "web-learning-library",
+            contentPackVersion = libraryVersion(),
+            selectedOptionId = selectedOptionId,
+            feedbackText = feedback.takeIf { it.isNotBlank() && it != "null" }
+        )
+        val inserted = learningAttemptDao.insertIfAbsent(attempt)
+        if (inserted == -1L) {
+            val prior = learningAttemptDao.findByAttemptId(attemptId)
+                ?: throw IllegalStateException("Idempotent attempt could not be recovered")
+            require(
+                prior.learnerId == attempt.learnerId &&
+                    prior.activityId == attempt.activityId &&
+                    prior.skillId == attempt.skillId &&
+                    prior.isCorrect == attempt.isCorrect &&
+                    prior.usedHint == attempt.usedHint &&
+                    prior.selectedOptionId == attempt.selectedOptionId
+            ) { "Attempt request ID was reused with different answer data" }
+        }
+        return progressJson(learnerId)
+    }
+
+    suspend fun reset(learnerId: String): String {
+        requireLearnerId(learnerId)
+        learningAttemptDao.deleteForLearner(learnerId)
+        legacySnapshotDao.deleteForLearner(learnerId)
+        return progressJson(learnerId)
+    }
+
+    private suspend fun ensureProfiles() {
+        learnerProfileDao.insertDefaultsIfMissing(
+            listOf(
+                LearnerProfileEntity("ali", "Ali", "KG2"),
+                LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+            )
+        )
+    }
+
+    private fun requireLearnerId(learnerId: String) {
+        require(learnerId == "ali" || learnerId == "aboudy") { "Unknown learner" }
+    }
+
+    private fun activitiesFor(learnerId: String): List<JSONObject> {
+        val root = library ?: synchronized(this) {
+            library ?: JSONObject(libraryTextSource.readText()).also { library = it }
+        }
+        val activities = root.optJSONArray("activities") ?: error("Learner library has no activities")
+        return (0 until activities.length()).mapNotNull { activities.optJSONObject(it) }
+            .filter { it.optString("profile") == learnerId }
+    }
+
+    private fun libraryVersion(): String =
+        (library ?: JSONObject(libraryTextSource.readText()).also { library = it })
+            .optString("version", "asset-v1").take(80)
+
+    private suspend fun progressJson(learnerId: String): String {
+        val baseline = legacySnapshotDao.findForLearner(learnerId)
+        val oldSeen = readStringSet(baseline?.seenJson)
+        val oldNeedsReview = readStringSet(baseline?.needsReviewJson).intersect(oldSeen)
+        val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson)
+        val allAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+        val newAttempts = allAttempts.filterNot { it.attemptId in oldBaselineIds }
+        val latest = newAttempts.filter { it.isCorrect != null }
+            .groupBy { it.activityId }
+            .mapValues { (_, rows) ->
+                rows.maxWithOrNull(
+                    compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+                )
+            }
+        var answered = baseline?.answered ?: 0
+        var correct = baseline?.correct ?: 0
+        val seen = oldSeen.toMutableSet()
+        val needsReview = oldNeedsReview.toMutableSet()
+        latest.forEach { (activityId, attempt) ->
+            val isCorrect = attempt?.isCorrect == true
+            if (activityId in oldSeen) {
+                if (activityId in oldNeedsReview && isCorrect) correct++
+                if (activityId !in oldNeedsReview && !isCorrect) correct--
+            } else {
+                answered++
+                if (isCorrect) correct++
+            }
+            seen += activityId
+            if (isCorrect) needsReview -= activityId else needsReview += activityId
+        }
+        val ordered = latest.values.filterNotNull().sortedWith(
+            compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+        )
+        var streak = 0
+        var newBestStreak = 0
+        ordered.forEach {
+            if (it.isCorrect == true) {
+                streak++
+                newBestStreak = maxOf(newBestStreak, streak)
+            } else {
+                streak = 0
+            }
+        }
+        return JSONObject()
+            .put("answered", answered.coerceAtLeast(0))
+            .put("correct", correct.coerceIn(0, answered.coerceAtLeast(0)))
+            .put("bestStreak", maxOf(baseline?.bestStreak ?: 0, newBestStreak))
+            .put("attempts", (baseline?.attempts ?: 0) + newAttempts.size)
+            .put("seen", JSONArray(seen.sorted()))
+            .put("needsReview", JSONArray(needsReview.sorted()))
+            .toString()
+    }
+
+    private fun parseLegacySnapshot(raw: String?): SnapshotValues? {
+        if (raw.isNullOrBlank() || raw.length > 250_000) return null
+        return runCatching {
+            val value = JSONObject(raw)
+            fun count(key: String): Int = value.optLong(key, 0L).coerceIn(0L, 10_000_000L).toInt()
+            val answered = count("answered")
+            val attempts = maxOf(answered, count("attempts"))
+            val seen = readStringSet(value.optJSONArray("seen")?.toString())
+            val needsReview = readStringSet(value.optJSONArray("needsReview")?.toString()).intersect(seen)
+            SnapshotValues(
+                answered = answered,
+                correct = count("correct").coerceAtMost(answered),
+                bestStreak = count("bestStreak"),
+                attempts = attempts,
+                seen = seen,
+                needsReview = needsReview
+            )
+        }.getOrNull()
+    }
+
+    private fun summarizeExistingAttempts(attempts: List<LearningAttemptEntity>): SnapshotValues {
+        val latest = attempts.filter { it.isCorrect != null }
+            .groupBy { it.activityId }
+            .mapValues { (_, rows) ->
+                rows.maxWithOrNull(
+                    compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+                )
+            }
+        val ordered = latest.values.filterNotNull().sortedWith(
+            compareBy<LearningAttemptEntity> { it.createdAtEpochMillis }.thenBy { it.attemptId }
+        )
+        var streak = 0
+        var best = 0
+        ordered.forEach {
+            if (it.isCorrect == true) {
+                streak++
+                best = maxOf(best, streak)
+            } else {
+                streak = 0
+            }
+        }
+        val seen = latest.keys
+        return SnapshotValues(
+            answered = latest.size,
+            correct = latest.values.count { it?.isCorrect == true },
+            bestStreak = best,
+            attempts = attempts.size,
+            seen = seen,
+            needsReview = latest.filterValues { it?.isCorrect == false }.keys
+        )
+    }
+
+    private fun readStringSet(raw: String?): Set<String> {
+        if (raw.isNullOrBlank() || raw.length > 250_000) return emptySet()
+        return runCatching {
+            val array = JSONArray(raw)
+            (0 until array.length()).mapNotNull { index ->
+                array.optString(index).takeIf {
+                    it.isNotBlank() && it.length <= 160 && it != "null"
+                }
+            }.toSet()
+        }.getOrDefault(emptySet())
+    }
+
+    private data class SnapshotValues(
+        val answered: Int,
+        val correct: Int,
+        val bestStreak: Int,
+        val attempts: Int,
+        val seen: Set<String>,
+        val needsReview: Set<String>
+    )
+}
