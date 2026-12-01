@@ -55,10 +55,11 @@ class AppDatabaseMigrationsTest {
         assertEquals(3, MIGRATION_2_3.endVersion)
         MIGRATION_2_3.migrate(database)
 
-        assertEquals(1, executedSql.size)
-        assertTrue(executedSql.single().contains("CREATE TABLE IF NOT EXISTS `legacy_progress_snapshots`"))
-        assertTrue(executedSql.single().contains("`baselineAttemptIdsJson` TEXT NOT NULL"))
-        assertTrue(executedSql.single().contains("ON DELETE RESTRICT"))
+        assertEquals(2, executedSql.size)
+        assertTrue(executedSql[0].contains("CREATE TABLE IF NOT EXISTS `legacy_progress_snapshots`"))
+        assertTrue(executedSql[0].contains("`baselineAttemptIdsJson` TEXT NOT NULL"))
+        assertTrue(executedSql[0].contains("ON DELETE RESTRICT"))
+        assertEquals("ALTER TABLE `learning_attempts` ADD COLUMN `isFinalAttempt` INTEGER NOT NULL DEFAULT 1", executedSql[1])
         assertTrue(executedSql.none { it.contains("DROP TABLE", ignoreCase = true) })
         assertTrue(executedSql.none { it.contains("DELETE FROM learning_attempts", ignoreCase = true) })
     }
