@@ -84,3 +84,8 @@ No Units 3–5 activities are counted as authored or integrated by this planning
 - Three original unit-level SVG illustrations are staged in `content/staging/media/science-g2/illustrations/`.
 - Every candidate item has one keyed answer, three unique options, option-level rationales, a misconception code, provisional difficulty and assessment phase. Safety notes are attached where relevant.
 - Audio generation is pending in a separate staging-only pipeline. No Unit 3–5 item is runtime-integrated or production-approved.
+
+
+## Final review decision — 1 December 2026
+
+Units 3–5 completed individual content review: 72/72 original activities approved; all 12 lessons and three units marked `APPROVED`. The item-level register is `docs/units/science-g2-units-03-05-qa-review-v1.0.md`. Physical-device audio/image QA is a separate post-APK acceptance test and is not represented as complete.

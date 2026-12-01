@@ -108,7 +108,10 @@ data class ActivityDefinition(
     val promptAudioAssetPath: String? = null,
     val optionAudioAssetPaths: Map<String, String> = emptyMap(),
     val feedbackCorrectAudioAssetPath: String? = null,
-    val feedbackIncorrectAudioAssetPath: String? = null
+    val feedbackIncorrectAudioAssetPath: String? = null,
+    val reviewStatus: String? = null,
+    val reviewedAt: String? = null,
+    val reviewNotes: String? = null
 )
 
 @Serializable

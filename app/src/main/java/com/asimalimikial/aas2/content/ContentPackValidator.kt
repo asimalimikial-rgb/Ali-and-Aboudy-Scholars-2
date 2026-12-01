@@ -9,6 +9,7 @@ object ContentPackValidator {
     private val supportedLearnerPaths = setOf("KG2", "GRADE_2")
     private val supportedActivityTypes = setOf("SINGLE_CHOICE")
     private val supportedLanguages = setOf("en", "ar")
+    private val supportedReviewStatuses = setOf("APPROVED", "REVIEW_PENDING", "REJECTED")
     private val supportedAssessmentPhases = setOf(
         "DIAGNOSTIC", "GUIDED", "INDEPENDENT", "TRANSFER", "DELAYED_REVIEW"
     )
@@ -139,6 +140,11 @@ object ContentPackValidator {
                 if (activity.feedbackCorrect.isBlank()) add("Activity at index $index has empty correct feedback")
                 if (activity.feedbackIncorrect.isBlank()) add("Activity at index $index has empty incorrect feedback")
                 if (activity.difficulty !in 1..5) add("Activity at index $index difficulty must be between 1 and 5")
+                if (activity.reviewStatus != null && activity.reviewStatus !in supportedReviewStatuses) add("Activity at index $index has an unsupported reviewStatus")
+                if (activity.reviewStatus == "APPROVED") {
+                    if (activity.reviewedAt?.let(::isValidIsoDate) != true) add("Approved activity at index $index must have a valid reviewedAt date")
+                    if (activity.reviewNotes.isNullOrBlank()) add("Approved activity at index $index must have reviewNotes")
+                }
 
                 val optionIds = activity.options.map { it.optionId }
                 if (activity.options.size < 2) add("Activity at index $index must contain at least two options")
@@ -198,6 +204,16 @@ object ContentPackValidator {
                     ) add("Activity at index $index must have one nonblank rationale for each option")
                 }
             }
+        if (pack.schemaVersion == 4) {
+            pack.units.filter { it.reviewStatus == "APPROVED" }.forEach { unit ->
+                if (pack.lessons.filter { it.unitId == unit.unitId }.any { it.reviewStatus != "APPROVED" }) add("Approved unit ${unit.unitId} must contain only approved lessons")
+                if (pack.activities.filter { it.unitId == unit.unitId }.any { it.reviewStatus != "APPROVED" }) add("Approved unit ${unit.unitId} contains an activity without individual approval")
+            }
+            pack.lessons.filter { it.reviewStatus == "APPROVED" }.forEach { lesson ->
+                if (pack.activities.filter { it.lessonId == lesson.lessonId }.any { it.reviewStatus != "APPROVED" }) add("Approved lesson ${lesson.lessonId} contains an activity without individual approval")
+            }
+        }
+
         val guidedTaskIds = pack.guidedTasks.map { it.activityId }
         if (guidedTaskIds.any(String::isBlank)) add("guided task activityId must not be blank")
         if (guidedTaskIds.size != guidedTaskIds.toSet().size) add("guided task activityId values must be unique")
