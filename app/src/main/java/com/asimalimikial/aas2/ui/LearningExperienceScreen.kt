@@ -322,21 +322,26 @@ fun LearningExperienceScreen(
             .padding(horizontal = 18.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text(
-            "← " + stringResource(
-                when {
-                    selectedActivityId != null -> R.string.back_to_activities
-                    selectedLessonId != null -> R.string.back_to_lessons
-                    selectedUnitId != null -> R.string.back_to_units
-                    selectedBookId != null -> R.string.back_to_books
-                    selectedDomain != null -> R.string.back_to_learning_areas
-                    else -> R.string.back_to_learning_space
-                }
-            ),
+        Row(
             modifier = Modifier.clickable { navigateBack() }.padding(vertical = 8.dp),
-            style = MaterialTheme.typography.labelLarge,
-            color = Color(0xFF66758B)
-        )
+            horizontalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            Text("←", style = MaterialTheme.typography.labelLarge, color = Color(0xFF66758B))
+            Text(
+                stringResource(
+                    when {
+                        selectedActivityId != null -> R.string.back_to_activities
+                        selectedLessonId != null -> R.string.back_to_lessons
+                        selectedUnitId != null -> R.string.back_to_units
+                        selectedBookId != null -> R.string.back_to_books
+                        selectedDomain != null -> R.string.back_to_learning_areas
+                        else -> R.string.back_to_learning_space
+                    }
+                ),
+                style = MaterialTheme.typography.labelLarge,
+                color = Color(0xFF66758B)
+            )
+        }
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(23.dp),
