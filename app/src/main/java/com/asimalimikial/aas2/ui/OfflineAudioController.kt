@@ -51,7 +51,8 @@ class OfflineAudioController(context: Context) {
                 completion.await()
             }
         } catch (cancelled: CancellationException) {
-            stop()
+            // A newer question/evaluation may already own the player; only clean up this sequence.
+            if (generation == sequenceGeneration) stop()
             throw cancelled
         }
     }
