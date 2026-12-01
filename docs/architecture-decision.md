@@ -1,6 +1,6 @@
 # Architecture Decision Record — Runtime and Progress Persistence
 
-**Status:** Proposed for review  
+**Status:** Accepted  
 **Date:** 2026-12-02  
 **Base:** `main` at `4aa8ea6ef11382a40643bc4252d1d3c4724d7c72`
 
@@ -46,12 +46,11 @@ Consequences:
 
 ## Scope order
 
-1. Confirm this ADR and add regression tests for the real WebView path.
-2. Close the critical learner-flow defects from the code-review report: missing-unit guard, audio timeout/fallback, parent-gated progress reset, rotation/state restoration, and retry-state correctness.
-3. Implement Room-backed Android attempt writes and a safe one-time local-progress migration.
-4. Add JavaScript unit/contract tests and CI coverage for the shipped learner bundle.
-5. Audit release workflow triggers, Gradle wrapper/toolchain consistency, lint, CSP, and documentation.
-6. Only after evidence-based runtime/test coverage, decide whether unused Compose code should be removed or connected.
+1. Close the critical learner-flow defects from the code-review report and add regression coverage for the real WebView path.
+2. Implement Room-backed Android attempt writes and a safe one-time local-progress migration.
+3. Add JavaScript unit/contract tests and CI coverage for the shipped learner bundle.
+4. Audit release workflow triggers, Gradle wrapper/toolchain consistency, lint, CSP, and documentation.
+5. Only after evidence-based runtime/test coverage, decide whether unused Compose code should be removed or connected.
 
 ## Acceptance criteria
 
