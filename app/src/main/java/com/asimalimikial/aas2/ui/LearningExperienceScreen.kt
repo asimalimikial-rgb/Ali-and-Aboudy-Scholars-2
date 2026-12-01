@@ -294,8 +294,14 @@ fun LearningExperienceScreen(
 
     fun navigateBack() {
         when {
-            selectedGuidedTaskId != null -> selectedGuidedTaskId = null
-            selectedActivityId != null -> selectedActivityId = null
+            selectedGuidedTaskId != null -> {
+                selectedGuidedTaskId = null
+                selectedLessonId = null
+            }
+            selectedActivityId != null -> {
+                selectedActivityId = null
+                selectedLessonId = null
+            }
             selectedLessonId != null -> selectedLessonId = null
             selectedUnitId != null -> selectedUnitId = null
             selectedBookId != null -> selectedBookId = null
