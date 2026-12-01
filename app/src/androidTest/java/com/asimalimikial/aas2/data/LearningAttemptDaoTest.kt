@@ -72,6 +72,7 @@ class LearningAttemptDaoTest {
             .first()
 
         assertEquals(listOf("ali-attempt-1"), aliAttempts.map { it.attemptId })
+        assertTrue(aliAttempts.single().isFinalAttempt)
         assertEquals(listOf("aboudy-attempt-1"), aboudyAttempts.map { it.attemptId })
         assertEquals(1, database.learningAttemptDao().countForLearner("ali"))
         assertEquals(1, database.learningAttemptDao().countForLearner("aboudy"))
