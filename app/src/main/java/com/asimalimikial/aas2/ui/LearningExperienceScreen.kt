@@ -83,11 +83,7 @@ fun LearningExperienceScreen(
 
     LaunchedEffect(initialDomain, contentPack) {
         selectedDomain = initialDomain
-        selectedBookId = if (initialDomain == null || contentPack == null) null else {
-            contentPack?.books.orEmpty().filter { book ->
-                ContentPackSelectionPolicy.subjectForDomain(book.subject, learnerPathway) == initialDomain
-            }.singleOrNull()?.bookId
-        }
+        selectedBookId = null
         selectedUnitId = null
         selectedLessonId = null
         selectedActivityId = null
@@ -423,7 +419,10 @@ fun LearningExperienceScreen(
                     onNextActivity = {
                         selectedActivitySequence.getOrNull(selectedActivityPosition + 1)
                             ?.let { next -> selectedActivityId = next.activityId }
-                            ?: run { selectedActivityId = null }
+                            ?: run {
+                                selectedActivityId = null
+                                selectedLessonId = null
+                            }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -576,11 +575,8 @@ fun LearningExperienceScreen(
                                 practicedCount = practicedCount,
                                 activityCount = domainActivities.size + domainTasks.size,
                                 onClick = {
-                                    val matchingBooks = loadedPack.books.filter { book ->
-                                        ContentPackSelectionPolicy.subjectForDomain(book.subject, learnerPathway) == domain
-                                    }
                                     selectedDomain = domain
-                                    selectedBookId = matchingBooks.singleOrNull()?.bookId
+                                    selectedBookId = null
                                     selectedUnitId = null
                                     selectedLessonId = null
                                 }
