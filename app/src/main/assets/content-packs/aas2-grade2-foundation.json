@@ -17217,7 +17217,8 @@
         "SCI-G2-U03-L3",
         "SCI-G2-U03-L4",
         "SCI-G2-U03-L5"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "unitId": "SCI-G2-U04",
@@ -17229,7 +17230,8 @@
         "SCI-G2-U04-L2",
         "SCI-G2-U04-L3",
         "SCI-G2-U04-L4"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "unitId": "SCI-G2-U05",
@@ -17240,7 +17242,8 @@
         "SCI-G2-U05-L1",
         "SCI-G2-U05-L2",
         "SCI-G2-U05-L3"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     }
   ],
   "lessons": [
@@ -17844,7 +17847,8 @@
       "sequence": 1,
       "skillIds": [
         "SCI-G2-SEN-01"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U03-L2",
@@ -17853,7 +17857,8 @@
       "sequence": 2,
       "skillIds": [
         "SCI-G2-SEN-02"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U03-L3",
@@ -17862,7 +17867,8 @@
       "sequence": 3,
       "skillIds": [
         "SCI-G2-SEN-03"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U03-L4",
@@ -17871,7 +17877,8 @@
       "sequence": 4,
       "skillIds": [
         "SCI-G2-SEN-04"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U03-L5",
@@ -17880,7 +17887,8 @@
       "sequence": 5,
       "skillIds": [
         "SCI-G2-SEN-05"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U04-L1",
@@ -17889,7 +17897,8 @@
       "sequence": 1,
       "skillIds": [
         "SCI-G2-MAT-01"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U04-L2",
@@ -17898,7 +17907,8 @@
       "sequence": 2,
       "skillIds": [
         "SCI-G2-MAT-02"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U04-L3",
@@ -17907,7 +17917,8 @@
       "sequence": 3,
       "skillIds": [
         "SCI-G2-MAT-02"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U04-L4",
@@ -17916,7 +17927,8 @@
       "sequence": 4,
       "skillIds": [
         "SCI-G2-MAT-03"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U05-L1",
@@ -17925,7 +17937,8 @@
       "sequence": 1,
       "skillIds": [
         "SCI-G2-SKY-01"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U05-L2",
@@ -17934,7 +17947,8 @@
       "sequence": 2,
       "skillIds": [
         "SCI-G2-SKY-01"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     },
     {
       "lessonId": "SCI-G2-U05-L3",
@@ -17943,7 +17957,8 @@
       "sequence": 3,
       "skillIds": [
         "SCI-G2-SKY-01"
-      ]
+      ],
+      "reviewStatus": "REVIEW_PENDING"
     }
   ]
 }
