@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.asimalimikial.aas2.R
 import com.asimalimikial.aas2.content.ActivityDefinition
@@ -129,12 +130,20 @@ fun ActivityRenderer(
                 activity.promptImageAssetPath?.let { path ->
                     OptionImage(assetPath = path, contentDescription = activity.prompt)
                 }
-                Text(
-                    activity.prompt,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Color(0xFF263D5B)
-                )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAF0)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                ) {
+                    Text(
+                        activity.prompt,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 22.dp),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color(0xFF263E5C),
+                        textAlign = TextAlign.Center
+                    )
+                }
                 activity.options.forEach { option ->
                     val isSelected = selectedOptionId == option.optionId
                     Row(
@@ -201,13 +210,24 @@ fun ActivityRenderer(
                         )
                     }
                 } else {
-                    Text(
-                        if (isFinalIncorrect) stringResource(R.string.activity_final_incorrect_feedback)
-                        else currentEvaluation.feedback,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (currentEvaluation.isCorrect) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(17.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (currentEvaluation.isCorrect) Color(0xFFEAF8F0)
+                            else Color(0xFFFFF5E9)
+                        ),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    ) {
+                        Text(
+                            if (isFinalIncorrect) stringResource(R.string.activity_final_incorrect_feedback)
+                            else currentEvaluation.feedback,
+                            modifier = Modifier.padding(15.dp),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = if (currentEvaluation.isCorrect) Color(0xFF26704D)
+                            else Color(0xFF91602E)
+                        )
+                    }
                     if (isFinalIncorrect) {
                         val correctAnswer = activity.options.firstOrNull {
                             it.optionId == activity.correctOptionId
