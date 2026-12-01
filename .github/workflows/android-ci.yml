@@ -67,6 +67,9 @@ jobs:
       - name: Run JVM unit tests only
         run: gradle :app:testDebugUnitTest
 
+      - name: Run Android lint
+        run: gradle :app:lintDebug
+
       # Build-only validation: this creates a debug APK and Android test APK,
       # but does not sign/publish a release or execute device tests.
       - name: Compile debug app and instrumentation APKs
@@ -114,6 +117,8 @@ jobs:
           assert "legacy_progress_snapshots" in tables
           columns = {f["columnName"] for f in tables["legacy_progress_snapshots"]["fields"]}
           assert {"learnerId", "answered", "correct", "bestStreak", "attempts", "seenJson", "needsReviewJson", "baselineAttemptIdsJson", "importedAtEpochMillis"} <= columns
+          attempt_columns = {f["columnName"] for f in tables["learning_attempts"]["fields"]}
+          assert "isFinalAttempt" in attempt_columns
           print("Room schema v1, v2 and v3 exports match the checked-in schemas.")
           PY
 
