@@ -1,6 +1,6 @@
 # Grade 2 Science Unit 5 — The Sky at Night
 
-**Draft:** v0.1 · **Status:** staging only.
+**Draft:** v0.1 · **Status:** The 12 draft activities are present in the current Vercel catalogue and Android runtime pack. They remain **Review pending** and are not approved for production use until independent science, pedagogy, safety and media QA passes.
 
 | Lesson | Skill | Activities |
 |---|---|---:|
@@ -13,7 +13,7 @@ Original items introduce the Moon as Earth's natural satellite, reflected sunlig
 
 **Safety:** Night-sky observation is adult-supervised from a safe ground-level place. Never look directly at the Sun, including through optical devices. An adult prepares any crater model; model materials must not be tasted.
 
-The unit illustration is staged as an original SVG. Audio generation, visual QA, astronomy accuracy, age suitability, accessibility and answer-key review remain open.
+The unit illustration is staged as an original SVG. Audio transcript/acoustic QA, visual QA, astronomy accuracy, age suitability, accessibility and answer-key review remain open.
 
 ## First-pass assessment QA — 24 November 2026
 
