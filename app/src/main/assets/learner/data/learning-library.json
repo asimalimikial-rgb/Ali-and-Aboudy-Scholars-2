@@ -2,7 +2,7 @@
   "version": "0.3.2",
   "source": {
     "kg2": "0.3.0",
-    "grade2": "0.4.8",
+    "grade2": "0.4.9",
     "catalog": "2026-11-28",
     "commit": "7403876c735897a802304faefe0b2d011dbe25d1",
     "branch": "main"

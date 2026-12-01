@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "aas2-web-v5";
+const CACHE_NAME = "aas2-web-v6";
 const CORE_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./data/learning-library.json", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
