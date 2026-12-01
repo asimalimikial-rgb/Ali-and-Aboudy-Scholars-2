@@ -37,7 +37,7 @@ function syncNativeProgress(profile){
  };
  try{window.AAS2Native.synchronizeProgress(profile,requestId,legacy)}catch{toast("Progress sync could not start. Existing data has been kept.")}
 }
-function persistNativeAttempt(q,optionId,done){
+function persistNativeAttempt(q,optionId,isFinalAttempt,done){
  if(!hasNativeProgress()){done(true);return}
  const key=[S.profile,q.id,optionId,S.hintUsed?"1":"0"].join("|");
  const requestId=S.failedAttemptRequest?.key===key?S.failedAttemptRequest.requestId:makeRequestId("practice");
@@ -50,7 +50,7 @@ function persistNativeAttempt(q,optionId,done){
   try{S.nativeProgress=JSON.parse(raw)}catch{done(false,"Saved progress response was invalid");return}
   done(true);
  };
- try{window.AAS2Native.submitPracticeAttempt(S.profile,q.id,optionId,S.hintUsed,requestId)}
+ try{window.AAS2Native.submitPracticeAttempt(S.profile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)}
  catch(error){S.pendingAttempt=false;S.failedAttemptRequest={key,requestId};done(false,String(error))}
 }
 const save=p=>{try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
@@ -118,7 +118,7 @@ function answer(id){
   if(!native){p.attempts=(p.attempts||0)+1;save(p);showRetry();return}
   document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
   $("feedback").innerHTML='<div class="feedback try">Saving your answer…</div>';
-  persistNativeAttempt(q,id,success=>{
+  persistNativeAttempt(q,id,false,success=>{
    if(!success){S.attempts--;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=false);$("feedback").innerHTML="";toast("Could not save this attempt. Please try again.");return}
    showRetry();
    document.querySelectorAll("[data-answer]").forEach(b=>{if(b.dataset.answer!==id)b.disabled=false});
@@ -128,7 +128,7 @@ function answer(id){
  if(native){
   document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
   $("feedback").innerHTML='<div class="feedback try">Saving your progress…</div>';
-  persistNativeAttempt(q,id,success=>{
+  persistNativeAttempt(q,id,true,success=>{
    if(!success){S.answered=false;S.attempts--;document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=false;b.classList.remove("correct","wrong")});$("feedback").innerHTML="";toast("Could not save this answer. Please try again.");return}
    showFinal();
   });
