@@ -631,10 +631,9 @@ private fun LearningDomainCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(domain, style = MaterialTheme.typography.titleLarge, color = Color(0xFF263D5B))
                 Text(
-                    if (enabled) stringResource(R.string.learning_area_progress, practicedCount, activityCount)
-                    else "Not ready yet · no approved activities",
+                    stringResource(R.string.learning_area_progress, practicedCount, activityCount),
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (enabled) Color(0xFF8290A2) else Color(0xFF9AA5B4)
+                    color = Color(0xFF8290A2)
                 )
             }
             Text("›", style = MaterialTheme.typography.headlineLarge, color = Color(0xFF7891AC))
