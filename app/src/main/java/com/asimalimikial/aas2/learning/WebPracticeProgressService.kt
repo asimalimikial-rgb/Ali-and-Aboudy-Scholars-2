@@ -140,9 +140,24 @@ class WebPracticeProgressService(
 
     suspend fun reset(learnerId: String): String {
         requireLearnerId(learnerId)
-        // Delete the aggregate first: if the process stops between operations,
-        // the remaining Room attempts can reconstruct the prior summary.
-        legacySnapshotDao.deleteForLearner(learnerId)
+        // Persist an empty tombstone before cleanup. If the process stops or
+        // the WebView callback is lost, stale localStorage cannot resurrect progress.
+        val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+        legacySnapshotDao.replace(
+            LegacyProgressSnapshotEntity(
+                learnerId = learnerId,
+                answered = 0,
+                correct = 0,
+                bestStreak = 0,
+                attempts = 0,
+                seenJson = "[]",
+                needsReviewJson = "[]",
+                baselineAttemptIdsJson = JSONArray().apply {
+                    currentAttempts.forEach { put(it.attemptId) }
+                }.toString(),
+                importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+            )
+        )
         learningAttemptDao.deleteForLearner(learnerId)
         return progressJson(learnerId)
     }
