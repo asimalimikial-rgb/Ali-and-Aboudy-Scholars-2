@@ -43,9 +43,7 @@ private class Aas2NativeBridge(
             val payload = runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
             val script = "if(typeof window.__aas2LegacyProgressResult==='function'){" +
                 "window.__aas2LegacyProgressResult(${JSONObject.quote(requestId)},${JSONObject.quote(payload)});}"
-            webView.post {
-                if (webView.isAttachedToWindow) webView.evaluateJavascript(script, null)
-            }
+            webView.post { runCatching { webView.evaluateJavascript(script, null) } }
         }
     }
 }
