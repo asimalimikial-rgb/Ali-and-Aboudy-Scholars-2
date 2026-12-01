@@ -77,6 +77,20 @@ class ActivitySubmissionServiceTest {
             savedAttempts += attempt
         }
 
+
+        override suspend fun insertIfAbsent(attempt: LearningAttemptEntity): Long {
+            if (savedAttempts.any { it.attemptId == attempt.attemptId }) return -1L
+            savedAttempts += attempt
+            return 1L
+        }
+
+        override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
+            savedAttempts.firstOrNull { it.attemptId == attemptId }
+
+        override suspend fun deleteForLearner(learnerId: String) {
+            savedAttempts.removeAll { it.learnerId == learnerId }
+        }
+
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
             flowOf(savedAttempts.filter { it.learnerId == learnerId })
 
