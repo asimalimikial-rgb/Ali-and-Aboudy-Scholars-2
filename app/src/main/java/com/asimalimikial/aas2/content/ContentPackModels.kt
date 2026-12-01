@@ -32,7 +32,8 @@ data class UnitDefinition(
     val bookId: String,
     val title: String,
     val sequence: Int,
-    val lessonIds: List<String>
+    val lessonIds: List<String>,
+    val reviewStatus: String? = null
 )
 
 @Serializable
@@ -41,7 +42,8 @@ data class LessonDefinition(
     val unitId: String,
     val title: String,
     val sequence: Int,
-    val skillIds: List<String>
+    val skillIds: List<String>,
+    val reviewStatus: String? = null
 )
 
 @Serializable
