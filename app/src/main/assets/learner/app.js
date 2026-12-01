@@ -22,15 +22,19 @@ const progress=()=>{
 const save=p=>{try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
 function migrateLegacyProgress(profile){
  const key=KEY+profile;
- if(localStorage.getItem(key))return;
- try{
-  const raw=window.AAS2Native?.legacyProgress?.(profile);
-  if(!raw)return;
-  const legacy=JSON.parse(raw);
-  if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy)&&Number(legacy.answered)>0){
-   localStorage.setItem(key,JSON.stringify({...emptyProgress(),...legacy}));
-  }
- }catch{}
+ if(localStorage.getItem(key)||typeof window.AAS2Native?.requestLegacyProgress!=="function")return;
+ const requestId=profile+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+ window.__aas2LegacyProgressResult=(returnedId,raw)=>{
+  if(returnedId!==requestId||S.profile!==profile||localStorage.getItem(key))return;
+  try{
+   const legacy=JSON.parse(raw);
+   if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy)&&Number(legacy.answered)>0){
+    localStorage.setItem(key,JSON.stringify({...emptyProgress(),...legacy}));
+   }
+  }catch{}
+  if(S.profile===profile&&S.subject===null&&S.book===null)dashboard();
+ };
+ try{window.AAS2Native.requestLegacyProgress(profile,requestId)}catch{}
 }
 const groups=list=>{const m=new Map();list.forEach(a=>{if(!m.has(a.skillId))m.set(a.skillId,[]);m.get(a.skillId).push(a)});return [...m].map(([id,items])=>({id,title:SKILL_LABELS[id]||items[0].skillTitle,items,outcome:items[0].outcome}))};
 function art(k){return k==="ali"?'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Growing tree"><path d="M72 145V78" stroke="#956344" stroke-width="16"/><circle cx="57" cy="55" r="30" fill="#78b98a"/><circle cx="91" cy="42" r="32" fill="#91c99a"/><circle cx="110" cy="73" r="24" fill="#6eae80"/><circle cx="75" cy="76" r="30" fill="#85c38e"/></svg>':'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Rocket"><path d="M77 17C55 35 49 63 54 104l22 20 23-20c5-41-1-69-22-87z" fill="#6c9fe0"/><path d="M54 81 34 104l20 4M100 81l20 23-20 4" fill="#ef8b76"/><circle cx="77" cy="68" r="13" fill="#fff"/><circle cx="77" cy="68" r="7" fill="#4a729e"/><path d="M63 115 69 142 77 131 85 142 92 115" fill="#f1a54e"/></svg>'}
