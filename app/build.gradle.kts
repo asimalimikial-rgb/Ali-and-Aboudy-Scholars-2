@@ -14,10 +14,34 @@ android {
         applicationId = "com.asimalimikial.aas2"
         minSdk = 23
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.3.3"
+        versionCode = 8
+        versionName = "0.3.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        create("release") {
+            val storePath = System.getenv("AAS2_UPLOAD_STORE_FILE")
+            val storePass = System.getenv("AAS2_UPLOAD_STORE_PASSWORD")
+            val keyAliasValue = System.getenv("AAS2_UPLOAD_KEY_ALIAS")
+            val keyPass = System.getenv("AAS2_UPLOAD_KEY_PASSWORD")
+            if (!storePath.isNullOrBlank() && !storePass.isNullOrBlank() &&
+                !keyAliasValue.isNullOrBlank() && !keyPass.isNullOrBlank()
+            ) {
+                storeFile = file(storePath)
+                storePassword = storePass
+                keyAlias = keyAliasValue
+                keyPassword = keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
     }
 
     buildFeatures {
