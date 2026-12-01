@@ -27,6 +27,7 @@ class PersonalBookShelfFlowTest {
         composeRule.onNodeWithText("English & Literacy").performClick()
         waitForText("Hop, Skip and Jump — Senior KG Complete Kit")
         composeRule.onNodeWithText("Hop, Skip and Jump — Senior KG Complete Kit").assertIsDisplayed()
+        composeRule.onNodeWithText("Hop, Skip and Jump — Senior KG Complete Kit").performClick()
         assertTrue(composeRule.onAllNodesWithText("Macmillan English World — Level 2 Pupil's Book Pack").fetchSemanticsNodes().isEmpty())
         returnToLearningAreasFromSingleBook()
 
@@ -34,6 +35,7 @@ class PersonalBookShelfFlowTest {
         composeRule.onNodeWithText("Mathematics").performClick()
         waitForText("Maths Xpress — Senior KG")
         composeRule.onNodeWithText("Maths Xpress — Senior KG").assertIsDisplayed()
+        composeRule.onNodeWithText("Maths Xpress — Senior KG").performClick()
         assertTrue(composeRule.onAllNodesWithText("Macmillan Mathematics — Level 2A").fetchSemanticsNodes().isEmpty())
 
         returnToLearningAreasFromSingleBook()
@@ -50,6 +52,7 @@ class PersonalBookShelfFlowTest {
         composeRule.onNodeWithText("English").performClick()
         waitForText("Macmillan English World — Level 2 Pupil's Book Pack")
         composeRule.onNodeWithText("Macmillan English World — Level 2 Pupil's Book Pack").assertIsDisplayed()
+        composeRule.onNodeWithText("Macmillan English World — Level 2 Pupil's Book Pack").performClick()
         assertTrue(composeRule.onAllNodesWithText("Hop, Skip and Jump — Senior KG Complete Kit").fetchSemanticsNodes().isEmpty())
         returnToLearningAreasFromSingleBook()
 
@@ -57,6 +60,7 @@ class PersonalBookShelfFlowTest {
         composeRule.onNodeWithText("Mathematics").performClick()
         waitForText("Macmillan Mathematics — Level 2A")
         composeRule.onNodeWithText("Macmillan Mathematics — Level 2A").assertIsDisplayed()
+        composeRule.onNodeWithText("Macmillan Mathematics — Level 2A").performClick()
         assertTrue(composeRule.onAllNodesWithText("Maths Xpress — Senior KG").fetchSemanticsNodes().isEmpty())
     }
 
