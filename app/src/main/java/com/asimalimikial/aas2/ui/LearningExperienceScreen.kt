@@ -4,21 +4,21 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -83,11 +83,7 @@ fun LearningExperienceScreen(
 
     LaunchedEffect(initialDomain, contentPack) {
         selectedDomain = initialDomain
-        selectedBookId = if (initialDomain == null || contentPack == null) null else {
-            contentPack?.books.orEmpty().filter { book ->
-                ContentPackSelectionPolicy.subjectForDomain(book.subject, learnerPathway) == initialDomain
-            }.singleOrNull()?.bookId
-        }
+        selectedBookId = null
         selectedUnitId = null
         selectedLessonId = null
         selectedActivityId = null
@@ -298,8 +294,14 @@ fun LearningExperienceScreen(
 
     fun navigateBack() {
         when {
-            selectedGuidedTaskId != null -> selectedGuidedTaskId = null
-            selectedActivityId != null -> selectedActivityId = null
+            selectedGuidedTaskId != null -> {
+                selectedGuidedTaskId = null
+                selectedLessonId = null
+            }
+            selectedActivityId != null -> {
+                selectedActivityId = null
+                selectedLessonId = null
+            }
             selectedLessonId != null -> selectedLessonId = null
             selectedUnitId != null -> selectedUnitId = null
             selectedBookId != null -> selectedBookId = null
@@ -315,49 +317,21 @@ fun LearningExperienceScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        if (learnerPathway == "KG2") Color(0xFFFFF4EC) else Color(0xFFEDF4FF),
-                        Color(0xFFF8FAFD),
-                        Color.White
-                    )
-                )
-            )
+.background(Color(0xFFF7F8FC))
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF263D5B)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        Row(
+            modifier = Modifier.padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("🗺️  YOUR LEARNING WORLD", style = MaterialTheme.typography.labelLarge,
-                    color = Color(0xFFD7E8F6))
-                Text(
-                    when {
-                        selectedActivity != null -> "One question at a time"
-                        selectedLesson != null -> selectedLesson.title?.takeIf { it.isNotBlank() } ?: "Lesson"
-                        selectedUnit != null -> selectedUnit.title?.takeIf { it.isNotBlank() } ?: "Unit"
-                        selectedBook != null -> selectedBook.title?.takeIf { it.isNotBlank() } ?: "Book"
-                        selectedDomain != null -> selectedDomain?.takeIf { it.isNotBlank() } ?: "Learning"
-                        else -> if (learnerPathway == "KG2") "Ali's adventure map" else "Aboudy's discovery map"
-                    },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.White
-                )
-                Text("Explore • Practise • Discover", style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFD7E8F6))
-            }
-        }
-        OutlinedButton(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { navigateBack() },
-            shape = RoundedCornerShape(16.dp)
-        ) {
+            Text(
+                "←",
+                modifier = Modifier.clickable { navigateBack() },
+                style = MaterialTheme.typography.labelLarge,
+                color = Color(0xFF66758B)
+            )
             Text(
                 stringResource(
                     when {
@@ -368,8 +342,40 @@ fun LearningExperienceScreen(
                         selectedDomain != null -> R.string.back_to_learning_areas
                         else -> R.string.back_to_learning_space
                     }
-                )
+                ),
+                modifier = Modifier.clickable { navigateBack() },
+                style = MaterialTheme.typography.labelLarge,
+                color = Color(0xFF66758B)
             )
+        }
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(23.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    if (learnerPathway == "KG2") "ALI · KG2" else "ABOUDY · GRADE 2",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (learnerPathway == "KG2") Color(0xFFF17D69) else Color(0xFF568BD1)
+                )
+                Text(
+                    when {
+                        selectedActivity != null -> "One question at a time"
+                        selectedLesson != null -> selectedLesson.title?.takeIf { it.isNotBlank() } ?: "Lesson"
+                        selectedUnit != null -> selectedUnit.title?.takeIf { it.isNotBlank() } ?: "Unit"
+                        selectedBook != null -> selectedBook.title?.takeIf { it.isNotBlank() } ?: "Book"
+                        selectedDomain != null -> selectedDomain?.takeIf { it.isNotBlank() } ?: "Learning"
+                        else -> if (learnerPathway == "KG2") "Ali's World" else "Aboudy's World"
+                    },
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Black,
+                    color = Color(0xFF253D5B)
+                )
+                Text("Your books and discoveries", style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF78859A))
+            }
         }
 
         when {
@@ -430,36 +436,31 @@ fun LearningExperienceScreen(
                     onNextActivity = {
                         selectedActivitySequence.getOrNull(selectedActivityPosition + 1)
                             ?.let { next -> selectedActivityId = next.activityId }
-                            ?: run { selectedActivityId = null }
+                            ?: run {
+                                selectedActivityId = null
+                                selectedLessonId = null
+                            }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             selectedLesson != null -> {
-                Text(selectedLesson.title, style = MaterialTheme.typography.headlineSmall)
-                lessonActivities.forEachIndexed { index, activity ->
-                    ActivityCatalogueCard(
-                        index = index + 1,
-                        activity = activity,
-                        isPractised = activity.activityId in practicedActivityIds,
-                        onClick = { selectedGuidedTaskId = null; selectedActivityId = activity.activityId }
-                    )
-                }
                 val lessonGuidedTasks = guidedTasks.filter { it.lessonId == selectedLessonId }
-                lessonGuidedTasks.forEachIndexed { index, task ->
-                    GuidedTaskCatalogueCard(
-                        index = lessonActivities.size + index + 1,
-                        task = task,
-                        isCompleted = task.activityId in completedGuidedTaskIds,
-                        onClick = { selectedActivityId = null; selectedGuidedTaskId = task.activityId }
-                    )
+                LaunchedEffect(selectedLessonId, lessonActivities, lessonGuidedTasks) {
+                    if (selectedActivityId == null && selectedGuidedTaskId == null) {
+                        if (lessonActivities.isNotEmpty()) {
+                            selectedActivityId = lessonActivities.first().activityId
+                        } else {
+                            selectedGuidedTaskId = lessonGuidedTasks.firstOrNull()?.activityId
+                        }
+                    }
                 }
                 if (lessonActivities.isEmpty() && lessonGuidedTasks.isEmpty()) {
                     Text(
-                        stringResource(R.string.lesson_activities_in_preparation),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        "Not ready yet · no approved activities are mapped to this lesson.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFF78859A)
                     )
                 }
             }
@@ -475,7 +476,18 @@ fun LearningExperienceScreen(
                         lesson = lesson,
                         practicedCount = practicedCount,
                         activityCount = lessonItems.size + lessonTasks.size,
-                        onClick = { selectedLessonId = lesson.lessonId }
+                        enabled = lessonItems.isNotEmpty() || lessonTasks.isNotEmpty(),
+                        reviewPending = lesson.reviewStatus == "REVIEW_PENDING",
+                        onClick = {
+                            selectedLessonId = lesson.lessonId
+                            if (lessonItems.isNotEmpty()) {
+                                selectedActivityId = lessonItems.first().activityId
+                                selectedGuidedTaskId = null
+                            } else {
+                                selectedActivityId = null
+                                selectedGuidedTaskId = lessonTasks.firstOrNull()?.activityId
+                            }
+                        }
                     )
                 }
             }
@@ -491,6 +503,8 @@ fun LearningExperienceScreen(
                         unit = unit,
                         practicedCount = practicedCount,
                         activityCount = unitItems.size + unitTasks.size,
+                        enabled = unitItems.isNotEmpty() || unitTasks.isNotEmpty(),
+                        reviewPending = unit.reviewStatus == "REVIEW_PENDING",
                         onClick = { selectedUnitId = unit.unitId }
                     )
                 }
@@ -519,17 +533,23 @@ fun LearningExperienceScreen(
 
             selectedDomain != null -> {
                 Text(stringResource(R.string.choose_activity), style = MaterialTheme.typography.headlineSmall)
-                domainBooks.forEach { book ->
-                    val bookItems = activities.filter { it.bookId == book.bookId }
-                    val bookTasks = guidedTasks.filter { it.bookId == book.bookId }
-                    val practicedCount = bookItems.count { it.activityId in practicedActivityIds } +
-                        bookTasks.count { it.activityId in completedGuidedTaskIds }
-                    BookCard(
-                        book = book,
-                        practicedCount = practicedCount,
-                        activityCount = bookItems.size + bookTasks.size,
-                        onClick = { selectedBookId = book.bookId }
-                    )
+                domainBooks.chunked(2).forEach { rowBooks ->
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                        rowBooks.forEach { book ->
+                            val bookItems = activities.filter { it.bookId == book.bookId }
+                            val bookTasks = guidedTasks.filter { it.bookId == book.bookId }
+                            val practicedCount = bookItems.count { it.activityId in practicedActivityIds } +
+                                bookTasks.count { it.activityId in completedGuidedTaskIds }
+                            BookCard(
+                                modifier = Modifier.weight(1f),
+                                book = book,
+                                practicedCount = practicedCount,
+                                activityCount = bookItems.size + bookTasks.size,
+                                onClick = { selectedBookId = book.bookId }
+                            )
+                        }
+                        if (rowBooks.size == 1) Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
                 val unassignedActivities = selectedDomainUnassignedActivities
                 if (unassignedActivities.isNotEmpty()) {
@@ -557,29 +577,32 @@ fun LearningExperienceScreen(
 
             else -> {
                 Text(stringResource(R.string.choose_learning_area), style = MaterialTheme.typography.headlineSmall)
-                activitiesByDomain.forEach { (domain, domainActivities) ->
-                    val domainTasks = guidedTasks.filter { task ->
-                        ContentPackSelectionPolicy.subjectForDomain(
-                            skillById[task.skillId]?.domain ?: "General practice",
-                            learnerPathway
-                        ) == domain
-                    }
-                    val practicedCount = domainActivities.count { it.activityId in practicedActivityIds } +
-                        domainTasks.count { it.activityId in completedGuidedTaskIds }
-                    LearningDomainCard(
-                        domain = domain,
-                        practicedCount = practicedCount,
-                        activityCount = domainActivities.size + domainTasks.size,
-                        onClick = {
-                            val matchingBooks = loadedPack.books.filter { book ->
-                                ContentPackSelectionPolicy.subjectForDomain(book.subject, learnerPathway) == domain
+                activitiesByDomain.entries.toList().chunked(2).forEach { rowDomains ->
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                        rowDomains.forEach { (domain, domainActivities) ->
+                            val domainTasks = guidedTasks.filter { task ->
+                                ContentPackSelectionPolicy.subjectForDomain(
+                                    skillById[task.skillId]?.domain ?: "General practice",
+                                    learnerPathway
+                                ) == domain
                             }
-                            selectedDomain = domain
-                            selectedBookId = matchingBooks.singleOrNull()?.bookId
-                            selectedUnitId = null
-                            selectedLessonId = null
+                            val practicedCount = domainActivities.count { it.activityId in practicedActivityIds } +
+                                domainTasks.count { it.activityId in completedGuidedTaskIds }
+                            LearningDomainCard(
+                                modifier = Modifier.weight(1f),
+                                domain = domain,
+                                practicedCount = practicedCount,
+                                activityCount = domainActivities.size + domainTasks.size,
+                                onClick = {
+                                    selectedDomain = domain
+                                    selectedBookId = null
+                                    selectedUnitId = null
+                                    selectedLessonId = null
+                                }
+                            )
                         }
-                    )
+                        if (rowDomains.size == 1) Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
             }
         }
@@ -588,6 +611,7 @@ fun LearningExperienceScreen(
 
 @Composable
 private fun LearningDomainCard(
+    modifier: Modifier = Modifier,
     domain: String,
     practicedCount: Int,
     activityCount: Int,
@@ -606,8 +630,8 @@ private fun LearningDomainCard(
         else -> Color(0xFFFFF7E5)
     }
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(24.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 145.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
@@ -621,8 +645,11 @@ private fun LearningDomainCard(
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(domain, style = MaterialTheme.typography.titleLarge, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+                Text(
+                    stringResource(R.string.learning_area_progress, practicedCount, activityCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF8290A2)
+                )
             }
             Text("›", style = MaterialTheme.typography.headlineLarge, color = Color(0xFF7891AC))
         }
@@ -631,23 +658,30 @@ private fun LearningDomainCard(
 
 @Composable
 private fun BookCard(
+    modifier: Modifier = Modifier,
     book: BookDefinition,
     practicedCount: Int,
     activityCount: Int,
     onClick: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
-        Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+    Card(
+        modifier = modifier.fillMaxWidth().heightIn(min = 150.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(21.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
             Text("📚", style = MaterialTheme.typography.headlineMedium)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(book.title, style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
-            }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(book.title, style = MaterialTheme.typography.titleMedium,
+                color = Color(0xFF263D5B), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.learning_area_progress, practicedCount, activityCount),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF8290A2)
+            )
         }
     }
 }
@@ -657,21 +691,34 @@ private fun UnitCard(
     unit: UnitDefinition,
     practicedCount: Int,
     activityCount: Int,
+    enabled: Boolean = true,
+    reviewPending: Boolean = false,
     onClick: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+    Card(
+        modifier = Modifier.fillMaxWidth().then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = if (enabled) Color.White else Color(0xFFF2F4F7)),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (enabled) 2.dp else 0.dp)
+    ) {
         Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(13.dp)) {
             Text("🗺️", style = MaterialTheme.typography.headlineMedium)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(R.string.unit_number_title, unit.sequence, unit.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+                Text(
+                    when {
+                        !enabled -> "Not ready yet · no approved activities"
+                        reviewPending -> "Review pending · $activityCount activities"
+                        else -> stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (!enabled) Color(0xFF9AA5B4)
+                    else if (reviewPending) Color(0xFF9A713A) else Color(0xFF8290A2)
+                )
             }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
         }
     }
 }
@@ -681,21 +728,34 @@ private fun LessonCard(
     lesson: LessonDefinition,
     practicedCount: Int,
     activityCount: Int,
+    enabled: Boolean = true,
+    reviewPending: Boolean = false,
     onClick: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+    Card(
+        modifier = Modifier.fillMaxWidth().then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = if (enabled) Color.White else Color(0xFFF2F4F7)),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (enabled) 2.dp else 0.dp)
+    ) {
         Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(13.dp)) {
             Text("✨", style = MaterialTheme.typography.headlineMedium)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(R.string.lesson_number_title, lesson.sequence, lesson.title),
                     style = MaterialTheme.typography.titleMedium, color = Color(0xFF263D5B))
-                Text(stringResource(R.string.learning_area_progress, practicedCount, activityCount),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF8290A2))
+                Text(
+                    when {
+                        !enabled -> "Not ready yet · no approved activities"
+                        reviewPending -> "Review pending · $activityCount activities"
+                        else -> stringResource(R.string.learning_area_progress, practicedCount, activityCount)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (!enabled) Color(0xFF9AA5B4)
+                    else if (reviewPending) Color(0xFF9A713A) else Color(0xFF8290A2)
+                )
             }
-            Text("›", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF7891AC))
+            Text(if (enabled) "›" else "…", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF9AA5B4))
         }
     }
 }

@@ -1,6 +1,6 @@
 # Grade 2 Science Unit 4 — Materials and Physical Properties
 
-**Draft:** v0.1 · **Status:** staging only.
+**Draft:** v0.1 · **Status:** The 20 draft activities are present in the current Vercel catalogue and Android runtime pack. They remain **Review pending** and are not approved for production use until independent science, pedagogy, safety and media QA passes.
 
 | Lesson | Skill | Activities |
 |---|---|---:|
@@ -14,7 +14,7 @@ Original items assess observation, prediction, fair comparison, liquid propertie
 
 **Safety:** Use only adult-approved objects and room-temperature water. Children must never touch hot equipment, flames or spilled hot liquids. Heat demonstrations are adult-led and visual-only. Do not taste materials or mixtures.
 
-The unit illustration is staged as an original SVG. Audio generation, visual QA, scientific accuracy, Grade 2 language load, accessibility and answer-key review remain open.
+The unit illustration is staged as an original SVG. Audio transcript/acoustic QA, visual QA, scientific accuracy, Grade 2 language load, accessibility and answer-key review remain open.
 
 ## First-pass assessment QA — 24 November 2026
 

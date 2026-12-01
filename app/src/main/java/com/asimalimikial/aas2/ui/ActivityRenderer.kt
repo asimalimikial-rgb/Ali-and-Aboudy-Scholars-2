@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -44,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.asimalimikial.aas2.R
 import com.asimalimikial.aas2.content.ActivityDefinition
@@ -83,16 +83,28 @@ fun ActivityRenderer(
     val isFinalIncorrect = currentEvaluation?.let { !it.isCorrect && !canRetry } == true
     LaunchedEffect(activity.activityId, currentEvaluation, canRetry) {
         if (currentEvaluation == null) {
-            activity.promptAudioAssetPath?.let { audioController.play(it) }
+            audioController.playSequence(
+                ActivityAudioSequence.question(
+                    promptPath = activity.promptAudioAssetPath,
+                    optionPaths = activity.options.map { option ->
+                        activity.optionAudioAssetPaths[option.optionId]
+                    }
+                )
+            )
         } else {
-            // Stop the question clip even when this activity has no feedback recording.
-            audioController.stop()
-            val encouragementAudio = when {
-                currentEvaluation.isCorrect -> activity.feedbackCorrectAudioAssetPath
-                canRetry -> activity.feedbackIncorrectAudioAssetPath
-                else -> null
+            val feedback = if (currentEvaluation.isCorrect) {
+                activity.feedbackCorrectAudioAssetPath
+            } else {
+                activity.feedbackIncorrectAudioAssetPath
             }
-            encouragementAudio?.let { audioController.play(it) }
+            val correctAnswerAudio = if (currentEvaluation.isCorrect || isFinalIncorrect) {
+                activity.optionAudioAssetPaths[activity.correctOptionId]
+            } else {
+                null
+            }
+            audioController.playSequence(
+                ActivityAudioSequence.afterAnswer(feedback, correctAnswerAudio)
+            )
         }
     }
     val layoutDirection = if (activity.language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -115,23 +127,23 @@ fun ActivityRenderer(
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                activity.promptAudioAssetPath?.let { path ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        AudioClipButton(audioController, path, stringResource(R.string.audio_listen_question))
-                    }
-                }
                 activity.promptImageAssetPath?.let { path ->
                     OptionImage(assetPath = path, contentDescription = activity.prompt)
                 }
-                Text(
-                    activity.prompt,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Color(0xFF263D5B)
-                )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAF0)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                ) {
+                    Text(
+                        activity.prompt,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 22.dp),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color(0xFF263E5C),
+                        textAlign = TextAlign.Center
+                    )
+                }
                 activity.options.forEach { option ->
                     val isSelected = selectedOptionId == option.optionId
                     Row(
@@ -179,9 +191,6 @@ fun ActivityRenderer(
                                 Text(if (isSelected) "✓  $optionLabel" else optionLabel)
                             }
                         }
-                        activity.optionAudioAssetPaths[option.optionId]?.let { path ->
-                            AudioClipButton(audioController, path, stringResource(R.string.audio_listen_option))
-                        }
                     }
                 }
                 if (currentEvaluation == null) {
@@ -201,20 +210,23 @@ fun ActivityRenderer(
                         )
                     }
                 } else {
-                    Text(
-                        if (isFinalIncorrect) stringResource(R.string.activity_final_incorrect_feedback)
-                        else currentEvaluation.feedback,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (currentEvaluation.isCorrect) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    val feedbackAudio = when {
-                        currentEvaluation.isCorrect -> activity.feedbackCorrectAudioAssetPath
-                        canRetry -> activity.feedbackIncorrectAudioAssetPath
-                        else -> null
-                    }
-                    feedbackAudio?.let { path ->
-                        AudioClipButton(audioController, path, stringResource(R.string.audio_listen_feedback))
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(17.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (currentEvaluation.isCorrect) Color(0xFFEAF8F0)
+                            else Color(0xFFFFF5E9)
+                        ),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    ) {
+                        Text(
+                            if (isFinalIncorrect) stringResource(R.string.activity_final_incorrect_feedback)
+                            else currentEvaluation.feedback,
+                            modifier = Modifier.padding(15.dp),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = if (currentEvaluation.isCorrect) Color(0xFF26704D)
+                            else Color(0xFF91602E)
+                        )
                     }
                     if (isFinalIncorrect) {
                         val correctAnswer = activity.options.firstOrNull {
@@ -257,40 +269,6 @@ fun ActivityRenderer(
                 }
             }
         }
-    }
-}
-
-/**
- * Plays a generated, bundled audio file only. There is no TTS engine, network request,
- * or silent fallback in the Android playback path.
- */
-@Composable
-private fun AudioClipButton(
-    controller: OfflineAudioController,
-    assetPath: String,
-    label: String,
-    modifier: Modifier = Modifier
-) {
-    val isActive = controller.activeAssetPath == assetPath
-    val hasError = controller.failedAssetPath == assetPath
-    val buttonLabel = when {
-        isActive && controller.isLoading -> stringResource(R.string.audio_loading)
-        isActive && controller.isPlaying -> stringResource(R.string.audio_stop)
-        else -> label
-    }
-    Button(
-        modifier = modifier.widthIn(min = 68.dp),
-        enabled = true,
-        onClick = { controller.toggle(assetPath) }
-    ) {
-        Text(buttonLabel)
-    }
-    if (hasError) {
-        Text(
-            stringResource(R.string.audio_error),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
-        )
     }
 }
 

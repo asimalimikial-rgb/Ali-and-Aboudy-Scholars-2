@@ -2,7 +2,7 @@
 
 **Draft:** v0.1  
 **Learner:** Aboudy — Grade 2  
-**Status:** Draft only; not approved or runtime-integrated.
+**Status:** The 40 draft activities are present in the current Vercel catalogue and Android runtime pack. They remain **Review pending** and are not approved for production use until the independent science, pedagogy, safety and media QA gates below pass.
 
 ## Scope
 
@@ -27,12 +27,12 @@ This original AAS2 unit follows the scope-level sequence for Macmillan Science L
 - Safety controls prohibit looking directly at the Sun, touching unknown insects or substances, tasting unknown foods/plants, approaching smoke or heat, and requiring any child to taste food.
 - The current app renderer supports single-choice only; these 40 drafts therefore use that supported interaction type. This does not imply that all science outcomes are fully assessed.
 
-## Required gates before runtime integration
+## Required gates before approval
 
 1. Independent science review of every key and rationale.
 2. Pedagogy and Grade 2 English reading-load review.
 3. Accessibility and safety review.
-4. Generate original prompt illustrations and English audio, then validate every path, hash and transcript.
+4. Complete transcript/pronunciation/acoustic QA and visual rendering review for the existing original audio and illustrations; regenerate only assets that fail.
 5. Register the five proposed skills and add unit/lesson hierarchy only after approval.
 6. Pass Content Validation and Android CI; test playback and rendering on a physical Android device.
 
