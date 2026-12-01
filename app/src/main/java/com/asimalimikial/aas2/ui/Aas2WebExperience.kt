@@ -25,7 +25,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 
-@Composable
 private class Aas2NativeBridge(
     private val legacyProgressProvider: (String) -> String
 ) {
@@ -34,6 +33,7 @@ private class Aas2NativeBridge(
         runCatching { legacyProgressProvider(learnerId) }.getOrDefault("{}")
 }
 
+@Composable
 fun Aas2WebExperience(
     modifier: Modifier = Modifier,
     legacyProgressProvider: (String) -> String = { "{}" }
