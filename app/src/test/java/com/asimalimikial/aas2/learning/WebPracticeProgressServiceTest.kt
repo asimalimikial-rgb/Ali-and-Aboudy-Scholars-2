@@ -1,0 +1,138 @@
+package com.asimalimikial.aas2.learning
+
+import com.asimalimikial.aas2.data.LearnerProfileDao
+import com.asimalimikial.aas2.data.LearnerProfileEntity
+import com.asimalimikial.aas2.data.LearningAttemptDao
+import com.asimalimikial.aas2.data.LearningAttemptEntity
+import com.asimalimikial.aas2.data.LegacyProgressSnapshotDao
+import com.asimalimikial.aas2.data.LegacyProgressSnapshotEntity
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WebPracticeProgressServiceTest {
+    private class Profiles : LearnerProfileDao {
+        private val rows = mutableListOf(
+            LearnerProfileEntity("ali", "Ali", "KG2"),
+            LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+        )
+        override fun observeProfiles(): Flow<List<LearnerProfileEntity>> = flowOf(rows.toList())
+        override suspend fun insertDefaultsIfMissing(profiles: List<LearnerProfileEntity>) {
+            profiles.forEach { if (rows.none { row -> row.learnerId == it.learnerId }) rows += it }
+        }
+        override suspend fun findById(learnerId: String): LearnerProfileEntity? =
+            rows.firstOrNull { it.learnerId == learnerId }
+    }
+
+    private class Attempts(initial: List<LearningAttemptEntity> = emptyList()) : LearningAttemptDao {
+        val rows = initial.toMutableList()
+        override suspend fun insert(attempt: LearningAttemptEntity) { rows += attempt }
+        override suspend fun insertIfAbsent(attempt: LearningAttemptEntity): Long {
+            if (rows.any { it.attemptId == attempt.attemptId }) return -1L
+            rows += attempt
+            return rows.size.toLong()
+        }
+        override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
+            rows.firstOrNull { it.attemptId == attemptId }
+        override suspend fun deleteForLearner(learnerId: String) {
+            rows.removeAll { it.learnerId == learnerId }
+        }
+        override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
+            flowOf(rows.filter { it.learnerId == learnerId }.toList())
+        override fun observeForLearnerAndSkill(learnerId: String, skillId: String): Flow<List<LearningAttemptEntity>> =
+            flowOf(rows.filter { it.learnerId == learnerId && it.skillId == skillId }.toList())
+        override suspend fun countForLearner(learnerId: String): Int = rows.count { it.learnerId == learnerId }
+        override suspend fun countScoredAttemptsForSkill(learnerId: String, skillId: String): Int =
+            rows.count { it.learnerId == learnerId && it.skillId == skillId && it.isCorrect != null }
+    }
+
+    private class Snapshots : LegacyProgressSnapshotDao {
+        private val rows = mutableMapOf<String, LegacyProgressSnapshotEntity>()
+        override suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long {
+            if (rows.containsKey(snapshot.learnerId)) return -1L
+            rows[snapshot.learnerId] = snapshot
+            return 1L
+        }
+        override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
+        override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
+    }
+
+    private fun service(
+        attempts: Attempts = Attempts(),
+        snapshots: Snapshots = Snapshots()
+    ) = WebPracticeProgressService(
+        learnerProfileDao = Profiles(),
+        learningAttemptDao = attempts,
+        legacySnapshotDao = snapshots,
+        libraryTextSource = LearnerLibraryTextSource {
+            """{"version":"test-1","activities":[{"id":"q1","profile":"ali","skillId":"counting","options":[{"id":"one"},{"id":"two"}],"answer":"two","correct":"Correct","incorrect":"Try again"}]}"""
+        },
+        nowEpochMillis = { 1000L },
+        attemptIdFactory = { "unused" }
+    )
+
+    @Test
+    fun importsLegacySnapshotOnceThenPersistsNewAttemptsIdempotently() = runBlocking<Unit> {
+        val attempts = Attempts(
+            listOf(
+                LearningAttemptEntity("old-room-1", "ali", "old-question", "counting", true, false, 100L)
+            )
+        )
+        val snapshots = Snapshots()
+        val service = service(attempts, snapshots)
+        val legacy = """{"answered":3,"correct":2,"bestStreak":2,"attempts":4,"seen":["old-question"],"needsReview":[]}"""
+
+        val initial = service.synchronize("ali", legacy)
+        assertEquals(3, org.json.JSONObject(initial).getInt("answered"))
+        assertEquals(2, org.json.JSONObject(initial).getInt("correct"))
+        assertEquals(4, org.json.JSONObject(initial).getInt("attempts"))
+
+        service.synchronize("ali", """{"answered":99,"correct":99,"attempts":99}""")
+        assertEquals(3, org.json.JSONObject(service.synchronize("ali", legacy)).getInt("answered"))
+
+        val first = service.submitAttempt("ali", "q1", "two", false, "request-000001")
+        assertEquals(4, org.json.JSONObject(first).getInt("answered"))
+        assertEquals(3, org.json.JSONObject(first).getInt("correct"))
+        assertEquals(5, org.json.JSONObject(first).getInt("attempts"))
+
+        val replay = service.submitAttempt("ali", "q1", "two", false, "request-000001")
+        assertEquals(5, org.json.JSONObject(replay).getInt("attempts"))
+        assertEquals(2, attempts.rows.size)
+    }
+
+    @Test
+    fun invalidOptionAndCrossLearnerActivityAreRejected() = runBlocking<Unit> {
+        val service = service()
+        assertThrows(IllegalArgumentException::class.java) {
+            runBlocking { service.submitAttempt("ali", "q1", "missing", false, "request-000002") }
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            runBlocking { service.submitAttempt("aboudy", "q1", "two", false, "request-000003") }
+        }
+    }
+
+    @Test
+    fun resetRemovesOnlySelectedLearnersPracticeData() = runBlocking<Unit> {
+        val attempts = Attempts(
+            listOf(
+                LearningAttemptEntity("ali-1", "ali", "q1", "counting", true, false, 100L),
+                LearningAttemptEntity("aboudy-1", "aboudy", "q1", "counting", false, false, 101L)
+            )
+        )
+        val snapshots = Snapshots()
+        val service = service(attempts, snapshots)
+        service.synchronize("ali", null)
+        service.synchronize("aboudy", null)
+        val reset = org.json.JSONObject(service.reset("ali"))
+
+        assertEquals(0, reset.getInt("answered"))
+        assertTrue(attempts.rows.none { it.learnerId == "ali" })
+        assertTrue(attempts.rows.any { it.learnerId == "aboudy" })
+        assertEquals(null, snapshots.findForLearner("ali"))
+        assertTrue(snapshots.findForLearner("aboudy") != null)
+    }
+}
