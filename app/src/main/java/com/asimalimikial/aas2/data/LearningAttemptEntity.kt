@@ -29,6 +29,8 @@ data class LearningAttemptEntity(
     val isCorrect: Boolean?,
     val usedHint: Boolean,
     val createdAtEpochMillis: Long,
+    /** False for an intermediate retry; true only when the activity is completed. */
+    val isFinalAttempt: Boolean = true,
     /**
      * Nullable so attempts created before schema version 2 remain readable.
      */
