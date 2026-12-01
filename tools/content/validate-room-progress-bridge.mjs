@@ -7,9 +7,20 @@ const bridge = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/ui/Aas2
 const progress = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/learning/WebPracticeProgressService.kt", "utf8");
 const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/AppDatabase.kt", "utf8");
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
+const androidHtml = fs.readFileSync("app/src/main/assets/learner/index.html", "utf8");
+const webHtml = fs.readFileSync("docs/index.html", "utf8");
+const vercelHeaders = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+const docsVercelHeaders = JSON.parse(fs.readFileSync("docs/vercel.json", "utf8"));
 
 assert.equal(androidJs, webJs, "Android and Vercel learner JavaScript must remain identical");
 assert.equal((androidJs.match(/const save=/g) || []).length, 1, "Learner progress must have exactly one save adapter");
+assert.equal((androidJs.match(/onclick="/g) || []).length, 0, "Learner shell must not contain inline event handlers");
+assert.equal(androidHtml, webHtml, "Android and Vercel learner HTML shells must remain identical");
+assert.ok(androidHtml.includes("Content-Security-Policy"), "Learner HTML must declare a CSP");
+assert.deepEqual(vercelHeaders, docsVercelHeaders, "Root and docs Vercel header policies must match");
+const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key === "Content-Security-Policy");
+assert.ok(cspHeader?.value.includes("script-src 'self'"), "Vercel CSP must disallow inline scripts");
+assert.ok(cspHeader?.value.includes("frame-ancestors 'none'"), "Vercel CSP must prevent framing");
 for (const marker of [
   "function syncNativeProgress(profile)",
   "window.AAS2Native.synchronizeProgress(profile,requestId,legacy)",
