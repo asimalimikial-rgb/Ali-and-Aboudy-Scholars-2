@@ -138,8 +138,10 @@ class WebPracticeProgressService(
 
     suspend fun reset(learnerId: String): String {
         requireLearnerId(learnerId)
-        learningAttemptDao.deleteForLearner(learnerId)
+        // Delete the aggregate first: if the process stops between operations,
+        // the remaining Room attempts can reconstruct the prior summary.
         legacySnapshotDao.deleteForLearner(learnerId)
+        learningAttemptDao.deleteForLearner(learnerId)
         return progressJson(learnerId)
     }
 
