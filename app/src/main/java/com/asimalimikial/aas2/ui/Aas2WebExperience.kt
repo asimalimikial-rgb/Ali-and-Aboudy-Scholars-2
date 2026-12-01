@@ -53,7 +53,7 @@ private class Aas2NativeBridge(
 @Composable
 fun Aas2WebExperience(
     modifier: Modifier = Modifier,
-    legacyProgressProvider: (String) -> String = { "{}" }
+    legacyProgressProvider: suspend (String) -> String = { "{}" }
 ) {
     val context = LocalContext.current
     val assetLoader = remember(context) {
