@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -83,27 +82,28 @@ fun ActivityRenderer(
     val isFinalIncorrect = currentEvaluation?.let { !it.isCorrect && !canRetry } == true
     LaunchedEffect(activity.activityId, currentEvaluation, canRetry) {
         if (currentEvaluation == null) {
-            val questionAndOptions = buildList {
-                activity.promptAudioAssetPath?.let(::add)
-                activity.options.forEach { option ->
-                    activity.optionAudioAssetPaths[option.optionId]?.let(::add)
-                }
-            }
-            audioController.playSequence(questionAndOptions)
+            audioController.playSequence(
+                ActivityAudioSequence.question(
+                    promptPath = activity.promptAudioAssetPath,
+                    optionPaths = activity.options.map { option ->
+                        activity.optionAudioAssetPaths[option.optionId]
+                    }
+                )
+            )
         } else {
-            val answerAndFeedback = buildList {
-                val feedback = if (currentEvaluation.isCorrect || canRetry) {
-                    if (currentEvaluation.isCorrect) activity.feedbackCorrectAudioAssetPath
-                    else activity.feedbackIncorrectAudioAssetPath
-                } else {
-                    activity.feedbackIncorrectAudioAssetPath
-                }
-                feedback?.let(::add)
-                if (currentEvaluation.isCorrect || isFinalIncorrect) {
-                    activity.optionAudioAssetPaths[activity.correctOptionId]?.let(::add)
-                }
+            val feedback = if (currentEvaluation.isCorrect) {
+                activity.feedbackCorrectAudioAssetPath
+            } else {
+                activity.feedbackIncorrectAudioAssetPath
             }
-            audioController.playSequence(answerAndFeedback)
+            val correctAnswerAudio = if (currentEvaluation.isCorrect || isFinalIncorrect) {
+                activity.optionAudioAssetPaths[activity.correctOptionId]
+            } else {
+                null
+            }
+            audioController.playSequence(
+                ActivityAudioSequence.afterAnswer(feedback, correctAnswerAudio)
+            )
         }
     }
     val layoutDirection = if (activity.language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
