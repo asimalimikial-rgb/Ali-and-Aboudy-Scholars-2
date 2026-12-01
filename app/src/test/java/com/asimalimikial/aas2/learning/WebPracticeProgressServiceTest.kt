@@ -135,4 +135,24 @@ class WebPracticeProgressServiceTest {
         assertEquals(null, snapshots.findForLearner("ali"))
         assertTrue(snapshots.findForLearner("aboudy") != null)
     }
+    @Test
+    fun intermediateWrongRetryIsStoredButDoesNotCountAsCompletedQuestion() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val service = service(attempts)
+        val first = org.json.JSONObject(
+            service.submitAttempt("ali", "q1", "one", false, "request-000004", isFinalAttempt = false)
+        )
+        assertEquals(0, first.getInt("answered"))
+        assertEquals(0, first.getInt("correct"))
+        assertEquals(1, first.getInt("attempts"))
+
+        val second = org.json.JSONObject(
+            service.submitAttempt("ali", "q1", "two", false, "request-000005", isFinalAttempt = true)
+        )
+        assertEquals(1, second.getInt("answered"))
+        assertEquals(1, second.getInt("correct"))
+        assertEquals(2, second.getInt("attempts"))
+        assertEquals(2, attempts.rows.size)
+    }
+
 }
