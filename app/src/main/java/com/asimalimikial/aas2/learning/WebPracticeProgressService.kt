@@ -37,7 +37,10 @@ class WebPracticeProgressService(
         val existing = legacySnapshotDao.findForLearner(learnerId)
         if (existing == null) {
             val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
-            val browserSnapshot = parseLegacySnapshot(legacyProgressJson)
+            val browserSnapshot = if (legacyProgressJson.isNullOrBlank()) null else parseLegacySnapshot(legacyProgressJson)
+            if (!legacyProgressJson.isNullOrBlank() && browserSnapshot == null) {
+                throw IllegalArgumentException("Legacy browser progress could not be validated; original data was left untouched")
+            }
             val roomSnapshot = summarizeExistingAttempts(currentAttempts)
             // The former localStorage value was populated from Room on some
             // installations. Prefer it only when its event count is at least
