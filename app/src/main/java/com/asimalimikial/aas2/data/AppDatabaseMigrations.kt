@@ -38,5 +38,8 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
                 "FOREIGN KEY(`learnerId`) REFERENCES `learner_profiles`(`learnerId`) " +
                 "ON UPDATE NO ACTION ON DELETE RESTRICT)"
         )
+        db.execSQL(
+            "ALTER TABLE `learning_attempts` ADD COLUMN `isFinalAttempt` INTEGER NOT NULL DEFAULT 1"
+        )
     }
 }
