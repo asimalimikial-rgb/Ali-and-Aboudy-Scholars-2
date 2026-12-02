@@ -149,7 +149,9 @@
       "c": 13,
       "b": 15,
       "a": 12
-    }
+    },
+    "approvedAdditionalPractice": 30,
+    "revisionRequired": 10
   },
   "uncoveredUnits": {
     "2A": [
@@ -186,9 +188,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-002",
@@ -204,9 +206,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-003",
@@ -222,9 +224,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-004",
@@ -240,9 +242,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-005",
@@ -258,9 +260,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-006",
@@ -276,9 +278,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-007",
@@ -294,9 +296,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-008",
@@ -312,9 +314,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-009",
@@ -330,9 +332,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-010",
@@ -348,9 +350,9 @@
       "candidateUnitNumber": 2,
       "candidateUnitTitle": "Numbers to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "REVISE_FOR_PLACE_VALUE_VARIETY",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit hundreds place-value items align with Numbers to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. QA finding: this is one of ten near-identical hundreds-digit-value items. Retain only a balanced subset and rewrite the remaining items to assess tens/ones, expanded form, zero in a place, and comparison; do not add repetitive questions just to increase count."
     },
     {
       "activityId": "new-aboudy-maths-011",
@@ -366,9 +368,9 @@
       "candidateUnitNumber": 3,
       "candidateUnitTitle": "Addition to 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-012",
@@ -384,9 +386,9 @@
       "candidateUnitNumber": 5,
       "candidateUnitTitle": "Subtraction within 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-013",
@@ -402,9 +404,9 @@
       "candidateUnitNumber": 3,
       "candidateUnitTitle": "Addition to 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-014",
@@ -420,9 +422,9 @@
       "candidateUnitNumber": 5,
       "candidateUnitTitle": "Subtraction within 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-015",
@@ -438,9 +440,9 @@
       "candidateUnitNumber": 3,
       "candidateUnitTitle": "Addition to 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-016",
@@ -456,9 +458,9 @@
       "candidateUnitNumber": 5,
       "candidateUnitTitle": "Subtraction within 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit subtraction items align with Subtraction within 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-017",
@@ -474,9 +476,9 @@
       "candidateUnitNumber": 14,
       "candidateUnitTitle": "Addition and subtraction to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-018",
@@ -492,9 +494,9 @@
       "candidateUnitNumber": 14,
       "candidateUnitTitle": "Addition and subtraction to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-019",
@@ -510,9 +512,9 @@
       "candidateUnitNumber": 3,
       "candidateUnitTitle": "Addition to 99",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Two-digit addition items align with Addition to 99. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-020",
@@ -528,9 +530,9 @@
       "candidateUnitNumber": 14,
       "candidateUnitTitle": "Addition and subtraction to 999",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Three-digit addition/subtraction items align with Addition and subtraction to 999. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-021",
@@ -546,9 +548,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-022",
@@ -564,9 +566,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-023",
@@ -582,9 +584,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-024",
@@ -600,9 +602,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-025",
@@ -618,9 +620,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-026",
@@ -636,9 +638,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-027",
@@ -654,9 +656,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-028",
@@ -672,9 +674,9 @@
       "candidateUnitNumber": 6,
       "candidateUnitTitle": "Multiplication",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Equal-group multiplication items align with Multiplication. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-029",
@@ -690,9 +692,9 @@
       "candidateUnitNumber": 11,
       "candidateUnitTitle": "Time",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-030",
@@ -708,9 +710,9 @@
       "candidateUnitNumber": 11,
       "candidateUnitTitle": "Time",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-031",
@@ -726,9 +728,9 @@
       "candidateUnitNumber": 15,
       "candidateUnitTitle": "Money",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Currency/change items align with Money. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Currency/change items align with Money. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-032",
@@ -744,9 +746,9 @@
       "candidateUnitNumber": 21,
       "candidateUnitTitle": "Measuring length",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Centimetre/metre items align with Measuring length. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Centimetre/metre items align with Measuring length. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-033",
@@ -762,9 +764,9 @@
       "candidateUnitNumber": 10,
       "candidateUnitTitle": "Fractions",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-034",
@@ -780,9 +782,9 @@
       "candidateUnitNumber": 22,
       "candidateUnitTitle": "Measures problems",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Mass comparison and measurement-tool items align with Measures problems. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Mass comparison and measurement-tool items align with Measures problems. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-035",
@@ -798,9 +800,9 @@
       "candidateUnitNumber": 10,
       "candidateUnitTitle": "Fractions",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-036",
@@ -816,9 +818,9 @@
       "candidateUnitNumber": 10,
       "candidateUnitTitle": "Fractions",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Unit-fraction and equivalent-fraction items align with Fractions. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-037",
@@ -834,9 +836,9 @@
       "candidateUnitNumber": 21,
       "candidateUnitTitle": "Measuring length",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Centimetre/metre items align with Measuring length. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Centimetre/metre items align with Measuring length. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-038",
@@ -852,9 +854,9 @@
       "candidateUnitNumber": 22,
       "candidateUnitTitle": "Measures problems",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Mass comparison and measurement-tool items align with Measures problems. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Mass comparison and measurement-tool items align with Measures problems. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-039",
@@ -870,9 +872,9 @@
       "candidateUnitNumber": 11,
       "candidateUnitTitle": "Time",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Clock and elapsed-time items align with Time. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     },
     {
       "activityId": "new-aboudy-maths-040",
@@ -888,9 +890,17 @@
       "candidateUnitNumber": 15,
       "candidateUnitTitle": "Money",
       "alignmentStatus": "CANDIDATE_ALIGNMENT",
-      "reviewStatus": "PENDING_PEDAGOGY_REVIEW",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
       "runtimeUnitId": null,
-      "reviewNote": "Currency/change items align with Money. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open."
+      "reviewNote": "Currency/change items align with Money. Page/lesson alignment is not claimed; pedagogy and difficulty review remain open. AI item-level QA passed: calculation/key checked and distractors are distinguishable. Keep as original AAS2 additional practice; candidate unit alignment is not a confirmed publisher lesson mapping."
     }
-  ]
+  ],
+  "reviewMetadata": {
+    "reviewedAt": "2026-12-02",
+    "reviewType": "AI-assisted item-level arithmetic, answer-key and pedagogy review",
+    "decisionPolicy": "Approve original practice items only when calculations and unique answer keys are correct. Do not convert candidate unit alignment into a confirmed publisher lesson link.",
+    "approvedAdditionalPractice": 30,
+    "revisionRequired": 10,
+    "runtimeMapped": 0
+  }
 }
