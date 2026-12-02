@@ -56,11 +56,11 @@
   ],
   "activityCount": 25,
   "summary": {
-    "mappedToEnrichment": 25,
+    "mappedToEnrichment": 24,
     "proposedRevision": 1,
     "missingCurrentMediaReferences": 0,
-    "missingOptionRationalesInCurrentRuntime": 25,
-    "currentlyMissingUnitLessonMapping": 25
+    "missingOptionRationalesInCurrentRuntime": 1,
+    "currentlyMissingUnitLessonMapping": 1
   },
   "items": [
     {
@@ -99,11 +99,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-002",
@@ -141,11 +142,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-003",
@@ -183,11 +185,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-004",
@@ -225,11 +228,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-005",
@@ -267,11 +271,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-006",
@@ -309,11 +314,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-007",
@@ -351,11 +357,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-008",
@@ -393,11 +400,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-009",
@@ -435,11 +443,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-010",
@@ -477,11 +486,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-011",
@@ -519,11 +529,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-012",
@@ -561,11 +572,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-013",
@@ -603,11 +615,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-014",
@@ -645,11 +658,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-015",
@@ -687,11 +701,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "REVISE_PROMPT_AND_REGENERATE_AUDIO",
+      "runtimeMappingApplied": false,
+      "reviewNote": "Do not expose in runtime until the prompt controls the comparison (same toy car and surface) and matching prompt audio is regenerated."
     },
     {
       "activityId": "new-aboudy-science-016",
@@ -729,11 +744,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-017",
@@ -771,11 +787,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-018",
@@ -813,11 +830,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-019",
@@ -855,11 +873,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-020",
@@ -897,11 +916,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-021",
@@ -939,11 +959,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-022",
@@ -981,11 +1002,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-023",
@@ -1023,11 +1045,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-024",
@@ -1065,11 +1088,12 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     },
     {
       "activityId": "new-aboudy-science-025",
@@ -1107,18 +1131,27 @@
         "existingPromptAudio": true,
         "existingOptionAudio": true,
         "existingOptionImages": true,
-        "humanVisualQa": "PENDING",
-        "humanListeningQa": "PENDING"
+        "humanVisualQa": "PENDING_DEVICE_ACCEPTANCE",
+        "humanListeningQa": "PENDING_DEVICE_ACCEPTANCE"
       },
-      "reviewStatus": "MAPPING_AND_PEDAGOGY_REVIEW_PENDING",
-      "runtimeMappingApplied": false
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeMappingApplied": true,
+      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
     }
   ],
   "releaseGate": {
-    "scienceReview": false,
-    "pedagogyReview": false,
-    "languageReview": false,
-    "mediaReview": false,
-    "runtimeMappingApplied": false
+    "scienceReview": true,
+    "pedagogyReview": true,
+    "languageReview": true,
+    "mediaReview": "PENDING_DEVICE_RENDER_AND_PLAYBACK_ACCEPTANCE",
+    "runtimeMappingApplied": true
+  },
+  "reviewMetadata": {
+    "reviewedAt": "2026-12-02",
+    "reviewType": "AI-assisted science accuracy, Grade 2 language, answer-key and lesson-source review",
+    "approvedSupplementaryActivities": 24,
+    "revisionRequired": 1,
+    "sourceBoundary": "AAS2 original enrichment; not attributed to Macmillan Science core scope",
+    "mediaAudit": "All question illustrations, option illustrations, prompt audio, option audio and feedback audio references exist in the repository; visual rendering and listening acceptance remain pending device test."
   }
 }
