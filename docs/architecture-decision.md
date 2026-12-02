@@ -30,7 +30,7 @@ Rationale:
 
 Consequences:
 - Implement a native bridge that records each completed practice attempt in Room.
-- Make Android WebView progress reads derive from Room; do not keep Android practice progress authoritative in `localStorage`.
+- Make Android WebView progress reads derive from Room. A best-effort `localStorage` mirror may be retained solely as a downgrade-recovery copy; it is never the active v3 source of truth.
 - Migrate existing WebView local progress into Room once, with idempotency and duplicate protection, before switching the Android read/write path.
 - Keep browser/Vercel preview storage browser-local where no Android bridge exists; this is a platform adapter, not two sources of truth within Android.
 - Keep parent assessment definitions and assessment results in their separate assessment store; do not mix assessment outcomes into practice accuracy/mastery.
@@ -58,21 +58,22 @@ The first implementation slice is now present on the review branch:
 
 - Room schema v3 adds `legacy_progress_snapshots` and the `isFinalAttempt` marker. Migration 2→3 is additive; historical attempts are retained.
 - `WebPracticeProgressService` validates the learner and activity against the bundled learner library, validates the selected option, and records attempts with an idempotency key.
-- The old WebView progress snapshot is imported once into Room. The snapshot records existing Room attempt IDs so the same history is not counted twice.
-- Android's JavaScript bridge uses asynchronous IO callbacks for sync, answer submission and reset. The Android practice path no longer writes its progress to `localStorage`; browser/Vercel keeps its browser adapter.
+- The old WebView progress snapshot is imported once into Room. The snapshot records existing Room attempt IDs so the same history is not counted twice; internally generated baseline IDs are not subject to the external legacy-input size limit.
+- Android's JavaScript bridge uses asynchronous IO callbacks for sync, answer submission and reset. Room remains authoritative; a best-effort localStorage mirror is maintained only to support rollback to the v2 binary.
 - First incorrect selections are stored as intermediate retries; only the completed answer increments the completed-question counters.
-- Parent-gated reset writes an empty Room snapshot before removing that learner's practice rows, preventing stale browser data from restoring progress after a reset.
+- Reset is parent-gated in the WebView and confirmed again by a native Android dialog naming the selected learner. It removes only scored practice rows (`isCorrect IS NOT NULL`); adult-observed guided-task notes (`isCorrect IS NULL`) and parent assessment records are preserved. The reset and attempt-write sequences share a mutex.
+- A data-preserving Room 3→2 migration rebuilds the v2 attempts table without the v3-only column and drops the v3 snapshot table. The WebView mirrors the Room summary to the legacy browser key after sync, writes and reset only as a rollback cache. If browser storage is unavailable before first migration, synchronization fails explicitly instead of importing an empty record.
 - Android and Vercel learner JavaScript are kept byte-for-byte aligned. The native bridge is restricted to the local appassets origin, and the learner shell has a restrictive CSP plus Vercel response security headers.
 - The signed production release workflow is manual-only. Signing secrets, keystore, certificate fingerprint, package ID and app version were not changed.
 
-The source-validation workflow covers the JS/bridge contract and the Android CI workflow now includes lint, Room schema export checks, JVM tests, debug compilation and API 35 instrumentation. A green result from each run and physical-device acceptance are still required before merging or publishing a release.
+The source-validation workflow covers the JS/bridge contract, including CSP rejection of `unsafe-inline`, and the Android CI workflow includes lint, Room schema export checks, JVM tests, debug compilation and API 35 instrumentation. All CI checks must pass before merging. Physical-device acceptance remains a separate prerequisite for the eventual production APK/release; it is intentionally deferred in this phase.
 
 ## Acceptance criteria
 
 - Android learner UI remains visually aligned with the current Vercel learner UI.
 - Every completed Android practice question is persisted to Room exactly once.
 - Parent progress summaries and learning services read the same Room-backed practice history.
-- Existing learner progress survives upgrade from the current release.
+- Existing learner progress survives upgrade from the current release and can be recovered after a v3→v2 binary rollback using the localStorage recovery mirror, subject to browser storage being available.
 - Browser/Vercel preview continues to function without Android APIs.
 - Tests exercise the shipped JavaScript/WebView path, not only disconnected Compose components.
 - No signing configuration, keystore, release secrets, or production release settings are changed by this ADR.
