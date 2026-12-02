@@ -338,31 +338,6 @@
       "feedbackIncorrectAudioAssetPath": "speech/0b205a0ea24df347fb878c79ab34db9136ac8e9ea702399ca29de49d053dd001.ogg"
     },
     {
-      "activityId": "kg2-count-01-ar",
-      "skillId": "counting-to-five",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "مع علي ٣ حبات مانجو. كم حبة مانجو معه؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "٢"
-        },
-        {
-          "optionId": "b",
-          "text": "٣"
-        },
-        {
-          "optionId": "c",
-          "text": "٤"
-        }
-      ],
-      "correctOptionId": "b",
-      "feedbackCorrect": "أحسنت العد!",
-      "feedbackIncorrect": "عدّ كل حبة مرة واحدة ثم حاول مرة أخرى.",
-      "difficulty": 1
-    },
-    {
       "activityId": "kg2-shape-01-en",
       "skillId": "common-shapes",
       "activityType": "SINGLE_CHOICE",
@@ -398,31 +373,6 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/ae3936654f903145d7997bea37341a717512b2aaa76cc0366540789c1186cf19.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7395555752de27f04519ccf45b13745d7952935fd203a6f9fff77939f8ca199a.ogg"
-    },
-    {
-      "activityId": "kg2-shape-01-ar",
-      "skillId": "common-shapes",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "أي شكل له ثلاثة أضلاع؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "دائرة"
-        },
-        {
-          "optionId": "b",
-          "text": "مربع"
-        },
-        {
-          "optionId": "c",
-          "text": "مثلث"
-        }
-      ],
-      "correctOptionId": "c",
-      "feedbackCorrect": "صحيح! للمثلث ثلاثة أضلاع.",
-      "feedbackIncorrect": "انظر إلى عدد أضلاع كل شكل ثم حاول مرة أخرى.",
-      "difficulty": 1
     },
     {
       "activityId": "kg2-plant-01-en",
@@ -462,31 +412,6 @@
       "feedbackIncorrectAudioAssetPath": "speech/6774180c0f4aeadc4faf455da8a4ecf3179c92d3182f1e66d5842ae098ece05a.ogg"
     },
     {
-      "activityId": "kg2-plant-01-ar",
-      "skillId": "plant-needs",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "أي زوج يساعد النبات على النمو؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "الماء وضوء الشمس"
-        },
-        {
-          "optionId": "b",
-          "text": "الحلوى والألعاب"
-        },
-        {
-          "optionId": "c",
-          "text": "الأحذية والكتب"
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "ممتاز! يحتاج النبات إلى الماء وضوء الشمس.",
-      "feedbackIncorrect": "فكّر فيما يحتاجه النبات ليعيش وينمو.",
-      "difficulty": 2
-    },
-    {
       "activityId": "kg2-sound-01-en",
       "skillId": "initial-sounds",
       "activityType": "SINGLE_CHOICE",
@@ -522,31 +447,6 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/56a04c3e29af152501b1ac2165cfba735006777059ba117e62806b3925056298.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7980cdfedecd9045955a8fe46a6bdd225401823afdb818414356567855bae99a.ogg"
-    },
-    {
-      "activityId": "kg2-sound-01-ar",
-      "skillId": "initial-sounds",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "أي كلمة تبدأ بصوت حرف س؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "سمكة"
-        },
-        {
-          "optionId": "b",
-          "text": "بيت"
-        },
-        {
-          "optionId": "c",
-          "text": "قلم"
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "صحيح! كلمة سمكة تبدأ بحرف س.",
-      "feedbackIncorrect": "انطق الكلمات ببطء واستمع إلى الصوت الأول.",
-      "difficulty": 2
     },
     {
       "activityId": "kg2-count-02-en",
