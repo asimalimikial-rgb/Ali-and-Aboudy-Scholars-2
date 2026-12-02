@@ -24375,7 +24375,33 @@
         }
       ],
       "runtimeMappedActivityCount": 24,
-      "scopeNote": "Original supplementary science enrichment; not represented as Macmillan textbook content."
+      "scopeNote": "Original supplementary science enrichment; not represented as Macmillan textbook content.",
+      "activityIds": [
+        "new-aboudy-science-001",
+        "new-aboudy-science-002",
+        "new-aboudy-science-003",
+        "new-aboudy-science-004",
+        "new-aboudy-science-005",
+        "new-aboudy-science-006",
+        "new-aboudy-science-007",
+        "new-aboudy-science-008",
+        "new-aboudy-science-009",
+        "new-aboudy-science-010",
+        "new-aboudy-science-011",
+        "new-aboudy-science-012",
+        "new-aboudy-science-013",
+        "new-aboudy-science-014",
+        "new-aboudy-science-016",
+        "new-aboudy-science-017",
+        "new-aboudy-science-018",
+        "new-aboudy-science-019",
+        "new-aboudy-science-020",
+        "new-aboudy-science-021",
+        "new-aboudy-science-022",
+        "new-aboudy-science-023",
+        "new-aboudy-science-024",
+        "new-aboudy-science-025"
+      ]
     }
   ]
 }
