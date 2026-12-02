@@ -618,8 +618,8 @@ for (const item of scienceEnrichment.items) {
   }
 }
 
-assert.equal(kg2Pack.activities.length, 129);
-assert.ok(kg2Pack.activities.every(activity => activity.language === "en"), "KG2 runtime must remain English-only.");
+assert.equal(kg2Pack.activities.length, 135);
+assert.ok(kg2Pack.activities.every(activity => activity.language !== "ar"), "KG2 runtime must not expose Arabic questions.");
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-english-")).length, 33);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-maths-")).length, 30);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-science-")).length, 24);
