@@ -10,7 +10,7 @@
     "candidateAlignment": 15,
     "rewriteRequired": 0,
     "supplementaryReview": 20,
-    "runtimeMapped": 0,
+    "runtimeMapped": 33,
     "approvedAdditionalPractice": 33,
     "revisionRequired": 2
   },
@@ -22,10 +22,11 @@
       "prompt": "Choose the sentence with correct capital letters.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 1,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Rewritten to assess correct capitalisation of day names and the first-person pronoun; aligns with Unit 1 capital letters for days. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Rewritten to assess correct capitalisation of day names and the first-person pronoun; aligns with Unit 1 capital letters for days. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-002",
@@ -34,10 +35,11 @@
       "prompt": "Find the verb in: The rabbit hops quickly.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 1,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Action verb recognition aligns with Unit 1 action verbs. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Action verb recognition aligns with Unit 1 action verbs. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-003",
@@ -46,10 +48,11 @@
       "prompt": "Choose the plural of leaf.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-004",
@@ -58,10 +61,11 @@
       "prompt": "Which word describes the star in bright star?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 4,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Adjective-before-noun language aligns with Unit 4 adjective/noun order. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Adjective-before-noun language aligns with Unit 4 adjective/noun order. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-005",
@@ -70,10 +74,11 @@
       "prompt": "Choose the opposite of careful.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-006",
@@ -82,10 +87,11 @@
       "prompt": "Choose the past tense of go.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-007",
@@ -94,10 +100,11 @@
       "prompt": "Which punctuation mark ends a question?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-008",
@@ -106,10 +113,11 @@
       "prompt": "Which is the name of a city?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-009",
@@ -118,10 +126,11 @@
       "prompt": "Complete: The pupils ___ ready.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-010",
@@ -130,10 +139,11 @@
       "prompt": "Choose the correctly punctuated sentence.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-011",
@@ -142,10 +152,11 @@
       "prompt": "Choose a synonym for tiny.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-012",
@@ -154,10 +165,11 @@
       "prompt": "Which option names a place?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-013",
@@ -166,10 +178,11 @@
       "prompt": "Choose the plural of child.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-014",
@@ -178,10 +191,11 @@
       "prompt": "Which word tells how the turtle moves?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-015",
@@ -190,10 +204,11 @@
       "prompt": "Choose the contraction for do not.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 6,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Contraction don't aligns with Unit 6 contractions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Contraction don't aligns with Unit 6 contractions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-016",
@@ -202,10 +217,11 @@
       "prompt": "Complete: I ___ my work yesterday.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 11,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Regular past-tense verb aligns with Unit 11 past actions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Regular past-tense verb aligns with Unit 11 past actions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-017",
@@ -214,10 +230,11 @@
       "prompt": "Choose a synonym for begin.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-018",
@@ -226,10 +243,11 @@
       "prompt": "Which sentence uses a comma in a list?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 12,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Comma in a list aligns with Unit 12 list punctuation. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Comma in a list aligns with Unit 12 list punctuation. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-019",
@@ -238,10 +256,11 @@
       "prompt": "Read the story: Ben saw a kitten near the road. It was cold and alone. He took it to a safe place and asked his mother to help. They gave it food and made a warm bed. What is the main idea of the story?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 8,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Original kitten-rescue reading stimulus is animal-themed; keep as AAS2 supplementary reading within the Unit 8 animal theme, not as a copied unit story. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Original kitten-rescue reading stimulus is animal-themed; keep as AAS2 supplementary reading within the Unit 8 animal theme, not as a copied unit story. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L03"
     },
     {
       "activityId": "new-aboudy-english-020",
@@ -250,10 +269,11 @@
       "prompt": "Which word has the long a sound?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 1,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Rewritten to the Unit 1 a_e magic-e pattern; the correct example is cake. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Rewritten to the Unit 1 a_e magic-e pattern; the correct example is cake. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-021",
@@ -262,10 +282,11 @@
       "prompt": "Which word is an adverb in: Sara spoke softly?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-022",
@@ -274,10 +295,11 @@
       "prompt": "Choose the correct possessive form.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 6,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Possessive forms align with Unit 6 his/her and whose language. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Possessive forms align with Unit 6 his/her and whose language. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-023",
@@ -286,10 +308,11 @@
       "prompt": "Which word joins ideas to explain a reason?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 8,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Rewritten to assess the contrast conjunction but, matching Unit 8. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Rewritten to assess the contrast conjunction but, matching Unit 8. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-024",
@@ -298,10 +321,11 @@
       "prompt": "Choose the opposite of ancient.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-025",
@@ -310,10 +334,11 @@
       "prompt": "Which sentence describes the future?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-026",
@@ -322,10 +347,11 @@
       "prompt": "Complete: There are ___ apples.",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-027",
@@ -334,10 +360,11 @@
       "prompt": "What does the prefix un- mean?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-028",
@@ -346,10 +373,11 @@
       "prompt": "Which word sounds like sea but has a different meaning?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 9,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Sea/see homophone and long-ee sound fit the Unit 9 sea theme and long-ee phonics focus. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Sea/see homophone and long-ee sound fit the Unit 9 sea theme and long-ee phonics focus. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-029",
@@ -358,10 +386,11 @@
       "prompt": "Which title suits a story about rescuing a kitten?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L02"
     },
     {
       "activityId": "new-aboudy-english-030",
@@ -370,10 +399,11 @@
       "prompt": "Which sentence gives an instruction?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 10,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Imperative instruction aligns with Unit 10 imperatives. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Imperative instruction aligns with Unit 10 imperatives. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L01"
     },
     {
       "activityId": "new-aboudy-english-031",
@@ -382,10 +412,11 @@
       "prompt": "Lina planted sunflower seeds and watered them near a sunny window. Where did Lina put the pot?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "PENDING_REVISION",
       "reviewStatus": "REVISE_PROMPT_BEFORE_APPROVAL",
       "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. QA finding: the passage says Lina planted and watered seeds near a sunny window but never states that she put a pot there. Rewrite the passage so the pot is explicitly mentioned; regenerate matching prompt audio before approval."
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. QA finding: the passage says Lina planted and watered seeds near a sunny window but never states that she put a pot there. Rewrite the passage so the pot is explicitly mentioned; regenerate matching prompt audio before approval.",
+      "runtimeLessonId": null
     },
     {
       "activityId": "new-aboudy-english-032",
@@ -394,10 +425,11 @@
       "prompt": "Omar found a puppy by the school gate and told his teacher. What did Omar do after finding the puppy?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 8,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Original puppy-reading stimulus is animal-themed; use as supplementary reading for the Unit 8 theme. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Original puppy-reading stimulus is animal-themed; use as supplementary reading for the Unit 8 theme. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L03"
     },
     {
       "activityId": "new-aboudy-english-033",
@@ -406,10 +438,11 @@
       "prompt": "Sami reads with his grandmother and waters flowers every Friday. What do they do together?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 1,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "PENDING_REVISION",
       "reviewStatus": "REVISE_PROMPT_BEFORE_APPROVAL",
       "runtimeUnitId": null,
-      "reviewNote": "Grandparent/family routine context is a reasonable supplementary reading fit for Unit 1. QA finding: the wording attributes both actions to Sami but asks what 'they' do together, leaving the grandmother's role unclear. Rewrite the passage to state that Sami and his grandmother both read and water the flowers; regenerate matching prompt audio before approval."
+      "reviewNote": "Grandparent/family routine context is a reasonable supplementary reading fit for Unit 1. QA finding: the wording attributes both actions to Sami but asks what 'they' do together, leaving the grandmother's role unclear. Rewrite the passage to state that Sami and his grandmother both read and water the flowers; regenerate matching prompt audio before approval.",
+      "runtimeLessonId": null
     },
     {
       "activityId": "new-aboudy-english-034",
@@ -418,10 +451,11 @@
       "prompt": "Strong wind blew across the playground, so the teacher asked pupils to wait before flying paper planes. Why did they wait?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": 7,
-      "alignmentStatus": "CANDIDATE_ALIGNMENT",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "Weather/wind context aligns with Unit 7 weather descriptions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "Weather/wind context aligns with Unit 7 weather descriptions. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L03"
     },
     {
       "activityId": "new-aboudy-english-035",
@@ -430,10 +464,11 @@
       "prompt": "Maya saved coins for two weeks and bought a storybook. What did Maya buy?",
       "bookId": "english-world-level-2",
       "candidateUnitNumber": null,
-      "alignmentStatus": "SUPPLEMENTARY_REVIEW",
+      "alignmentStatus": "AAS2_COMPANION_ALIGNMENT",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeUnitId": null,
-      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null."
+      "runtimeUnitId": "AAS2-EN-G2-X01",
+      "reviewNote": "The current skill/prompt is not explicitly represented in the verified 12-unit scope; retain only as clearly labelled supplementary practice or revise to an exact unit outcome. AI item-level QA passed for one correct answer, age-appropriate language and plausible distractors. Keep as additional practice; exact publisher lesson mapping remains unconfirmed and runtime mapping stays null.",
+      "runtimeLessonId": "AAS2-EN-G2-X01-L03"
     }
   ],
   "reviewMetadata": {
@@ -442,6 +477,7 @@
     "decisionPolicy": "Approve only as original AAS2 additional practice; do not infer a publisher lesson link from skill similarity. Rewrite ambiguous prompts before approval.",
     "approvedAdditionalPractice": 33,
     "revisionRequired": 2,
-    "runtimeMapped": 0
+    "runtimeMapped": 33,
+    "sourceId": "aas2-english-enrichment-grade2"
   }
 }
