@@ -1132,31 +1132,6 @@
       "feedbackIncorrectAudioAssetPath": "speech/a42fdd417b2348eeb266edf9b43872010c94e8eac9ec77a5a16e69d71354791d.ogg"
     },
     {
-      "activityId": "g2-place-01-ar",
-      "skillId": "place-value-to-1000",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "في العدد ٤٧٢، ما قيمة الرقم ٧؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "٧"
-        },
-        {
-          "optionId": "b",
-          "text": "٧٠"
-        },
-        {
-          "optionId": "c",
-          "text": "٧٠٠"
-        }
-      ],
-      "correctOptionId": "b",
-      "feedbackCorrect": "صحيح! الرقم ٧ في منزلة العشرات، فقيمته ٧٠.",
-      "feedbackIncorrect": "انظر إلى منزلة الرقم ٧ في العدد.",
-      "difficulty": 2
-    },
-    {
       "activityId": "g2-add-01-en",
       "skillId": "addition-within-100",
       "activityType": "SINGLE_CHOICE",
@@ -1192,31 +1167,6 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/e6e5c9d2e7eb66348e265bfe5dedecea02c78105ed77262bf21a2b08664d9839.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e582a4ad7680d603f00c2ee740c00e01c6ea9d70253af198bc10c4de595a725d.ogg"
-    },
-    {
-      "activityId": "g2-add-01-ar",
-      "skillId": "addition-within-100",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "في سلة ٢٦ برتقالة، أضفنا إليها ١٣ برتقالة. كم برتقالة أصبحت في السلة؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "٣٩"
-        },
-        {
-          "optionId": "b",
-          "text": "٣٨"
-        },
-        {
-          "optionId": "c",
-          "text": "٤٠"
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "أحسنت! ٢٦ + ١٣ = ٣٩.",
-      "feedbackIncorrect": "اجمع العشرات أولاً ثم الآحاد.",
-      "difficulty": 2
     },
     {
       "activityId": "g2-measure-01-en",
@@ -1255,31 +1205,6 @@
       "feedbackIncorrectAudioAssetPath": "speech/0d8680569ac7387ca924c9aa269dcd3ced1be0dc226903d0ac1ced42d6b73cb9.ogg"
     },
     {
-      "activityId": "g2-measure-01-ar",
-      "skillId": "measure-length-centimeters",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "طول قلم ١٤ سم، وطول مسطرة ٢٠ سم. أيهما أطول؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "القلم"
-        },
-        {
-          "optionId": "b",
-          "text": "المسطرة"
-        },
-        {
-          "optionId": "c",
-          "text": "لهما الطول نفسه"
-        }
-      ],
-      "correctOptionId": "b",
-      "feedbackCorrect": "صحيح! ٢٠ سم أطول من ١٤ سم.",
-      "feedbackIncorrect": "قارن بين ١٤ و٢٠.",
-      "difficulty": 2
-    },
-    {
       "activityId": "g2-habitat-01-en",
       "skillId": "plant-habitats",
       "activityType": "SINGLE_CHOICE",
@@ -1314,31 +1239,6 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/67659c38b726d55f7cdf07a5b86f530a286fa692c56c480e69e1f90075e62786.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dd0bbc63c3bdcc358716def57a147c683e9c80ea7ce1695eb90eaa1df2105ca6.ogg"
-    },
-    {
-      "activityId": "g2-habitat-01-ar",
-      "skillId": "plant-habitats",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "أي مكان يُعد موطناً مناسباً للسمكة؟",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "النهر"
-        },
-        {
-          "optionId": "b",
-          "text": "الصحراء الجافة"
-        },
-        {
-          "optionId": "c",
-          "text": "الفرن الساخن"
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "صحيح! يوفر النهر الماء الذي تحتاجه السمكة.",
-      "feedbackIncorrect": "فكّر فيما تحتاجه السمكة لتعيش.",
-      "difficulty": 2
     },
     {
       "activityId": "g2-vocab-01-en",
@@ -1378,31 +1278,6 @@
       "feedbackIncorrectAudioAssetPath": "speech/ad339eff2ab506d7f4aaf30df1e9104e3c5d9a94ec81279b123d6196312d4ba2.ogg"
     },
     {
-      "activityId": "g2-vocab-01-ar",
-      "skillId": "english-context-vocabulary",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "اختر الكلمة الإنجليزية الصحيحة لإكمال الجملة: The camel lives in the ____.",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "desert"
-        },
-        {
-          "optionId": "b",
-          "text": "chair"
-        },
-        {
-          "optionId": "c",
-          "text": "spoon"
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "أحسنت! كلمة desert تكمل الجملة بشكل صحيح.",
-      "feedbackIncorrect": "اختر كلمة تدل على مكان يمكن أن يعيش فيه الجمل.",
-      "difficulty": 1
-    },
-    {
       "activityId": "g2-sentence-01-en",
       "skillId": "english-sentence-order",
       "activityType": "SINGLE_CHOICE",
@@ -1438,31 +1313,6 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b88636df86b42a19fd16459cc4f8e1ff5bfec35c3bbaf5e32c2d8724413da76a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/06c1c13611bcaaab6e6cecfdfdc66679653606418962f6250d8cbf0af912986d.ogg"
-    },
-    {
-      "activityId": "g2-sentence-01-ar",
-      "skillId": "english-sentence-order",
-      "activityType": "SINGLE_CHOICE",
-      "language": "ar",
-      "prompt": "اختر الجملة الإنجليزية الصحيحة في ترتيب الكلمات.",
-      "options": [
-        {
-          "optionId": "a",
-          "text": "The children are playing."
-        },
-        {
-          "optionId": "b",
-          "text": "Playing the children are."
-        },
-        {
-          "optionId": "c",
-          "text": "Are the children playing the."
-        }
-      ],
-      "correctOptionId": "a",
-      "feedbackCorrect": "صحيح! ترتيب الكلمات في الجملة الأولى سليم.",
-      "feedbackIncorrect": "اقرأ كل جملة بالإنجليزية وتحقق من ترتيب كلماتها.",
-      "difficulty": 2
     },
     {
       "activityId": "g2-place-02-en",
