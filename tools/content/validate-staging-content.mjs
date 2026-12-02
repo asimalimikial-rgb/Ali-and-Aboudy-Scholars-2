@@ -25,23 +25,30 @@ assert.ok(catalog.books.every(book => Number.isInteger(book.currentAuthoredActiv
   "Book activity counts must be non-negative integers.");
 assert.ok(!catalog.books.some(book => /SMILE/i.test(book.title)),
   "SMILE must remain outside the seven-book scope.");
-assert.equal(catalog.books.reduce((sum, book) => sum + book.currentAuthoredActivities, 0), 411,
-  "The seven-book authored activity subtotal must reconcile to 411.");
+assert.equal(catalog.books.reduce((sum, book) => sum + book.currentAuthoredActivities, 0), 342,
+  "The seven-book authored activity subtotal must reconcile to 342.");
 assert.equal(catalog.unassignedCurrentActivities.broadScienceEnrichment, 0);
-assert.equal(catalog.unassignedCurrentActivities.pendingRevisionCandidates, 13);
-assert.equal(catalog.unassignedCurrentActivities.earlierPilotActivities, 19);
-assert.equal(catalog.companionLearningPaths.length, 2);
+assert.equal(catalog.unassignedCurrentActivities.pendingRevisionCandidates, 14);
+assert.equal(catalog.unassignedCurrentActivities.earlierPilotActivities, 0);
+assert.equal(catalog.companionLearningPaths.length, 4);
 assert.equal(catalog.companionLearningPaths[0].pathId, "aas2-my-world-discovery-kg2");
-assert.equal(catalog.companionLearningPaths[0].currentAuthoredActivities, 41);
-assert.equal(catalog.companionLearningPaths[0].runtimeMappedActivities, 16);
+assert.equal(catalog.companionLearningPaths[0].currentAuthoredActivities, 42);
+assert.equal(catalog.companionLearningPaths[0].runtimeMappedActivities, 42);
 assert.equal(catalog.companionLearningPaths[1].pathId, "aas2-science-enrichment-grade2");
-assert.equal(catalog.companionLearningPaths[1].currentAuthoredActivities, 25);
-assert.equal(catalog.companionLearningPaths[1].runtimeMappedActivities, 24);
+assert.equal(catalog.companionLearningPaths[1].currentAuthoredActivities, 27);
+assert.equal(catalog.companionLearningPaths[1].runtimeMappedActivities, 26);
 assert.equal(catalog.companionLearningPaths[1].pendingRevisionActivities, 1);
+assert.equal(catalog.companionLearningPaths[2].pathId, "aas2-english-enrichment-grade2");
+assert.equal(catalog.companionLearningPaths[2].currentAuthoredActivities, 39);
+assert.equal(catalog.companionLearningPaths[2].runtimeMappedActivities, 37);
+assert.equal(catalog.companionLearningPaths[3].pathId, "aas2-mathematics-enrichment-grade2");
+assert.equal(catalog.companionLearningPaths[3].currentAuthoredActivities, 46);
+assert.equal(catalog.companionLearningPaths[3].runtimeMappedActivities, 36);
 const mathsXpressSeniorKg = catalog.books.find(book => book.bookId === "maths-xpress-senior-kg");
-assert.equal(mathsXpressSeniorKg.currentAuthoredActivities, 41);
-assert.equal(mathsXpressSeniorKg.runtimeMappedActivities, 41);
-assert.equal(411 + 41 + 25 + 19, 496, "Seven books, the My World companion path, and unassigned items must reconcile to 496.");
+assert.equal(mathsXpressSeniorKg.currentAuthoredActivities, 45);
+assert.equal(mathsXpressSeniorKg.runtimeMappedActivities, 44);
+assert.equal(342 + 42 + 27 + 39 + 46, 496, "Seven books and four original companion paths must reconcile to 496 authored activities.");
+assert.equal(341 + 42 + 26 + 37 + 36, 482, "Only reviewed, runtime-eligible activities may be active.");
 const science = catalog.books.find(book => book.bookId === "macmillan-science-level2");
 assert.ok(science, "Macmillan Science Level 2 must be present.");
 assert.equal(science.currentAuthoredActivities, 134);
@@ -113,9 +120,18 @@ assert.equal(englishWorldQueue.records.length, 35);
 assert.equal(new Set(englishWorldQueue.records.map(item => item.activityId)).size, 35);
 assert.equal(englishWorldQueue.reviewMetadata.approvedAdditionalPractice, 33);
 assert.equal(englishWorldQueue.reviewMetadata.revisionRequired, 2);
+assert.equal(englishWorldQueue.summary.runtimeMapped, 33);
 assert.ok(englishWorldQueue.records.every(item =>
-  ["AI_APPROVED_AS_ADDITIONAL_PRACTICE", "REVISE_PROMPT_BEFORE_APPROVAL"].includes(item.reviewStatus) && item.runtimeUnitId === null
-), "English World candidates may be AI-approved only as additional practice; unresolved items must remain unmapped.");
+  item.reviewStatus === "AI_APPROVED_AS_ADDITIONAL_PRACTICE"
+    ? item.runtimeUnitId === "AAS2-EN-G2-X01" && Boolean(item.runtimeLessonId) && item.alignmentStatus === "AAS2_COMPANION_ALIGNMENT"
+    : item.reviewStatus === "REVISE_PROMPT_BEFORE_APPROVAL" && item.runtimeUnitId === null && item.runtimeLessonId === null
+), "Approved English candidates must have explicit AAS2 lesson mappings; revision-required items stay unmapped.");
+const earlierPilotReview = JSON.parse(fs.readFileSync("content/staging/earlier-pilot-activity-review-v0.1.json", "utf8"));
+assert.equal(earlierPilotReview.summary.total, 19);
+assert.equal(earlierPilotReview.summary.approved, 18);
+assert.equal(earlierPilotReview.summary.revisionRequired, 1);
+assert.equal(earlierPilotReview.summary.runtimeMapped, 18);
+assert.ok(!kg2Pack.activities.some(activity => activity.activityId === "kg2-count-01-en"));
 const grade2Pack = packs[1];
 const kg2Pack = packs[0];
 const mxskgExtension = JSON.parse(fs.readFileSync("content/staging/maths-xpress-senior-kg-unit5-extension-v0.1.json", "utf8"));
@@ -146,17 +162,18 @@ assert.equal(mathematicsQueue.summary.total, 40);
 assert.equal(mathematicsQueue.summary.math2A, 31);
 assert.equal(mathematicsQueue.summary.math2B, 9);
 assert.equal(mathematicsQueue.summary.candidateAlignment, 40);
-assert.equal(mathematicsQueue.summary.runtimeMapped, 0);
+assert.equal(mathematicsQueue.summary.runtimeMapped, 30);
 assert.equal(mathematicsQueue.records.length, 40);
 assert.equal(new Set(mathematicsQueue.records.map(item => item.activityId)).size, 40);
 assert.equal(mathematicsQueue.records.filter(item => item.bookPart === "2A").length, 31);
 assert.equal(mathematicsQueue.records.filter(item => item.bookPart === "2B").length, 9);
 assert.equal(mathematicsQueue.reviewMetadata.approvedAdditionalPractice, 30);
 assert.equal(mathematicsQueue.reviewMetadata.revisionRequired, 10);
+assert.equal(mathematicsQueue.summary.runtimeMapped, 30);
 assert.ok(mathematicsQueue.records.every(item =>
-  item.alignmentStatus === "CANDIDATE_ALIGNMENT" &&
-  ["AI_APPROVED_AS_ADDITIONAL_PRACTICE", "REVISE_FOR_PLACE_VALUE_VARIETY"].includes(item.reviewStatus) &&
-  item.runtimeUnitId === null
+  item.reviewStatus === "AI_APPROVED_AS_ADDITIONAL_PRACTICE"
+    ? item.alignmentStatus === "AAS2_COMPANION_ALIGNMENT" && item.runtimeUnitId === "AAS2-MATH-G2-X01" && Boolean(item.runtimeLessonId)
+    : item.reviewStatus === "REVISE_FOR_PLACE_VALUE_VARIETY" && item.runtimeUnitId === null && item.runtimeLessonId === null
 ));
 for (const mapping of mathematicsQueue.records.filter(item => item.reviewStatus === "AI_APPROVED_AS_ADDITIONAL_PRACTICE")) {
   const activity = mathActivities.find(item => item.activityId === mapping.activityId);
@@ -305,15 +322,15 @@ for (const pack of packs) {
     }
   }
 }
-assert.equal(englishActivityCount, 483);
-assert.equal(seenActivityIds.size, 483);
+assert.equal(englishActivityCount, 482);
+assert.equal(seenActivityIds.size, 482);
 const readingActivities = packs[1].activities.filter(activity => activity.skillId === "aas2-aboudy-reading-comprehension");
 assert.ok(readingActivities.every(activity => activity.prompt.trim().length >= 65),
   "Reading-comprehension prompts must include a self-contained stimulus, not only a question.");
 const mainIdea = readingActivities.find(activity => activity.activityId === "new-aboudy-english-019");
 assert.ok(mainIdea.prompt.startsWith("Read the story:") && mainIdea.prompt.includes("What is the main idea of the story?"),
   "The main-idea activity must include its story stimulus in the prompt.");
-assert.equal(questionArt.files.filter(file => seenActivityIds.has(file.activityId)).length, 483);
+assert.equal(questionArt.files.filter(file => seenActivityIds.has(file.activityId)).length, 482);
 
 const scienceDraftPath = path.join(process.cwd(), "content/staging/science-g2-unit-03-senses-draft-v0.1.json");
 const scienceDraft = JSON.parse(fs.readFileSync(scienceDraftPath, "utf8"));
@@ -618,12 +635,13 @@ for (const item of scienceEnrichment.items) {
   }
 }
 
-assert.equal(kg2Pack.activities.length, 135);
+assert.equal(kg2Pack.activities.length, 134);
 assert.ok(kg2Pack.activities.every(activity => activity.language === "en"), "KG2 runtime must remain English-only.");
 assert.ok(grade2Pack.activities.every(activity => activity.language === "en"), "Grade 2 runtime must remain English-only.");
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-english-")).length, 33);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-maths-")).length, 30);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-science-")).length, 24);
 assert.equal(grade2Pack.activities.filter(activity => ["new-aboudy-english-031","new-aboudy-english-033",...Array.from({length:10},(_,i)=>"new-aboudy-maths-"+String(i+1).padStart(3,"0")),"new-aboudy-science-015"].includes(activity.activityId)).length, 0);
-console.log("PASS: 483 approved English runtime activities; 13 unapproved candidates excluded; 24 original science enrichment items mapped to a separate AAS2 companion path; seven-book catalog, 616-item legacy review queue and media references validated.");
+assert.ok(!kg2Pack.activities.some(activity => activity.activityId === "kg2-count-01-en"), "The answer-revealing counting prompt must remain excluded.");
+console.log("PASS: 482 approved English runtime activities; 14 revision-required items excluded; all active questions mapped to a book or AAS2 companion source; English-only packs and media references validated.");
 
