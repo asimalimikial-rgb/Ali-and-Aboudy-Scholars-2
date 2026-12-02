@@ -20,7 +20,7 @@
     },
     "stagingOnlyBookCount": 0
   },
-  "releaseGate": "INTEGRATED_PENDING_PEDAGOGY_AND_MEDIA_QA",
+  "releaseGate": "AI_REVIEWED_PENDING_DEVICE_MEDIA_ACCEPTANCE_AND_EDITION_CONFIRMATION",
   "requiredChecks": [
     "recalculate every answer key",
     "check number range and prerequisite sequence",
