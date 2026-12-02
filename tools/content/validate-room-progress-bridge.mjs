@@ -26,9 +26,9 @@ const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key
 const scriptDirective = cspHeader?.value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
 const scriptAllowsInline = value => {
   const directive = value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
-  return Boolean(directive?.split(/\\s+/).includes("'unsafe-inline'"));
+  return Boolean(directive?.split(/\s+/).includes("'unsafe-inline'"));
 };
-assert.ok(scriptDirective?.split(/\\s+/).includes("'self'"), "Vercel script-src must allow same-origin scripts");
+assert.ok(scriptDirective?.split(/\s+/).includes("'self'"), "Vercel script-src must allow same-origin scripts");
 assert.equal(scriptAllowsInline(cspHeader?.value || ""), false, "Vercel CSP must reject inline scripts");
 assert.equal(
   scriptAllowsInline("default-src 'self'; script-src 'self' 'unsafe-inline'"),
