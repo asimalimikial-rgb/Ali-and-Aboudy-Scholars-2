@@ -38,8 +38,8 @@ class WebPracticeProgressServiceTest {
         }
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             rows.firstOrNull { it.attemptId == attemptId }
-        override suspend fun deleteForLearner(learnerId: String) {
-            rows.removeAll { it.learnerId == learnerId }
+        override suspend fun deletePracticeForLearner(learnerId: String) {
+            rows.removeAll { it.learnerId == learnerId && it.isCorrect != null }
         }
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
             flowOf(rows.filter { it.learnerId == learnerId }.toList())
@@ -121,7 +121,8 @@ class WebPracticeProgressServiceTest {
         val attempts = Attempts(
             listOf(
                 LearningAttemptEntity("ali-1", "ali", "q1", "counting", true, false, 100L),
-                LearningAttemptEntity("aboudy-1", "aboudy", "q1", "counting", false, false, 101L)
+                LearningAttemptEntity("aboudy-1", "aboudy", "q1", "counting", false, false, 101L),
+                LearningAttemptEntity("ali-guided", "ali", "guided-1", "handwriting", null, false, 102L, feedbackText = "Held pencil with a stable grip")
             )
         )
         val snapshots = Snapshots()
@@ -131,7 +132,8 @@ class WebPracticeProgressServiceTest {
         val reset = org.json.JSONObject(service.reset("ali"))
 
         assertEquals(0, reset.getInt("answered"))
-        assertTrue(attempts.rows.none { it.learnerId == "ali" })
+        assertTrue(attempts.rows.none { it.learnerId == "ali" && it.isCorrect != null })
+        assertTrue(attempts.rows.any { it.learnerId == "ali" && it.activityId == "guided-1" && it.feedbackText == "Held pencil with a stable grip" })
         assertTrue(attempts.rows.any { it.learnerId == "aboudy" })
         val tombstone = snapshots.findForLearner("ali")
         assertTrue(tombstone != null)
@@ -161,6 +163,43 @@ class WebPracticeProgressServiceTest {
         assertEquals(1, second.getInt("correct"))
         assertEquals(2, second.getInt("attempts"))
         assertEquals(2, attempts.rows.size)
+    }
+
+    @Test
+    fun retryWithChangedHintStateReusesTheCommittedAttempt() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val service = service(attempts)
+        val first = org.json.JSONObject(service.submitAttempt("ali", "q1", "two", false, "request-hint-0001"))
+        val replay = org.json.JSONObject(service.submitAttempt("ali", "q1", "two", true, "request-hint-0001"))
+        assertEquals(1, first.getInt("answered"))
+        assertEquals(1, replay.getInt("answered"))
+        assertEquals(1, replay.getInt("attempts"))
+        assertEquals(1, attempts.rows.size)
+        assertEquals(false, attempts.rows.single().usedHint)
+    }
+
+    @Test
+    fun largeInternalBaselineDoesNotDoubleCountCapturedRoomAttempts() = runBlocking<Unit> {
+        val oldAttempts = (0 until 7_000).map { index ->
+            LearningAttemptEntity(
+                attemptId = "legacy-" + index.toString().padStart(29, '0'),
+                learnerId = "ali",
+                activityId = "legacy-question-$index",
+                skillId = "counting",
+                isCorrect = true,
+                usedHint = false,
+                createdAtEpochMillis = index.toLong()
+            )
+        }
+        val attempts = Attempts(oldAttempts)
+        val snapshots = Snapshots()
+        val service = service(attempts, snapshots)
+        val result = org.json.JSONObject(service.synchronize("ali", null))
+        val baseline = snapshots.findForLearner("ali")?.baselineAttemptIdsJson.orEmpty()
+        assertTrue(baseline.length > 250_000)
+        assertEquals(7_000, result.getInt("answered"))
+        assertEquals(7_000, result.getInt("correct"))
+        assertEquals(7_000, result.getInt("attempts"))
     }
 
     @Test
