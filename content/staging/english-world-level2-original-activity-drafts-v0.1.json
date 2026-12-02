@@ -11,7 +11,7 @@
     "activitiesPerLesson": "2 per lesson",
     "runtimeMapped": 52
   },
-  "releaseGate": "INTEGRATED_PENDING_PEDAGOGY_AND_MEDIA_QA",
+  "releaseGate": "AI_REVIEWED_PENDING_DEVICE_MEDIA_ACCEPTANCE",
   "requiredChecks": [
     "unit and scope alignment",
     "grammar and answer-key review",
