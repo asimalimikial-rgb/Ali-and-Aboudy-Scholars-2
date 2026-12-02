@@ -22,8 +22,8 @@
       "learnerPath": "KG2",
       "subject": "English & Early Literacy / Cross-curricular awareness",
       "isbn": "9789356660113",
-      "currentAuthoredActivities": 46,
-      "runtimeMappedActivities": 46,
+      "currentAuthoredActivities": 48,
+      "runtimeMappedActivities": 48,
       "status": "PARTIALLY_INTEGRATED_IN_FEATURE_BRANCH",
       "plannedCoverage": [
         "initial sounds",
@@ -45,8 +45,8 @@
       "learnerPath": "KG2",
       "subject": "Mathematics",
       "isbn": "9789356664975",
-      "currentAuthoredActivities": 41,
-      "runtimeMappedActivities": 41,
+      "currentAuthoredActivities": 45,
+      "runtimeMappedActivities": 44,
       "status": "PARTIALLY_INTEGRATED_IN_FEATURE_BRANCH",
       "plannedCoverage": [
         "counting pictures",
@@ -70,7 +70,7 @@
       "learnerPath": "GRADE_2",
       "subject": "English",
       "isbn": "9781035117154",
-      "currentAuthoredActivities": 87,
+      "currentAuthoredActivities": 52,
       "runtimeMappedActivities": 52,
       "status": "AI_REVIEWED_FOUNDATION_PRACTICE_PENDING_READING_PASSAGE_EXPANSION_AND_DEVICE_MEDIA_QA",
       "plannedCoverage": [
@@ -233,7 +233,7 @@
       "learnerPath": "GRADE_2",
       "subject": "Mathematics",
       "isbn": "9781035130382",
-      "currentAuthoredActivities": 55,
+      "currentAuthoredActivities": 24,
       "runtimeMappedActivities": 24,
       "status": "AI_REVIEWED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "plannedCoverage": [
@@ -281,7 +281,7 @@
       "learnerPath": "GRADE_2",
       "subject": "Mathematics",
       "isbn": "9781380000613",
-      "currentAuthoredActivities": 33,
+      "currentAuthoredActivities": 24,
       "runtimeMappedActivities": 24,
       "status": "AI_REVIEWED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "plannedCoverage": [
@@ -424,9 +424,9 @@
   ],
   "unassignedCurrentActivities": {
     "broadScienceEnrichment": 0,
-    "earlierPilotActivities": 19,
-    "rule": "Do not count these as mapped textbook coverage until each activity has a reviewed skill and book/unit/lesson destination. The 25 broad Science enrichment activities remain supplementary; the My World Discovery companion path is tracked separately.",
-    "pendingRevisionCandidates": 13
+    "earlierPilotActivities": 0,
+    "rule": "All 482 active English activities now have a reviewed book or explicit AAS2 original source/unit/lesson destination. Fourteen revision-required questions remain in staging and are excluded from runtime. The 616-item legacy question bank remains a separate review queue and is not counted as runtime content.",
+    "pendingRevisionCandidates": 14
   },
   "excludedFromSevenBookScope": [
     {
@@ -441,10 +441,13 @@
     "kg2Hierarchy": "INTEGRATED_IN_FEATURE_BRANCH_PENDING_MEDIA_QA_AND_PR_MERGE",
     "otherBookHierarchies": "GRADE_2_BOOKS_MAPPED_PENDING_FINAL_QA",
     "completeSevenBookCoverage": "NOT_COMPLETE",
-    "myWorldDiscoveryCompanionPath": "INTEGRATED_IN_FEATURE_BRANCH",
+    "myWorldDiscoveryCompanionPath": "INTEGRATED_42_OF_42",
     "scienceEnrichmentCompanionPath": "INTEGRATED_24_OF_25_PENDING_ONE_REVISION",
-    "activeRuntimeEnglishActivities": 483,
-    "pendingRevisionCandidatesExcludedFromRuntime": 13
+    "activeRuntimeEnglishActivities": 482,
+    "pendingRevisionCandidatesExcludedFromRuntime": 14,
+    "earlierPilotActivityReview": "18_APPROVED_AND_MAPPED_1_EXCLUDED_FOR_PROMPT_REVISION",
+    "englishCompanionPath": "INTEGRATED_37_OF_39_PENDING_TWO_PROMPT_REVISIONS",
+    "mathematicsCompanionPath": "INTEGRATED_36_OF_46_PENDING_TEN_PLACE_VALUE_REVISIONS"
   },
   "companionLearningPaths": [
     {
@@ -454,9 +457,9 @@
       "learnerPath": "KG2",
       "subject": "Discovery / Early Science",
       "scopeStatus": "ORIGINAL_AAS2_COMPANION_SCOPE_NOT_A_MACMILLAN_TEXTBOOK",
-      "currentAuthoredActivities": 41,
-      "runtimeMappedActivities": 16,
-      "additionalPracticeActivities": 25,
+      "currentAuthoredActivities": 42,
+      "runtimeMappedActivities": 42,
+      "additionalPracticeActivities": 0,
       "unitCount": 2,
       "lessonCount": 5,
       "integratedLessonIds": [
@@ -469,7 +472,7 @@
       "openCoverage": [
         "additional practical investigations and environmental recording beyond the two guided field tasks"
       ],
-      "note": "The 25 broad legacy discovery items remain Additional Practice until item-level lesson alignment is established. Two original adult-guided activities now cover safe outdoor observation and visual sequencing. The 16 scored lesson-mapped items comprise 15 new authored activities and one existing English pilot activity.",
+      "note": "All 25 original discovery questions and the earlier plant-needs pilot item are now mapped across the five My World lessons. Two adult-guided activities remain for practical observation and visual sequencing; further investigation/recording tasks are still a genuine coverage gap.",
       "guidedTasks": 2
     },
     {
@@ -479,8 +482,8 @@
       "learnerPath": "GRADE_2",
       "subject": "Science",
       "scopeStatus": "ORIGINAL_AAS2_SUPPLEMENTARY_SCOPE_NOT_A_MACMILLAN_TEXTBOOK",
-      "currentAuthoredActivities": 25,
-      "runtimeMappedActivities": 24,
+      "currentAuthoredActivities": 27,
+      "runtimeMappedActivities": 26,
       "pendingRevisionActivities": 1,
       "unitCount": 1,
       "lessonCount": 6,
@@ -497,7 +500,55 @@
         "revise one ramp-force prompt and regenerate its matching prompt audio",
         "device-level visual and audio acceptance"
       ],
-      "note": "24 original supplementary science activities are mapped with option rationales. One overgeneralised ramp item remains outside runtime until prompt and audio are revised."
+      "note": "24 original supplementary science activities plus two habitat questions are mapped with option rationales. One overgeneralised ramp item remains outside runtime until prompt and audio are revised."
+    },
+    {
+      "pathId": "aas2-english-enrichment-grade2",
+      "title": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "learner": "aboudy",
+      "learnerPath": "GRADE_2",
+      "subject": "English",
+      "scopeStatus": "ORIGINAL_AAS2_SUPPLEMENTARY_NOT_MACMILLAN_LESSON_ALIGNMENT",
+      "currentAuthoredActivities": 39,
+      "runtimeMappedActivities": 37,
+      "pendingRevisionActivities": 2,
+      "unitCount": 1,
+      "lessonCount": 3,
+      "unitId": "AAS2-EN-G2-X01",
+      "integratedLessonIds": [
+        "AAS2-EN-G2-X01-L01",
+        "AAS2-EN-G2-X01-L02",
+        "AAS2-EN-G2-X01-L03"
+      ],
+      "openCoverage": [
+        "add original passage-based comprehension and varied reading genres"
+      ],
+      "note": "33 reviewed candidate questions and four earlier pilot questions are mapped to original AAS2 grammar, vocabulary/phonics and reading lessons. Two ambiguous reading prompts remain excluded pending correction and audio regeneration."
+    },
+    {
+      "pathId": "aas2-mathematics-enrichment-grade2",
+      "title": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "learner": "aboudy",
+      "learnerPath": "GRADE_2",
+      "subject": "Mathematics",
+      "scopeStatus": "ORIGINAL_AAS2_SUPPLEMENTARY_NOT_MACMILLAN_LESSON_ALIGNMENT",
+      "currentAuthoredActivities": 46,
+      "runtimeMappedActivities": 36,
+      "pendingRevisionActivities": 10,
+      "unitCount": 1,
+      "lessonCount": 5,
+      "unitId": "AAS2-MATH-G2-X01",
+      "integratedLessonIds": [
+        "AAS2-MATH-G2-X01-L01",
+        "AAS2-MATH-G2-X01-L02",
+        "AAS2-MATH-G2-X01-L03",
+        "AAS2-MATH-G2-X01-L04",
+        "AAS2-MATH-G2-X01-L05"
+      ],
+      "openCoverage": [
+        "revise ten repetitive place-value questions into varied place-value representations"
+      ],
+      "note": "30 candidate questions plus six earlier pilot questions are mapped to five original AAS2 math lessons. Ten near-identical hundreds-digit questions remain excluded until varied for tens, ones, expanded form and comparison."
     }
   ]
 }
