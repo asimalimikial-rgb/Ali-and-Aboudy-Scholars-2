@@ -1,6 +1,6 @@
 {
   "catalogVersion": "0.2.2",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-02",
   "project": "Ali & Aboudy Scholars 2",
   "learnerPaths": {
     "ali": {
@@ -72,17 +72,15 @@
       "isbn": "9781035117154",
       "currentAuthoredActivities": 87,
       "runtimeMappedActivities": 52,
-      "status": "PARTIALLY_INTEGRATED_IN_FEATURE_BRANCH_PENDING_QA",
+      "status": "AI_REVIEWED_FOUNDATION_PRACTICE_PENDING_READING_PASSAGE_EXPANSION_AND_DEVICE_MEDIA_QA",
       "plannedCoverage": [
         "grammar and word study",
         "reading comprehension"
       ],
       "openCoverage": [
-        "additional reading passages",
-        "unit-level sequence",
-        "review of the reading item that requires an original passage"
+        "original reading passages and higher-order comprehension tasks"
       ],
-      "nextAction": "Complete pedagogy, language and media QA for 52 original items; retain 35 legacy candidates as Additional Practice.",
+      "nextAction": "52 original items individually reviewed across 26 lessons; 33 additional candidates approved as supplementary practice and two removed pending prompt correction. Add original passage-based comprehension where the scope requires it.",
       "scopeSource": {
         "productPage": "https://www.macmillanenglish.com/us/catalogue/courses/young-learners/english-world/levels-samples",
         "scopeAndSequence": "https://www.macmillanenglish.com/api/fileadmin/user_upload/Catalogue/Samples/English_World/English_World_Level_2_Scope_and_Sequence.pdf",
@@ -224,7 +222,7 @@
           ]
         }
       ],
-      "scopeStatus": "OFFICIAL_12_UNIT_SCOPE_VERIFIED; 52 ORIGINAL AAS2 ITEMS MAPPED TO 26 LESSONS; 35 LEGACY ITEMS RETAINED AS ADDITIONAL PRACTICE; PEDAGOGY QA PENDING"
+      "scopeStatus": "OFFICIAL_12_UNIT_SCOPE_VERIFIED; 52 ORIGINAL ITEMS AI-REVIEWED ACROSS 26 LESSONS; DEVICE MEDIA ACCEPTANCE PENDING"
     },
     {
       "sequence": 4,
@@ -237,7 +235,7 @@
       "isbn": "9781035130382",
       "currentAuthoredActivities": 55,
       "runtimeMappedActivities": 24,
-      "status": "PARTIALLY_INTEGRATED_IN_FEATURE_BRANCH_PENDING_QA",
+      "status": "AI_REVIEWED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "plannedCoverage": [
         "Numbers to 999",
         "Addition to 99",
@@ -247,10 +245,10 @@
         "Time"
       ],
       "openCoverage": [
-        "item-level pedagogy review and difficulty calibration",
-        "additional transfer/review only where item-level QA identifies a genuine gap"
+        "family edition/ISBN confirmation",
+        "transfer tasks only where verified lesson outcomes show a genuine gap"
       ],
-      "nextAction": "24 original activities are mapped across all 12 units; complete calculation, progression and media QA, while keeping 31 legacy candidates in Additional Practice.",
+      "nextAction": "24 original items individually reviewed and answer keys checked. Keep candidate questions separate; confirm the family's exact edition before claiming lesson-level publisher alignment.",
       "scopeEvidence": {
         "contentsUrl": "https://www.blinklearning.com/coursePlayer/curso2.php?idcurso=742629",
         "catalogueUrl": "https://online.flippingbook.com/view/887627778/44-45/",
@@ -285,7 +283,7 @@
       "isbn": "9781380000613",
       "currentAuthoredActivities": 33,
       "runtimeMappedActivities": 24,
-      "status": "PARTIALLY_INTEGRATED_IN_FEATURE_BRANCH_PENDING_QA",
+      "status": "AI_REVIEWED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "plannedCoverage": [
         "Addition and subtraction to 999",
         "Money",
@@ -293,10 +291,10 @@
         "Measures problems"
       ],
       "openCoverage": [
-        "item-level pedagogy review and difficulty calibration",
-        "additional transfer/review only where item-level QA identifies a genuine gap"
+        "family edition/ISBN confirmation",
+        "transfer tasks only where verified lesson outcomes show a genuine gap"
       ],
-      "nextAction": "24 original activities are mapped across all 12 units; complete calculation, measurement and media QA, while keeping nine legacy candidates in Additional Practice.",
+      "nextAction": "24 original items individually reviewed and answer keys checked. Keep candidate questions separate; confirm the family's exact edition before claiming lesson-level publisher alignment.",
       "scopeEvidence": {
         "contentsUrl": "https://www.blinklearning.com/coursePlayer/curso2.php?idcurso=742649",
         "productUrl": "https://www.macmillanenglish.com/us/catalogue/courses/young-learners/macmillan-mathematics/levels-samples",
@@ -331,7 +329,7 @@
       "isbn": "9781035130740",
       "currentAuthoredActivities": 134,
       "runtimeMappedActivities": 134,
-      "status": "PARTIALLY_INTEGRATED_PENDING_INDEPENDENT_QA",
+      "status": "AI_REVIEWED_CORE_CONTENT_PENDING_DEVICE_MEDIA_ACCEPTANCE",
       "integratedUnits": [
         {
           "unitId": "SCI-G2-U01",
@@ -365,9 +363,9 @@
         }
       ],
       "openCoverage": [
-        "Independent science pedagogy, language, accessibility and final media playback QA remain pending."
+        "real-device visual rendering and audio playback acceptance"
       ],
-      "nextAction": "Complete independent science and teacher review, then verify visual/audio playback and child-facing clarity across all five units."
+      "nextAction": "134 core activities have recorded science/pedagogy review. 24 additional original AAS2 enrichment questions are mapped in a separate companion path; one remains excluded pending correction."
     },
     {
       "sequence": 7,
@@ -380,7 +378,7 @@
       "isbn": "9789356664999",
       "currentAuthoredActivities": 15,
       "runtimeMappedActivities": 15,
-      "status": "AAS2_COMPANION_PATH_MAPPED_PENDING_QA",
+      "status": "AI_REVIEWED_AAS2_COMPANION_PRACTICE_PENDING_DEVICE_MEDIA_ACCEPTANCE",
       "plannedCoverage": [
         {
           "unitId": "MX2-G2-U01",
@@ -419,15 +417,16 @@
         }
       ],
       "openCoverage": [
-        "Exact publisher unit titles and sequence are not verified; the five units are AAS2 companion paths only."
+        "real-device visual rendering and audio playback acceptance"
       ],
-      "nextAction": "Complete answer-key, progression, pedagogy and offline-media QA; preserve the companion-path disclaimer."
+      "nextAction": "15 original companion-path activities individually reviewed for answer accuracy and progression; keep the publisher-TOC disclaimer."
     }
   ],
   "unassignedCurrentActivities": {
-    "broadScienceEnrichment": 25,
+    "broadScienceEnrichment": 0,
     "earlierPilotActivities": 19,
-    "rule": "Do not count these as mapped textbook coverage until each activity has a reviewed skill and book/unit/lesson destination. The 25 broad Science enrichment activities remain supplementary; the My World Discovery companion path is tracked separately."
+    "rule": "Do not count these as mapped textbook coverage until each activity has a reviewed skill and book/unit/lesson destination. The 25 broad Science enrichment activities remain supplementary; the My World Discovery companion path is tracked separately.",
+    "pendingRevisionCandidates": 13
   },
   "excludedFromSevenBookScope": [
     {
@@ -442,7 +441,10 @@
     "kg2Hierarchy": "INTEGRATED_IN_FEATURE_BRANCH_PENDING_MEDIA_QA_AND_PR_MERGE",
     "otherBookHierarchies": "GRADE_2_BOOKS_MAPPED_PENDING_FINAL_QA",
     "completeSevenBookCoverage": "NOT_COMPLETE",
-    "myWorldDiscoveryCompanionPath": "INTEGRATED_IN_FEATURE_BRANCH"
+    "myWorldDiscoveryCompanionPath": "INTEGRATED_IN_FEATURE_BRANCH",
+    "scienceEnrichmentCompanionPath": "INTEGRATED_24_OF_25_PENDING_ONE_REVISION",
+    "activeRuntimeEnglishActivities": 483,
+    "pendingRevisionCandidatesExcludedFromRuntime": 13
   },
   "companionLearningPaths": [
     {
@@ -469,6 +471,33 @@
       ],
       "note": "The 25 broad legacy discovery items remain Additional Practice until item-level lesson alignment is established. Two original adult-guided activities now cover safe outdoor observation and visual sequencing. The 16 scored lesson-mapped items comprise 15 new authored activities and one existing English pilot activity.",
       "guidedTasks": 2
+    },
+    {
+      "pathId": "aas2-science-enrichment-grade2",
+      "title": "AAS2 Science Enrichment and Everyday Science — Grade 2",
+      "learner": "aboudy",
+      "learnerPath": "GRADE_2",
+      "subject": "Science",
+      "scopeStatus": "ORIGINAL_AAS2_SUPPLEMENTARY_SCOPE_NOT_A_MACMILLAN_TEXTBOOK",
+      "currentAuthoredActivities": 25,
+      "runtimeMappedActivities": 24,
+      "pendingRevisionActivities": 1,
+      "unitCount": 1,
+      "lessonCount": 6,
+      "unitId": "SCI-G2-X01",
+      "integratedLessonIds": [
+        "SCI-G2-X01-L1",
+        "SCI-G2-X01-L2",
+        "SCI-G2-X01-L3",
+        "SCI-G2-X01-L4",
+        "SCI-G2-X01-L5",
+        "SCI-G2-X01-L6"
+      ],
+      "openCoverage": [
+        "revise one ramp-force prompt and regenerate its matching prompt audio",
+        "device-level visual and audio acceptance"
+      ],
+      "note": "24 original supplementary science activities are mapped with option rationales. One overgeneralised ramp item remains outside runtime until prompt and audio are revised."
     }
   ]
 }
