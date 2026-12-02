@@ -78,9 +78,34 @@ private class Aas2NativeBridge(
     @JavascriptInterface
     fun resetPracticeProgress(learnerId: String, requestId: String) {
         if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
-        bridgeScope.launch {
-            val result = runCatching { progressService.reset(learnerId) }
-            dispatch("window.__aas2ResetResult", requestId, result)
+        // Keep a native confirmation boundary as defence in depth; the WebView
+        // parent gate alone must not authorize a destructive Room operation.
+        webView.post {
+            val learnerName = if (learnerId == "ali") "Ali" else "Aboudy"
+            AlertDialog.Builder(webView.context)
+                .setTitle("Reset $learnerName practice progress?")
+                .setMessage("Only scored practice attempts will be cleared. Adult guided-task observations and parent assessment records will be kept.")
+                .setNegativeButton(android.R.string.cancel) { _, _ ->
+                    dispatch(
+                        "window.__aas2ResetResult",
+                        requestId,
+                        Result.failure(IllegalStateException("Reset cancelled by parent"))
+                    )
+                }
+                .setPositiveButton("Reset practice") { _, _ ->
+                    bridgeScope.launch {
+                        val result = runCatching { progressService.reset(learnerId) }
+                        dispatch("window.__aas2ResetResult", requestId, result)
+                    }
+                }
+                .setOnCancelListener {
+                    dispatch(
+                        "window.__aas2ResetResult",
+                        requestId,
+                        Result.failure(IllegalStateException("Reset cancelled by parent"))
+                    )
+                }
+                .show()
         }
     }
 
