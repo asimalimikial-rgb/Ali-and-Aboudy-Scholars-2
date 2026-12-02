@@ -106,9 +106,11 @@ assert.equal(englishWorldQueue.summary.supplementaryReview, 20);
 assert.equal(englishWorldQueue.summary.runtimeMapped, 0);
 assert.equal(englishWorldQueue.records.length, 35);
 assert.equal(new Set(englishWorldQueue.records.map(item => item.activityId)).size, 35);
+assert.equal(englishWorldQueue.reviewMetadata.approvedAdditionalPractice, 33);
+assert.equal(englishWorldQueue.reviewMetadata.revisionRequired, 2);
 assert.ok(englishWorldQueue.records.every(item =>
-  ["PENDING_PEDAGOGY_REVIEW", "REVISED_PENDING_PEDAGOGY_QA"].includes(item.reviewStatus) && item.runtimeUnitId === null
-), "English World candidates must remain pending until unit mapping is reviewed.");
+  ["AI_APPROVED_AS_ADDITIONAL_PRACTICE", "REVISE_PROMPT_BEFORE_APPROVAL"].includes(item.reviewStatus) && item.runtimeUnitId === null
+), "English World candidates may be AI-approved only as additional practice; unresolved items must remain unmapped.");
 const grade2Pack = packs[1];
 const kg2Pack = packs[0];
 const mxskgExtension = JSON.parse(fs.readFileSync("content/staging/maths-xpress-senior-kg-unit5-extension-v0.1.json", "utf8"));
@@ -144,7 +146,13 @@ assert.equal(mathematicsQueue.records.length, 40);
 assert.equal(new Set(mathematicsQueue.records.map(item => item.activityId)).size, 40);
 assert.equal(mathematicsQueue.records.filter(item => item.bookPart === "2A").length, 31);
 assert.equal(mathematicsQueue.records.filter(item => item.bookPart === "2B").length, 9);
-assert.ok(mathematicsQueue.records.every(item => item.alignmentStatus === "CANDIDATE_ALIGNMENT" && item.reviewStatus === "PENDING_PEDAGOGY_REVIEW" && item.runtimeUnitId === null));
+assert.equal(mathematicsQueue.reviewMetadata.approvedAdditionalPractice, 30);
+assert.equal(mathematicsQueue.reviewMetadata.revisionRequired, 10);
+assert.ok(mathematicsQueue.records.every(item =>
+  item.alignmentStatus === "CANDIDATE_ALIGNMENT" &&
+  ["AI_APPROVED_AS_ADDITIONAL_PRACTICE", "REVISE_FOR_PLACE_VALUE_VARIETY"].includes(item.reviewStatus) &&
+  item.runtimeUnitId === null
+));
 for (const mapping of mathematicsQueue.records) {
   const activity = mathActivities.find(item => item.activityId === mapping.activityId);
   assert.ok(activity, "Missing Mathematics activity: " + mapping.activityId);
@@ -598,5 +606,5 @@ for (const item of scienceEnrichment.items) {
   assert.equal(item.mediaStatus.existingPromptAudio, true);
 }
 
-console.log("PASS: seven-book catalog, 52 English World items, 63 Mathematics items, 72 integrated Science Unit 3–5 items pending independent QA, 616-item legacy queue, 3 original Science unit illustrations, 432 staged Science audio clips with SHA-256 checks, 25 unmapped Science enrichment activities retained as Additional Practice, and media references for 496 runtime English activities, plus seven private book covers with checksum verification.");
+console.log("PASS: seven-book catalog, 52 individually reviewed English World items, 63 individually reviewed Mathematics items, 33/35 English candidates approved as additional practice, 30/40 Mathematics candidates approved as additional practice, 72 integrated Science Unit 3–5 items pending independent QA, 616-item legacy queue, 3 original Science unit illustrations, 432 staged Science audio clips with SHA-256 checks, 25 unmapped Science enrichment activities retained as Additional Practice, and media references for 496 runtime English activities, plus seven private book covers with checksum verification.");
 
