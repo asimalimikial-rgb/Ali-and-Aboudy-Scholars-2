@@ -93,8 +93,8 @@ assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must r
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
 assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_2"), "Room migrations must include the data-preserving rollback path");
 assert.ok(migrations.includes("Migration(3, 2)"), "Room must support a v3-to-v2 downgrade");
-assert.ok(migrations.includes("INSERT INTO \\`learning_attempts_v2\\`"), "Downgrade must copy existing attempts rather than discard them");
-assert.ok(migrations.includes("DROP TABLE IF EXISTS \\`legacy_progress_snapshots\\`"), "Downgrade must remove the v3-only snapshot table so a later upgrade can recreate it");
+assert.ok(migrations.includes("INSERT INTO " + String.fromCharCode(96) + "learning_attempts_v2" + String.fromCharCode(96)), "Downgrade must copy existing attempts rather than discard them");
+assert.ok(migrations.includes("DROP TABLE IF EXISTS " + String.fromCharCode(96) + "legacy_progress_snapshots" + String.fromCharCode(96)), "Downgrade must remove the v3-only snapshot table so a later upgrade can recreate it");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
