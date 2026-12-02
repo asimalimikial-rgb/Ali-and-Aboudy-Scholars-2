@@ -50,14 +50,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l01-002",
@@ -87,14 +88,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l02-003",
@@ -124,14 +126,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l02-004",
@@ -161,14 +164,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l03-005",
@@ -198,14 +202,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l03-006",
@@ -235,14 +240,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l04-007",
@@ -272,14 +278,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u01-l04-008",
@@ -309,14 +316,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u02-l01-009",
@@ -346,14 +354,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u02-l01-010",
@@ -383,14 +392,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u02-l02-011",
@@ -420,14 +430,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u02-l02-012",
@@ -457,14 +468,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u03-l01-013",
@@ -494,14 +506,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u03-l01-014",
@@ -531,14 +544,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u03-l02-015",
@@ -568,14 +582,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u03-l02-016",
@@ -605,14 +620,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u04-l01-017",
@@ -642,14 +658,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u04-l01-018",
@@ -679,14 +696,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u04-l02-019",
@@ -716,14 +734,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u04-l02-020",
@@ -753,14 +772,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u05-l01-021",
@@ -790,14 +810,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u05-l01-022",
@@ -827,14 +848,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u05-l02-023",
@@ -864,14 +886,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u05-l02-024",
@@ -901,14 +924,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u06-l01-025",
@@ -938,14 +962,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u06-l01-026",
@@ -975,14 +1000,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u06-l02-027",
@@ -1012,14 +1038,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u06-l02-028",
@@ -1049,14 +1076,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u07-l01-029",
@@ -1086,14 +1114,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u07-l01-030",
@@ -1123,14 +1152,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u07-l02-031",
@@ -1160,14 +1190,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u07-l02-032",
@@ -1197,14 +1228,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u08-l01-033",
@@ -1234,14 +1266,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u08-l01-034",
@@ -1271,14 +1304,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u08-l02-035",
@@ -1308,14 +1342,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u08-l02-036",
@@ -1345,14 +1380,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u09-l01-037",
@@ -1382,14 +1418,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u09-l01-038",
@@ -1419,14 +1456,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u09-l02-039",
@@ -1456,14 +1494,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u09-l02-040",
@@ -1493,14 +1532,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u10-l01-041",
@@ -1530,14 +1570,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u10-l01-042",
@@ -1567,14 +1608,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u10-l02-043",
@@ -1604,14 +1646,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u10-l02-044",
@@ -1641,14 +1684,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u11-l01-045",
@@ -1678,14 +1722,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u11-l01-046",
@@ -1715,14 +1760,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u11-l02-047",
@@ -1752,14 +1798,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u11-l02-048",
@@ -1789,14 +1836,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u12-l01-049",
@@ -1826,14 +1874,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u12-l01-050",
@@ -1863,14 +1912,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u12-l02-051",
@@ -1900,14 +1950,15 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     },
     {
       "activityId": "aas2-ew2-ew2-u12-l02-052",
@@ -1937,15 +1988,23 @@
       "feedbackCorrect": "Well done! Great English.",
       "feedbackIncorrect": "Good try. Read it again and try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_FOUNDATION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "MACMILLAN-ENGLISH-WORLD-L2",
         "AAS2-ORIGINAL-AUTHORED"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
-      "runtimeEligible": true
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
+      "runtimeEligible": true,
+      "reviewNote": "Question, answer key, distractors, lesson placement and age-appropriate wording reviewed. This is foundation practice, not a full mastery assessment; two items per lesson and difficulty level 1 require later progression with transfer tasks."
     }
   ],
-  "packVersion": "0.4.8"
+  "packVersion": "0.4.8",
+  "reviewMetadata": {
+    "reviewedAt": "2026-12-02",
+    "reviewType": "AI-assisted question-by-question review",
+    "approvedCount": 52,
+    "revisionRequired": 0,
+    "mediaAudit": "All 52 question-image, prompt-audio, option-audio and feedback-audio references resolve to bundled repository assets; device rendering/playback remains pending."
+  }
 }
