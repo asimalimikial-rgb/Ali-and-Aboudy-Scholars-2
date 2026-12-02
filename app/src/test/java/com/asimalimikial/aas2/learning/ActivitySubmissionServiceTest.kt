@@ -87,8 +87,8 @@ class ActivitySubmissionServiceTest {
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             savedAttempts.firstOrNull { it.attemptId == attemptId }
 
-        override suspend fun deleteForLearner(learnerId: String) {
-            savedAttempts.removeAll { it.learnerId == learnerId }
+        override suspend fun deletePracticeForLearner(learnerId: String) {
+            savedAttempts.removeAll { it.learnerId == learnerId && it.isCorrect != null }
         }
 
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
