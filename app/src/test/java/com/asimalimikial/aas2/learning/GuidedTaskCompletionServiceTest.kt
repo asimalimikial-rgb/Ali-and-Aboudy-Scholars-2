@@ -80,8 +80,8 @@ class GuidedTaskCompletionServiceTest {
         }
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             saved.firstOrNull { it.attemptId == attemptId }
-        override suspend fun deleteForLearner(learnerId: String) {
-            saved.removeAll { it.learnerId == learnerId }
+        override suspend fun deletePracticeForLearner(learnerId: String) {
+            saved.removeAll { it.learnerId == learnerId && it.isCorrect != null }
         }
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
             flowOf(saved.filter { it.learnerId == learnerId })
