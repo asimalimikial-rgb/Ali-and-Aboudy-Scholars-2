@@ -6,6 +6,7 @@ const webJs = fs.readFileSync("docs/app.js", "utf8");
 const bridge = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/ui/Aas2WebExperience.kt", "utf8");
 const progress = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/learning/WebPracticeProgressService.kt", "utf8");
 const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/AppDatabase.kt", "utf8");
+const migrations = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/AppDatabaseMigrations.kt", "utf8");
 const attemptDao = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/LearningAttemptDao.kt", "utf8");
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
 const androidHtml = fs.readFileSync("app/src/main/assets/learner/index.html", "utf8");
@@ -87,10 +88,13 @@ for (const marker of [
 
 assert.ok(database.includes("version = 3"), "Room database must use schema version 3");
 assert.ok(attemptDao.includes("AND isCorrect IS NOT NULL"), "Practice reset must preserve adult guided-task observations");
-assert.ok(progress.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
+assert.ok(androidJs.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
 assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must restore each choice to its pre-save state");
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
 assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_2"), "Room migrations must include the data-preserving rollback path");
+assert.ok(migrations.includes("Migration(3, 2)"), "Room must support a v3-to-v2 downgrade");
+assert.ok(migrations.includes("INSERT INTO \\`learning_attempts_v2\\`"), "Downgrade must copy existing attempts rather than discard them");
+assert.ok(migrations.includes("DROP TABLE IF EXISTS \\`legacy_progress_snapshots\\`"), "Downgrade must remove the v3-only snapshot table so a later upgrade can recreate it");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
