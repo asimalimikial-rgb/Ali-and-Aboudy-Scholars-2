@@ -6,6 +6,7 @@ const webJs = fs.readFileSync("docs/app.js", "utf8");
 const bridge = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/ui/Aas2WebExperience.kt", "utf8");
 const progress = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/learning/WebPracticeProgressService.kt", "utf8");
 const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/AppDatabase.kt", "utf8");
+const attemptDao = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/LearningAttemptDao.kt", "utf8");
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
 const androidHtml = fs.readFileSync("app/src/main/assets/learner/index.html", "utf8");
 const webHtml = fs.readFileSync("docs/index.html", "utf8");
@@ -22,13 +23,24 @@ assert.equal(androidCss, webCss, "Android and Vercel learner styles must remain 
 assert.ok(androidHtml.includes("Content-Security-Policy"), "Learner HTML must declare a CSP");
 assert.deepEqual(vercelHeaders, docsVercelHeaders, "Root and docs Vercel header policies must match");
 const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key === "Content-Security-Policy");
-assert.ok(cspHeader?.value.includes("script-src 'self'"), "Vercel CSP must disallow inline scripts");
+const scriptDirective = cspHeader?.value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
+const scriptAllowsInline = value => {
+  const directive = value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
+  return Boolean(directive?.split(/\\s+/).includes("'unsafe-inline'"));
+};
+assert.ok(scriptDirective?.split(/\\s+/).includes("'self'"), "Vercel script-src must allow same-origin scripts");
+assert.equal(scriptAllowsInline(cspHeader?.value || ""), false, "Vercel CSP must reject inline scripts");
+assert.equal(
+  scriptAllowsInline("default-src 'self'; script-src 'self' 'unsafe-inline'"),
+  true,
+  "CSP validator must detect the prohibited unsafe-inline token"
+);
 assert.ok(cspHeader?.value.includes("frame-ancestors 'none'"), "Vercel CSP must prevent framing");
 for (const marker of [
   "function syncNativeProgress(profile)",
   "window.AAS2Native.synchronizeProgress(profile,requestId,legacy)",
   "function persistNativeAttempt(q,optionId,isFinalAttempt,done)",
-  "window.AAS2Native.submitPracticeAttempt(S.profile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)",
+  "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)",
   "window.AAS2Native.resetPracticeProgress(profile,requestId)",
   "if(hasNativeProgress()){S.nativeProgress=p;return}"
 ]) assert.ok(androidJs.includes(marker), `Missing learner progress bridge contract: ${marker}`);
@@ -40,6 +52,8 @@ assert.ok(!practiceAnswer.includes("localStorage.setItem"), "Android practice an
 
 const resetHandler = androidJs.slice(androidJs.indexOf('reset.onclick='), androidJs.indexOf('const manager=', androidJs.indexOf('reset.onclick=')));
 assert.ok(resetHandler.includes("await parentGate()"), "Progress reset must be parent-gated");
+assert.ok(resetHandler.includes("S.pendingAttempt"), "Progress reset must wait for pending answer persistence");
+assert.ok(resetHandler.includes("resetDashboardHtml"), "A late reset callback must not replace a different active screen");
 assert.ok(resetHandler.includes("resetPracticeProgress"), "Android progress reset must delete Room-backed practice data");
 
 for (const marker of [
@@ -54,13 +68,17 @@ for (const marker of [
   "AtomicBoolean",
   "progressService.submitAttempt(",
   "progressService.synchronize(",
-  "progressService.reset("
+  "progressService.reset(",
+  "AlertDialog.Builder(webView.context)"
 ]) assert.ok(bridge.includes(marker), `Missing native bridge operation: ${marker}`);
 
 for (const marker of [
   "baselineAttemptIdsJson",
   "legacySnapshotDao.insertIfAbsent",
   "learningAttemptDao.insertIfAbsent",
+  "progressMutationMutex.withLock",
+  "maxLength = null",
+  "LEGACY_STORAGE_UNAVAILABLE",
   "prior.isFinalAttempt == attempt.isFinalAttempt",
   "it.isFinalAttempt",
   "optString(",
@@ -68,8 +86,11 @@ for (const marker of [
 ]) assert.ok(progress.includes(marker), `Missing Room progress safety contract: ${marker}`);
 
 assert.ok(database.includes("version = 3"), "Room database must use schema version 3");
+assert.ok(attemptDao.includes("AND isCorrect IS NOT NULL"), "Practice reset must preserve adult guided-task observations");
+assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must restore each choice to its pre-save state");
+assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
 assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3"), "Room migrations must be registered in sequence");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
-console.log("Room progress bridge contract passed: Android/Vercel parity, validated idempotent attempt writes, retry/final distinction, one-time legacy snapshot, parent-gated reset and manual-only production signing.");
+console.log("Room progress bridge contract passed: Android/Vercel parity, idempotent attempts, retry/final distinction, serialized reset, preserved guided observations, CSP inline-script rejection, native reset confirmation and manual-only production signing.");
