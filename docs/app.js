@@ -24,7 +24,7 @@ const progress=()=>{
   return {answered,correct:Math.min(answered,safeCount(raw.correct)),bestStreak:safeCount(raw.bestStreak),attempts:safeCount(raw.attempts),seen:Array.isArray(raw.seen)?[...new Set(raw.seen.filter(id=>typeof id==="string"&&id.length>0))]:[],needsReview:Array.isArray(raw.needsReview)?[...new Set(raw.needsReview.filter(id=>typeof id==="string"&&id.length>0))]:[]};
  }catch{return emptyProgress()}
 };
-const save=p=>{if(hasNativeProgress()){S.nativeProgress=p;return}try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
+const save=p=>{if(hasNativeProgress()){S.nativeProgress=p;try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}return}try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}};
 const makeRequestId=prefix=>prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
 function syncNativeProgress(profile){
  if(!hasNativeProgress())return;
@@ -34,7 +34,7 @@ function syncNativeProgress(profile){
  window.__aas2ProgressResult=(returnedId,raw,error)=>{
   if(returnedId!==requestId||S.profile!==profile)return;
   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress sync could not finish. Existing browser data has been kept.");return}
-  try{S.nativeProgress=JSON.parse(raw);S.nativeProgressSyncPending=false;S.nativeProgressReady=true;localStorage.removeItem(KEY+profile)}catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress data could not be read safely.");return}
+  let summary;try{summary=JSON.parse(raw)}catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress data could not be read safely.");return}S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
   if(S.profile===profile&&S.subject===null&&S.book===null&&!S.assessment)dashboard();
  };
  S.nativeProgressSyncPending=true;try{window.AAS2Native.synchronizeProgress(profile,requestId,legacy)}catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress sync could not start. Existing data has been kept.")}
@@ -58,6 +58,7 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
   let summary;
   try{summary=JSON.parse(raw)}catch{if(isCurrentQuestion)done(false,"Saved progress response was invalid");return}
   if(S.profile===requestProfile)S.nativeProgress=summary;
+  try{localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))}catch{}
   if(isCurrentQuestion)done(true);
  };
  try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)}
@@ -81,7 +82,7 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
    if(returnedId!==requestId||S.profile!==profile)return;
    if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress could not be reset. No data was removed.");return}
    try{
-    S.nativeProgress=JSON.parse(raw);S.nativeProgressSyncPending=false;S.nativeProgressReady=true;localStorage.removeItem(KEY+profile);
+    const summary=JSON.parse(raw);S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
     if(APP.innerHTML===resetDashboardHtml&&!S.assessment)dashboard();
    }catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Reset completed but the response could not be read.")}
   };
