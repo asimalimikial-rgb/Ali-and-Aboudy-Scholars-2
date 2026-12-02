@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 
 const catalog = JSON.parse(fs.readFileSync("content/catalog/seven-book-catalog.json", "utf8"));
+const canonicalLibraryText = fs.readFileSync("docs/data/learning-library.json", "utf8");
+const canonicalLibrary = JSON.parse(canonicalLibraryText);
+const androidLibraryText = fs.readFileSync("app/src/main/assets/learner/data/learning-library.json", "utf8");
 const patch = JSON.parse(fs.readFileSync("content/staging/legacy-question-bank-review-batch-01.json", "utf8"));
 const reviewQueue = JSON.parse(fs.readFileSync("content/staging/legacy-question-bank-review-queue-v0.1.json", "utf8"));
 const englishWorldQueue = JSON.parse(fs.readFileSync("content/staging/english-world-level2-activity-map-review-v0.1.json", "utf8"));
@@ -16,6 +19,21 @@ const packs = [
   JSON.parse(fs.readFileSync(path.join(assetRoot, "content-packs/aas2-grade2-foundation.json"), "utf8"))
 ];
 
+assert.equal(canonicalLibrary.activities.length, 482);
+assert.equal(new Set(canonicalLibrary.activities.map(activity => activity.id)).size, 482);
+assert.equal(androidLibraryText, canonicalLibraryText, "Android and web learning libraries must be byte-identical.");
+const bookMappedIds = new Set(canonicalLibrary.books.flatMap(book => book.activityIds ?? []));
+const sourceMappedIds = new Set((canonicalLibrary.supplementarySources ?? []).flatMap(source => source.activityIds ?? []));
+assert.equal(bookMappedIds.size, 383);
+assert.equal(sourceMappedIds.size, 99);
+assert.equal(new Set([...bookMappedIds, ...sourceMappedIds]).size, 482);
+assert.ok(canonicalLibrary.activities.every(activity => bookMappedIds.has(activity.id) || sourceMappedIds.has(activity.id)),
+  "Every active question must have an explicit book or AAS2 source/unit/lesson destination.");
+assert.equal(canonicalLibrary.supplementarySources.length, 3);
+assert.equal(canonicalLibrary.reviewStatusSummary.activeRuntimeActivities, 482);
+assert.equal(canonicalLibrary.reviewStatusSummary.pendingRevisionCandidates, 14);
+assert.ok(!/[\u0600-\u06FF]/.test(canonicalLibraryText), "The learner library must remain English-only.");
+assert.ok(!/[\u0600-\u06FF]/.test(androidLibraryText), "The Android learner library must remain English-only.");
 assert.equal(catalog.books.length, 7, "The selected book catalog must contain exactly seven books.");
 const bookIds = catalog.books.map(book => book.bookId);
 assert.equal(new Set(bookIds).size, 7, "Book IDs must be unique.");
@@ -115,7 +133,7 @@ assert.equal(englishWorldQueue.summary.readingComprehension, 6);
 assert.equal(englishWorldQueue.summary.candidateAlignment, 15);
 assert.equal(englishWorldQueue.summary.rewriteRequired, 0);
 assert.equal(englishWorldQueue.summary.supplementaryReview, 20);
-assert.equal(englishWorldQueue.summary.runtimeMapped, 0);
+assert.equal(englishWorldQueue.summary.runtimeMapped, 33);
 assert.equal(englishWorldQueue.records.length, 35);
 assert.equal(new Set(englishWorldQueue.records.map(item => item.activityId)).size, 35);
 assert.equal(englishWorldQueue.reviewMetadata.approvedAdditionalPractice, 33);
@@ -126,14 +144,15 @@ assert.ok(englishWorldQueue.records.every(item =>
     ? item.runtimeUnitId === "AAS2-EN-G2-X01" && Boolean(item.runtimeLessonId) && item.alignmentStatus === "AAS2_COMPANION_ALIGNMENT"
     : item.reviewStatus === "REVISE_PROMPT_BEFORE_APPROVAL" && item.runtimeUnitId === null && item.runtimeLessonId === null
 ), "Approved English candidates must have explicit AAS2 lesson mappings; revision-required items stay unmapped.");
+const grade2Pack = packs[1];
+const kg2Pack = packs[0];
 const earlierPilotReview = JSON.parse(fs.readFileSync("content/staging/earlier-pilot-activity-review-v0.1.json", "utf8"));
 assert.equal(earlierPilotReview.summary.total, 19);
 assert.equal(earlierPilotReview.summary.approved, 18);
 assert.equal(earlierPilotReview.summary.revisionRequired, 1);
 assert.equal(earlierPilotReview.summary.runtimeMapped, 18);
 assert.ok(!kg2Pack.activities.some(activity => activity.activityId === "kg2-count-01-en"));
-const grade2Pack = packs[1];
-const kg2Pack = packs[0];
+
 const mxskgExtension = JSON.parse(fs.readFileSync("content/staging/maths-xpress-senior-kg-unit5-extension-v0.1.json", "utf8"));
 assert.equal(mxskgExtension.status, "INTEGRATED_PENDING_PEDAGOGY_QA");
 assert.equal(mxskgExtension.summary.records, 6);
