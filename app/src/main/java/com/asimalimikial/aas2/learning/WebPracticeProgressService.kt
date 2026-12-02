@@ -9,6 +9,8 @@ import com.asimalimikial.aas2.data.LegacyProgressSnapshotEntity
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -32,43 +34,49 @@ class WebPracticeProgressService(
     @Volatile
     private var library: JSONObject? = null
     private val lastAttemptTimestamp = AtomicLong(0L)
+    private val progressMutationMutex = Mutex()
 
     suspend fun synchronize(learnerId: String, legacyProgressJson: String?): String {
         requireLearnerId(learnerId)
-        ensureProfiles()
-        val existing = legacySnapshotDao.findForLearner(learnerId)
-        if (existing == null) {
-            val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
-            val browserSnapshot = if (legacyProgressJson.isNullOrBlank()) null else parseLegacySnapshot(legacyProgressJson)
-            if (!legacyProgressJson.isNullOrBlank() && browserSnapshot == null) {
-                throw IllegalArgumentException("Legacy browser progress could not be validated; original data was left untouched")
-            }
-            val roomSnapshot = summarizeExistingAttempts(currentAttempts)
-            // The former localStorage value was populated from Room on some
-            // installations. Prefer it only when its event count is at least
-            // the existing Room event count; otherwise use the richer Room log.
-            val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.count { it.isCorrect != null }) {
-                browserSnapshot
-            } else {
-                roomSnapshot
-            }
-            legacySnapshotDao.insertIfAbsent(
-                LegacyProgressSnapshotEntity(
-                    learnerId = learnerId,
-                    answered = chosen.answered,
-                    correct = chosen.correct,
-                    bestStreak = chosen.bestStreak,
-                    attempts = chosen.attempts,
-                    seenJson = JSONArray(chosen.seen.sorted()).toString(),
-                    needsReviewJson = JSONArray(chosen.needsReview.sorted()).toString(),
-                    baselineAttemptIdsJson = JSONArray().apply {
-                        currentAttempts.forEach { put(it.attemptId) }
-                    }.toString(),
-                    importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+        return progressMutationMutex.withLock {
+            ensureProfiles()
+            val existing = legacySnapshotDao.findForLearner(learnerId)
+            if (existing == null) {
+                require(legacyProgressJson != LEGACY_STORAGE_UNAVAILABLE) {
+                    "Legacy browser progress storage is unavailable; retry synchronization when storage access is restored"
+                }
+                val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+                val browserSnapshot = if (legacyProgressJson.isNullOrBlank()) null else parseLegacySnapshot(legacyProgressJson)
+                if (!legacyProgressJson.isNullOrBlank() && browserSnapshot == null) {
+                    throw IllegalArgumentException("Legacy browser progress could not be validated; original data was left untouched")
+                }
+                val roomSnapshot = summarizeExistingAttempts(currentAttempts)
+                // The former localStorage value was populated from Room on some
+                // installations. Prefer it only when its event count is at least
+                // the existing Room event count; otherwise use the richer Room log.
+                val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.count { it.isCorrect != null }) {
+                    browserSnapshot
+                } else {
+                    roomSnapshot
+                }
+                legacySnapshotDao.insertIfAbsent(
+                    LegacyProgressSnapshotEntity(
+                        learnerId = learnerId,
+                        answered = chosen.answered,
+                        correct = chosen.correct,
+                        bestStreak = chosen.bestStreak,
+                        attempts = chosen.attempts,
+                        seenJson = JSONArray(chosen.seen.sorted()).toString(),
+                        needsReviewJson = JSONArray(chosen.needsReview.sorted()).toString(),
+                        baselineAttemptIdsJson = JSONArray().apply {
+                            currentAttempts.forEach { put(it.attemptId) }
+                        }.toString(),
+                        importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                    )
                 )
-            )
+            }
+            progressJson(learnerId)
         }
-        return progressJson(learnerId)
     }
 
     suspend fun submitAttempt(
@@ -121,45 +129,49 @@ class WebPracticeProgressService(
             selectedOptionId = selectedOptionId,
             feedbackText = feedback.takeIf { it.isNotBlank() && it != "null" }
         )
-        val inserted = learningAttemptDao.insertIfAbsent(attempt)
-        if (inserted == -1L) {
-            val prior = learningAttemptDao.findByAttemptId(attemptId)
-                ?: throw IllegalStateException("Idempotent attempt could not be recovered")
-            require(
-                prior.learnerId == attempt.learnerId &&
-                    prior.activityId == attempt.activityId &&
-                    prior.skillId == attempt.skillId &&
-                    prior.isCorrect == attempt.isCorrect &&
-                    prior.usedHint == attempt.usedHint &&
-                    prior.isFinalAttempt == attempt.isFinalAttempt &&
-                    prior.selectedOptionId == attempt.selectedOptionId
-            ) { "Attempt request ID was reused with different answer data" }
+        return progressMutationMutex.withLock {
+            val inserted = learningAttemptDao.insertIfAbsent(attempt)
+            if (inserted == -1L) {
+                val prior = learningAttemptDao.findByAttemptId(attemptId)
+                    ?: throw IllegalStateException("Idempotent attempt could not be recovered")
+                require(
+                    prior.learnerId == attempt.learnerId &&
+                        prior.activityId == attempt.activityId &&
+                        prior.skillId == attempt.skillId &&
+                        prior.isCorrect == attempt.isCorrect &&
+                        prior.isFinalAttempt == attempt.isFinalAttempt &&
+                        prior.selectedOptionId == attempt.selectedOptionId
+                ) { "Attempt request ID was reused with different answer data" }
+            }
+            progressJson(learnerId)
         }
-        return progressJson(learnerId)
     }
 
     suspend fun reset(learnerId: String): String {
         requireLearnerId(learnerId)
-        // Persist an empty tombstone before cleanup. If the process stops or
-        // the WebView callback is lost, stale localStorage cannot resurrect progress.
-        val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
-        legacySnapshotDao.replace(
-            LegacyProgressSnapshotEntity(
-                learnerId = learnerId,
-                answered = 0,
-                correct = 0,
-                bestStreak = 0,
-                attempts = 0,
-                seenJson = "[]",
-                needsReviewJson = "[]",
-                baselineAttemptIdsJson = JSONArray().apply {
-                    currentAttempts.forEach { put(it.attemptId) }
-                }.toString(),
-                importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+        return progressMutationMutex.withLock {
+            // Preserve adult-observed guided-task records (isCorrect == null).
+            // The tombstone excludes all pre-reset rows from practice progress,
+            // while only scored practice attempts are physically removed.
+            val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+            legacySnapshotDao.replace(
+                LegacyProgressSnapshotEntity(
+                    learnerId = learnerId,
+                    answered = 0,
+                    correct = 0,
+                    bestStreak = 0,
+                    attempts = 0,
+                    seenJson = "[]",
+                    needsReviewJson = "[]",
+                    baselineAttemptIdsJson = JSONArray().apply {
+                        currentAttempts.forEach { put(it.attemptId) }
+                    }.toString(),
+                    importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                )
             )
-        )
-        learningAttemptDao.deleteForLearner(learnerId)
-        return progressJson(learnerId)
+            learningAttemptDao.deletePracticeForLearner(learnerId)
+            progressJson(learnerId)
+        }
     }
 
 
@@ -202,7 +214,7 @@ class WebPracticeProgressService(
         val baseline = legacySnapshotDao.findForLearner(learnerId)
         val oldSeen = readStringSet(baseline?.seenJson)
         val oldNeedsReview = readStringSet(baseline?.needsReviewJson).intersect(oldSeen)
-        val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson)
+        val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson, maxLength = null)
         val allAttempts = learningAttemptDao.observeForLearner(learnerId).first()
         val newAttempts = allAttempts.filterNot { it.attemptId in oldBaselineIds }
         val completed = newAttempts.filter { it.isCorrect != null && it.isFinalAttempt }
@@ -291,8 +303,8 @@ class WebPracticeProgressService(
         )
     }
 
-    private fun readStringSet(raw: String?): Set<String> {
-        if (raw.isNullOrBlank() || raw.length > 250_000) return emptySet()
+    private fun readStringSet(raw: String?, maxLength: Int? = 250_000): Set<String> {
+        if (raw.isNullOrBlank() || (maxLength != null && raw.length > maxLength)) return emptySet()
         return runCatching {
             val array = JSONArray(raw)
             (0 until array.length()).mapNotNull { index ->
@@ -301,6 +313,10 @@ class WebPracticeProgressService(
                 }
             }.toSet()
         }.getOrDefault(emptySet())
+    }
+
+    private companion object {
+        const val LEGACY_STORAGE_UNAVAILABLE = "__AAS2_LEGACY_STORAGE_UNAVAILABLE__"
     }
 
     private data class SnapshotValues(
