@@ -43,3 +43,46 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
         )
     }
 }
+
+/**
+ * Data-preserving downgrade for rollback to the v2 application binary.
+ * The browser progress mirror is maintained separately by the WebView adapter;
+ * the v3-only aggregate table is dropped so a later 2→3 upgrade can re-import it.
+ */
+internal val MIGRATION_3_2 = object : Migration(3, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS `legacy_progress_snapshots`")
+        db.execSQL(
+            "CREATE TABLE `learning_attempts_v2` (" +
+                "`attemptId` TEXT NOT NULL, " +
+                "`learnerId` TEXT NOT NULL, " +
+                "`activityId` TEXT NOT NULL, " +
+                "`skillId` TEXT NOT NULL, " +
+                "`isCorrect` INTEGER, " +
+                "`usedHint` INTEGER NOT NULL, " +
+                "`createdAtEpochMillis` INTEGER NOT NULL, " +
+                "`contentPackId` TEXT, " +
+                "`contentPackVersion` TEXT, " +
+                "`selectedOptionId` TEXT, " +
+                "`feedbackText` TEXT, " +
+                "PRIMARY KEY(`attemptId`), " +
+                "FOREIGN KEY(`learnerId`) REFERENCES `learner_profiles`(`learnerId`) " +
+                "ON UPDATE NO ACTION ON DELETE RESTRICT)"
+        )
+        db.execSQL(
+            "INSERT INTO `learning_attempts_v2` (" +
+                "`attemptId`, `learnerId`, `activityId`, `skillId`, `isCorrect`, " +
+                "`usedHint`, `createdAtEpochMillis`, `contentPackId`, " +
+                "`contentPackVersion`, `selectedOptionId`, `feedbackText`) " +
+                "SELECT `attemptId`, `learnerId`, `activityId`, `skillId`, `isCorrect`, " +
+                "`usedHint`, `createdAtEpochMillis`, `contentPackId`, " +
+                "`contentPackVersion`, `selectedOptionId`, `feedbackText` " +
+                "FROM `learning_attempts`"
+        )
+        db.execSQL("DROP TABLE `learning_attempts`")
+        db.execSQL("ALTER TABLE `learning_attempts_v2` RENAME TO `learning_attempts`")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_learning_attempts_learnerId` ON `learning_attempts` (`learnerId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_learning_attempts_skillId` ON `learning_attempts` (`skillId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_learning_attempts_learnerId_createdAtEpochMillis` ON `learning_attempts` (`learnerId`, `createdAtEpochMillis`)")
+    }
+}
