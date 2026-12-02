@@ -18963,7 +18963,8 @@
         "new-aboudy-science-025",
         "g2-habitat-01-en",
         "g2-habitat-02-en"
-      ]
+      ],
+      "learnerPath": "GRADE_2"
     },
     {
       "sourceId": "aas2-english-enrichment-grade2",
@@ -19078,7 +19079,8 @@
             "new-aboudy-english-035"
           ]
         }
-      ]
+      ],
+      "learnerPath": "GRADE_2"
     },
     {
       "sourceId": "aas2-mathematics-enrichment-grade2",
@@ -19209,7 +19211,8 @@
             "new-aboudy-maths-040"
           ]
         }
-      ]
+      ],
+      "learnerPath": "GRADE_2"
     }
   ]
 }
