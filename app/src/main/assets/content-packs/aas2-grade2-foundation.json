@@ -138,6 +138,17 @@
       "license": "Copyrighted publisher material; catalogue reference only; no reproduction or redistribution. Unit sequence not verified.",
       "usageRights": "REFERENCE_ONLY",
       "verifiedAt": "2026-11-24"
+    },
+    {
+      "sourceReferenceId": "AAS2-SCI-G2-X01",
+      "title": "AAS2 Science Enrichment and Everyday Science — Grade 2",
+      "publisher": "Ali & Aboudy Scholars 2 (original authored content)",
+      "url": null,
+      "license": "Original AAS2 authored material",
+      "licenseUrl": null,
+      "attribution": "Original AAS2 questions; not copied from Macmillan or another textbook.",
+      "usageRights": "ORIGINAL_CONTENT",
+      "verifiedAt": "2026-12-02"
     }
   ],
   "skills": [
@@ -1090,6 +1101,60 @@
       "sourceReferenceIds": [
         "MACMILLAN-MATH-L2B",
         "AAS2-ORIGINAL-AUTHORED"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Recognises plant reproduction, animal life cycles, habitats and food relationships.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Identifies basic body systems, nutrition and healthy habits.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-MATTER",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Describes solids, freezing, heat transfer and temperature measurement.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-FORCES",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Recognises gravity and simple machines in everyday situations.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-EARTH-LIGHT",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Explains day and night, natural light, shadows and planets.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "skillId": "SCI-G2-X01-ENVIRONMENT",
+      "learnerPath": "GRADE_2",
+      "domain": "Science",
+      "observableOutcome": "Understands evaporation, recycling and clean-water care.",
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
       ]
     }
   ],
@@ -17292,6 +17357,24 @@
         "SCI-G2-U05-L3"
       ],
       "reviewStatus": "APPROVED"
+    },
+    {
+      "unitId": "SCI-G2-X01",
+      "bookId": null,
+      "title": "Science Enrichment and Everyday Science",
+      "sequence": 99,
+      "lessonIds": [
+        "SCI-G2-X01-L1",
+        "SCI-G2-X01-L2",
+        "SCI-G2-X01-L3",
+        "SCI-G2-X01-L4",
+        "SCI-G2-X01-L5",
+        "SCI-G2-X01-L6"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ],
+      "scopeStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_CORE"
     }
   ],
   "lessons": [
@@ -18007,6 +18090,78 @@
         "SCI-G2-SKY-01"
       ],
       "reviewStatus": "APPROVED"
+    },
+    {
+      "lessonId": "SCI-G2-X01-L1",
+      "unitId": "SCI-G2-X01",
+      "title": "Plants and Animal Facts",
+      "sequence": 1,
+      "skillIds": [
+        "SCI-G2-X01-PLANT-ANIMAL"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "lessonId": "SCI-G2-X01-L2",
+      "unitId": "SCI-G2-X01",
+      "title": "Body Systems and Healthy Habits",
+      "sequence": 2,
+      "skillIds": [
+        "SCI-G2-X01-BODY-HEALTH"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "lessonId": "SCI-G2-X01-L3",
+      "unitId": "SCI-G2-X01",
+      "title": "Materials and Temperature",
+      "sequence": 3,
+      "skillIds": [
+        "SCI-G2-X01-MATTER"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "lessonId": "SCI-G2-X01-L4",
+      "unitId": "SCI-G2-X01",
+      "title": "Forces and Simple Machines",
+      "sequence": 4,
+      "skillIds": [
+        "SCI-G2-X01-FORCES"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "lessonId": "SCI-G2-X01-L5",
+      "unitId": "SCI-G2-X01",
+      "title": "Earth, Light and Day/Night",
+      "sequence": 5,
+      "skillIds": [
+        "SCI-G2-X01-EARTH-LIGHT"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
+    },
+    {
+      "lessonId": "SCI-G2-X01-L6",
+      "unitId": "SCI-G2-X01",
+      "title": "Water and Environmental Care",
+      "sequence": 6,
+      "skillIds": [
+        "SCI-G2-X01-ENVIRONMENT"
+      ],
+      "sourceReferenceIds": [
+        "AAS2-SCI-G2-X01"
+      ]
     }
   ],
   "supplementarySources": [
