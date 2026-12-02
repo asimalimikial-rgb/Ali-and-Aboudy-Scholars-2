@@ -42,7 +42,7 @@ for (const marker of [
   "function persistNativeAttempt(q,optionId,isFinalAttempt,done)",
   "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)",
   "window.AAS2Native.resetPracticeProgress(profile,requestId)",
-  "if(hasNativeProgress()){S.nativeProgress=p;return}"
+  "if(hasNativeProgress()){S.nativeProgress=p;try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}return}"
 ]) assert.ok(androidJs.includes(marker), `Missing learner progress bridge contract: ${marker}`);
 
 const practiceAnswer = androidJs.slice(androidJs.indexOf("function answer(id)"), androidJs.indexOf("function complete()"));
@@ -87,9 +87,10 @@ for (const marker of [
 
 assert.ok(database.includes("version = 3"), "Room database must use schema version 3");
 assert.ok(attemptDao.includes("AND isCorrect IS NOT NULL"), "Practice reset must preserve adult guided-task observations");
+assert.ok(progress.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
 assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must restore each choice to its pre-save state");
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
-assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3"), "Room migrations must be registered in sequence");
+assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_2"), "Room migrations must include the data-preserving rollback path");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
