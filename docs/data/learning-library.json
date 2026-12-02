@@ -89,7 +89,9 @@
         "new-ali-english-027",
         "new-ali-english-028",
         "new-ali-english-029",
-        "new-ali-english-030"
+        "new-ali-english-030",
+        "kg2-sound-01-en",
+        "kg2-sound-02-en"
       ],
       "units": [
         {
@@ -177,7 +179,9 @@
                 "new-ali-english-017",
                 "new-ali-english-018",
                 "new-ali-english-019",
-                "new-ali-english-020"
+                "new-ali-english-020",
+                "kg2-sound-01-en",
+                "kg2-sound-02-en"
               ],
               "guidedTaskIds": []
             },
@@ -324,7 +328,10 @@
         "aas2-kg2-measure-compare-03",
         "aas2-kg2-mxskg-u05-004",
         "aas2-kg2-mxskg-u05-005",
-        "aas2-kg2-mxskg-u05-006"
+        "aas2-kg2-mxskg-u05-006",
+        "kg2-count-02-en",
+        "kg2-shape-01-en",
+        "kg2-shape-02-en"
       ],
       "units": [
         {
@@ -349,7 +356,8 @@
                 "new-ali-maths-007",
                 "new-ali-maths-008",
                 "new-ali-maths-009",
-                "new-ali-maths-010"
+                "new-ali-maths-010",
+                "kg2-count-02-en"
               ],
               "guidedTaskIds": []
             }
@@ -399,7 +407,9 @@
                 "new-ali-maths-032",
                 "new-ali-maths-033",
                 "new-ali-maths-034",
-                "new-ali-maths-035"
+                "new-ali-maths-035",
+                "kg2-shape-01-en",
+                "kg2-shape-02-en"
               ],
               "guidedTaskIds": []
             }
@@ -496,7 +506,33 @@
         "aas2-kg2-weather-observation-03",
         "aas2-kg2-environment-care-01",
         "aas2-kg2-environment-care-02",
-        "aas2-kg2-environment-care-03"
+        "aas2-kg2-environment-care-03",
+        "new-ali-science-001",
+        "new-ali-science-002",
+        "new-ali-science-003",
+        "kg2-plant-02-en",
+        "new-ali-science-004",
+        "new-ali-science-005",
+        "new-ali-science-006",
+        "new-ali-science-020",
+        "new-ali-science-021",
+        "new-ali-science-007",
+        "new-ali-science-008",
+        "new-ali-science-009",
+        "new-ali-science-010",
+        "new-ali-science-022",
+        "new-ali-science-023",
+        "new-ali-science-011",
+        "new-ali-science-012",
+        "new-ali-science-013",
+        "new-ali-science-014",
+        "new-ali-science-015",
+        "new-ali-science-016",
+        "new-ali-science-017",
+        "new-ali-science-018",
+        "new-ali-science-019",
+        "new-ali-science-024",
+        "new-ali-science-025"
       ],
       "units": [
         {
@@ -508,13 +544,18 @@
               "id": "MWD-KG2-U01-L01",
               "title": "Plants and Their Needs",
               "skills": [
-                "plant-needs"
+                "plant-needs",
+                "aas2-ali-mw-plants-growth"
               ],
               "activityIds": [
                 "kg2-plant-01-en",
                 "aas2-kg2-plant-needs-01",
                 "aas2-kg2-plant-needs-02",
-                "aas2-kg2-plant-needs-03"
+                "aas2-kg2-plant-needs-03",
+                "new-ali-science-001",
+                "new-ali-science-002",
+                "new-ali-science-003",
+                "kg2-plant-02-en"
               ],
               "guidedTaskIds": []
             },
@@ -522,12 +563,18 @@
               "id": "MWD-KG2-U01-L02",
               "title": "Discovering Our World",
               "skills": [
-                "aas2-ali-discovering-world"
+                "aas2-ali-discovering-world",
+                "aas2-ali-mw-animals-habitats"
               ],
               "activityIds": [
                 "aas2-kg2-discovering-world-01",
                 "aas2-kg2-discovering-world-02",
-                "aas2-kg2-discovering-world-03"
+                "aas2-kg2-discovering-world-03",
+                "new-ali-science-004",
+                "new-ali-science-005",
+                "new-ali-science-006",
+                "new-ali-science-020",
+                "new-ali-science-021"
               ],
               "guidedTaskIds": [
                 "aas2-kg2-mwd-guided-visual-sequence"
@@ -537,12 +584,19 @@
               "id": "MWD-KG2-U01-L03",
               "title": "Observe and Predict",
               "skills": [
-                "aas2-ali-observe-predict"
+                "aas2-ali-observe-predict",
+                "aas2-ali-mw-senses-health"
               ],
               "activityIds": [
                 "aas2-kg2-observe-predict-01",
                 "aas2-kg2-observe-predict-02",
-                "aas2-kg2-observe-predict-03"
+                "aas2-kg2-observe-predict-03",
+                "new-ali-science-007",
+                "new-ali-science-008",
+                "new-ali-science-009",
+                "new-ali-science-010",
+                "new-ali-science-022",
+                "new-ali-science-023"
               ],
               "guidedTaskIds": [
                 "aas2-kg2-mwd-guided-plant-observation"
@@ -559,12 +613,18 @@
               "id": "MWD-KG2-U02-L01",
               "title": "Weather Observation",
               "skills": [
-                "aas2-ali-weather-observation"
+                "aas2-ali-weather-observation",
+                "aas2-ali-mw-weather-daylight"
               ],
               "activityIds": [
                 "aas2-kg2-weather-observation-01",
                 "aas2-kg2-weather-observation-02",
-                "aas2-kg2-weather-observation-03"
+                "aas2-kg2-weather-observation-03",
+                "new-ali-science-011",
+                "new-ali-science-012",
+                "new-ali-science-013",
+                "new-ali-science-014",
+                "new-ali-science-015"
               ],
               "guidedTaskIds": []
             },
@@ -572,12 +632,19 @@
               "id": "MWD-KG2-U02-L02",
               "title": "Caring for Our Environment",
               "skills": [
-                "aas2-ali-environment-care"
+                "aas2-ali-environment-care",
+                "aas2-ali-mw-materials-everyday-science"
               ],
               "activityIds": [
                 "aas2-kg2-environment-care-01",
                 "aas2-kg2-environment-care-02",
-                "aas2-kg2-environment-care-03"
+                "aas2-kg2-environment-care-03",
+                "new-ali-science-016",
+                "new-ali-science-017",
+                "new-ali-science-018",
+                "new-ali-science-019",
+                "new-ali-science-024",
+                "new-ali-science-025"
               ],
               "guidedTaskIds": []
             }
@@ -2340,49 +2407,6 @@
   ],
   "activities": [
     {
-      "id": "kg2-count-01-en",
-      "profile": "ali",
-      "skillId": "counting-to-five",
-      "skillTitle": "Counting Objects",
-      "domain": "Early Numeracy",
-      "outcome": "Counts groups of up to five objects using one-to-one correspondence.",
-      "prompt": "Ali has 3 mangoes. How many mangoes does he have?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/kg2-count-01-en.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "2",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/57fb05258ce112c4f5ece7f9.svg"
-        },
-        {
-          "id": "b",
-          "text": "3",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/a3a610226d3e689275623dc8.svg"
-        },
-        {
-          "id": "c",
-          "text": "4",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/035e85b936868efbd2a1250e.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Well done!",
-      "incorrect": "Nice try. Keep going!",
-      "difficulty": 1,
-      "hint": "Counts groups of up to five objects using one-to-one correspondence.",
-      "promptAudioAssetPath": "speech/712d6f6feb44373092f5492fd2a753f1886ba8f487f13cab8e85b164e333bf7e.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/4ad3494fe1685323f4047e33740a27c29a70e230cca9645d4a7a8665445f7d8d.ogg",
-        "b": "speech/41df833b6a3a3c7d3d4493f8a53b107cbab2d3f14af060c1e849037abaf82f25.ogg",
-        "c": "speech/f5db527930efb69a8c41665bf2b89d94443de4e75dee9e366dc07551b325903e.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/8a101a8cdd698f7dd2f8980bd501db5ca7240d55ba97bdcd7477d0c49cb1721b.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/0b205a0ea24df347fb878c79ab34db9136ac8e9ea702399ca29de49d053dd001.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
       "id": "kg2-shape-01-en",
       "profile": "ali",
       "skillId": "common-shapes",
@@ -2421,9 +2445,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/ae3936654f903145d7997bea37341a717512b2aaa76cc0366540789c1186cf19.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7395555752de27f04519ccf45b13745d7952935fd203a6f9fff77939f8ca199a.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U03",
+      "lessonId": "MXSKG-U03-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "kg2-plant-01-en",
@@ -2507,9 +2533,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/56a04c3e29af152501b1ac2165cfba735006777059ba117e62806b3925056298.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7980cdfedecd9045955a8fe46a6bdd225401823afdb818414356567855bae99a.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "hop-skip-jump-senior-kg",
+      "unitId": "HSJ-KG2-U02",
+      "lessonId": "HSJ-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "kg2-count-02-en",
@@ -2550,9 +2578,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/07e18065f40ce6307d2c89155c470f1a02b4840ec92ba4260839df0a61ddf458.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dc79f68bf1a51669b4ce8a50a161d317d03f266989708c2f77f1be579bd2dacd.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U01",
+      "lessonId": "MXSKG-U01-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "kg2-shape-02-en",
@@ -2593,9 +2623,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5bf1813292d01f16ae0170420f854dc9ed92ed2f659396234b6d3f8759c48906.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0dedcfd1cb6926d2574938c87cd50ecfff3313dd844202c4a035b88c927c7443.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U03",
+      "lessonId": "MXSKG-U03-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "kg2-plant-02-en",
@@ -2636,9 +2668,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/3b26527da20cb877d23f14d47cf8453ea6839bda5eb1e6822c6dd05fcc9750f5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e6514aad2d31a5546b8c0fbd88f2f5f33e25acee8a8acd908fe822691f1cd4b4.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "kg2-sound-02-en",
@@ -2679,9 +2713,11 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/c08ee7c276ef85919d41349204cb5626d637db698ef129c4c7eab206a895ea8c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/28cca8f6ea2eff8cfa6bc6ea655aa4580cc9b477d237b390d2b6aa83a7ecead4.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "hop-skip-jump-senior-kg",
+      "unitId": "HSJ-KG2-U02",
+      "lessonId": "HSJ-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-english-001",
@@ -5911,7 +5947,7 @@
     {
       "id": "new-ali-science-001",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-plants-growth",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -5947,14 +5983,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/2ea107abe25af35ee11e344b842d77574c3b52125d8b5356a8920ff189286cb3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/51d68cbed9381521180e74967ebd5a45dd593884cd4931789d5ff094bbb7d5dd.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-002",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-plants-growth",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -5990,14 +6031,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5d4a20931634e8f49771c77c95a8a5be402af3f6e596c350ef757e82d193febb.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0dbbc0bb71aaeb4a75b55bc92733d330d4e5ffa93e8fab5f2607f183e989e8c2.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-003",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-plants-growth",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6033,14 +6079,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/1da1acc3b5dbc2adcdcea64897cb8c08e2608b531d5efae48fd3ace8b2d5223a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/b54286628686e70efff46f58c02951cf9a43b0a9d921a6c3004d95390aee2985.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-004",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-animals-habitats",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6076,14 +6127,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/05a9f4184f6f5473fe4345944be1bc718353714de7f3d7df098590f1ae378b0c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/67973eac04c516679a78d6e4a1400d8a7c0cbf25c6672f64bc3f99a5fc0fc742.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-005",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-animals-habitats",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6119,14 +6175,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/45fa66d7c2c01607137992b9d751d41dbb3907c2913736b71698f33cf3f52c28.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/cef6fa4f8143bcd83079b6eeb62258095e5aa032507b617745e8cac695607546.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-006",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-animals-habitats",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6162,14 +6223,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/cb3eb3e17806b31c13b34c089e20f20ad9b504b90ff35eeadb3b7a2e3b6ce26a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/467d9e54ffe23b3158791304748f0ae553f39690ded12ff885a617034ec3643d.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-007",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6205,14 +6271,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/141228430a33349c6994f14315ad15b01156d0c7ad753dd716b74cd2a19d2bc2.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/aaebde8b6d181a5ec0b503b33de4cb94ed972acfef444026d6f597374254e10c.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-008",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6248,14 +6319,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/71854aea943b08429b915a5dd48a28da10ebe40f5116c9f04587c1d21230ee56.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7f1397f42cd4db235b4fd14de61a47fd478bf4df6fdef8b52c1c95c479fd0098.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-009",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6291,14 +6367,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/763621d1ffb8b7dafda6180aef52746d72af55b61cb4aad209e1f3082fa487e8.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/1746eda5b116a6a275448330511c7e2e02d56fc82ffa4aa23e693824c7c5dd58.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-010",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6334,14 +6415,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/a394789eb3b6643bda72357301d1c0d2b71f04a2adb88be5c79da932fa40087a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/742b84374088e2744258be6db79f15719bcba739c4c8055e3cfec9a0c3d4de6e.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-011",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-weather-daylight",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6377,14 +6463,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/50037164cdf0e874d923304cd38389c545a08225d8da6a66ebb464bf20cb81f9.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/97aed300c840afd30644367618a9b6a0a0659e09e688ab164983a79db61f309a.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-012",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-weather-daylight",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6420,14 +6511,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/d3cc4ebe91c941f7aa4b6553c9d4c15a56837560f195a43362e0263ecb76dd13.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0d35269c81c1d6dc0362f6b1d091457bb790019adea44c45e709bba82df0f0d9.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-013",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-weather-daylight",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6463,14 +6559,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/0f87f5ab8b193db2b7362b154f5eee55fed041cbdfea3bf3e02e3cf0b2a3e46d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ed29869621cbdc6b412496240625c6968e5b7a604d13e293cb0e85c3f2cda57a.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-014",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-weather-daylight",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6506,14 +6607,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/0ae6f227e3ee5003d41950e0ff7ee2c450f9cce9f417fd7c27608539c42a4422.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8a9568cad16285e854d1be7440335fe8dbf3652ac6d3e3a1a8b3269de5d22c45.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-015",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-weather-daylight",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6549,14 +6655,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/3efc0cbf2af81b0bf3b0f80c82381de9afb8d2a6e8817336ca5c8f461810d4b9.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6263bda584ebf4cebba125e92f8fc882aaedbbe008706f69f88280b623033e17.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L01",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-016",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6592,14 +6703,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/05246a54967644890df4150b5c517bbafbe95bce177f21455463584ea34363c5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c5def89ae74d374ab499b1db6d6c95e9267a055b05c69ef23ccd6acf9e28f6d7.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-017",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6635,14 +6751,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b12f679ad450c972be23e4a537f148d52ff392c430aff8c92e57389cf647d98c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dff2399e6229ced0d7ad37c8c835d769f8cc5f02924feef46e1de32ed856f89b.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-018",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6678,14 +6799,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/8dc4e9299e55777f72860874f741bd15157dd83e829ff7941f94ba4faa2ed0ac.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c5ab98b0818bd833deea68f28f53966110722b0fb48b410d6d46e3eeed41a120.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-019",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6721,14 +6847,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/0845f4b376e6b9834e0f877effea5eeb56ce24110991f125080f37db21c3b623.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c5eabe92d6c23f15966dc04d9349139aa1ccad289438edc28ccc9e7f188386b5.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-020",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-animals-habitats",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6764,14 +6895,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/77322fe8f1915259d5b152c403e93b2dcc17070cdfb59b4ea530251b3ad859a4.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/939cb5fda2486b2c1f50950ead62e6e55e9a4faa09f469d2d4659880079539ce.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-021",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-animals-habitats",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6807,14 +6943,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/36652d3b2ed5ec3279753c96f9883df456a24e381bb9c716e168fba876749329.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f09ce7fd99853bd7ddf2be4dfdb0d1282e0013547753773ba43af8ef42fa9271.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-022",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6850,14 +6991,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7b0ad4320d95672d0b0439dc5c5f11799589754e4d8131f3f47c07e312ed2a89.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/eb7c352c24e9159669f467477e81d0caa45674f1c5dcf82bcf32d3a664af4c99.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-023",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-senses-health",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6893,14 +7039,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/7da70c11812b2704889d3a864d1db44a1249b29e48e9de26fd95a4d531198d68.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/2e2ffdbd1769e8d899107c10e55efe896d559fa9ae9f5ac30fc9463eb89acb8c.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L03",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-024",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6936,14 +7087,19 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/b59edf485d93a7416951d5a7936ba2c879095062c148add8fd1b6c4a64b95b1b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6cba87037a752abdfa3b5e5f34bd2f460f2c58c17622de02ddda6bf52fcc615f.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "new-ali-science-025",
       "profile": "ali",
-      "skillId": "aas2-ali-my-world-discovery",
+      "skillId": "aas2-ali-mw-materials-everyday-science",
       "skillTitle": "My World Discovery",
       "domain": "Science",
       "outcome": "Identifies age-appropriate facts about familiar living things and the surrounding world.",
@@ -6979,9 +7135,14 @@
       },
       "feedbackCorrectAudioAssetPath": "speech/5b5972a4214e816b9954c733c1048ce2c138f353c03b18f9550450300163476c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8de4828d64b9ad9029dd99d265763765208f33a4a84179a1df95fad5f62477ba.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "bookId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U02",
+      "lessonId": "MWD-KG2-U02-L02",
+      "reviewStatus": "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE",
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "sourceTitle": "AAS2 My World Discovery — KG2 Companion Path",
+      "sourceType": "AAS2_ORIGINAL_COMPANION",
+      "runtimeEligible": true
     },
     {
       "id": "aas2-kg2-listening-comprehension-01",
@@ -8184,8 +8345,14 @@
       "feedbackCorrectAudioAssetPath": "speech/f53583f10b259d6d57db64a4584880b6521c950ba09ae8a6a7972c591e2decb6.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a42fdd417b2348eeb266edf9b43872010c94e8eac9ec77a5a16e69d71354791d.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L01",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-add-01-en",
@@ -8227,8 +8394,14 @@
       "feedbackCorrectAudioAssetPath": "speech/e6e5c9d2e7eb66348e265bfe5dedecea02c78105ed77262bf21a2b08664d9839.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e582a4ad7680d603f00c2ee740c00e01c6ea9d70253af198bc10c4de595a725d.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-measure-01-en",
@@ -8270,13 +8443,19 @@
       "feedbackCorrectAudioAssetPath": "speech/2358c4a851f7d1357377c5485542db17ef77e04e25439dc072712144cdecb120.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0d8680569ac7387ca924c9aa269dcd3ced1be0dc226903d0ac1ced42d6b73cb9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-habitat-01-en",
       "profile": "aboudy",
-      "skillId": "plant-habitats",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Plant Habitats",
       "domain": "Science",
       "outcome": "Identifies a suitable habitat for an animal and connects living things to their environments.",
@@ -8313,8 +8492,14 @@
       "feedbackCorrectAudioAssetPath": "speech/67659c38b726d55f7cdf07a5b86f530a286fa692c56c480e69e1f90075e62786.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dd0bbc63c3bdcc358716def57a147c683e9c80ea7ce1695eb90eaa1df2105ca6.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeEligible": true
     },
     {
       "id": "g2-vocab-01-en",
@@ -8356,8 +8541,14 @@
       "feedbackCorrectAudioAssetPath": "speech/f693758a48320db81f39dc1437caf407aedb8a86ed6662cb8253261dbd11a8bf.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ad339eff2ab506d7f4aaf30df1e9104e3c5d9a94ec81279b123d6196312d4ba2.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-sentence-01-en",
@@ -8399,8 +8590,14 @@
       "feedbackCorrectAudioAssetPath": "speech/b88636df86b42a19fd16459cc4f8e1ff5bfec35c3bbaf5e32c2d8724413da76a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/06c1c13611bcaaab6e6cecfdfdc66679653606418962f6250d8cbf0af912986d.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-place-02-en",
@@ -8442,8 +8639,14 @@
       "feedbackCorrectAudioAssetPath": "speech/cf783f2de1df2402b72178284aab6dc9ff2c3c6316b6062d02ecd8df0ba1cf1f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5e250cc3d0714670486611163615710dd6f497a3ea4f9b278775d3abfff49b0c.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L01",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-add-02-en",
@@ -8485,8 +8688,14 @@
       "feedbackCorrectAudioAssetPath": "speech/fea4ba8369cff730c96c35d564ca36692a32197ddeec1abe72a89a820397b989.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ef2fbefb8be7d96b5728d5ccdf1d158548c3fcad053743837d61ccb90569d09c.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-measure-02-en",
@@ -8528,13 +8737,19 @@
       "feedbackCorrectAudioAssetPath": "speech/9e910def08539e44bdf2e8aa146a6e9d1957f44452d00b70a3ec320685db6b38.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8f90fcd80133bb0a42037e4db3af0b0d4d86b53054fd57c65604aa13985ade20.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-habitat-02-en",
       "profile": "aboudy",
-      "skillId": "plant-habitats",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Plant Habitats",
       "domain": "Science",
       "outcome": "Identifies a suitable habitat for an animal and connects living things to their environments.",
@@ -8571,8 +8786,14 @@
       "feedbackCorrectAudioAssetPath": "speech/1aa8ae7f6080566f7ca3fcb6c0aa7a2abefcb7eb89b26627d7fe4ba692e0b4cc.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/fd3857053ba850d0f3c492e256a6063c18297f485d2143eff0592963b0eac72b.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
+      "runtimeEligible": true
     },
     {
       "id": "g2-vocab-02-en",
@@ -8614,8 +8835,14 @@
       "feedbackCorrectAudioAssetPath": "speech/8b0cfd0690b0a5e35b53d11e6ca27483b929133d76862e3024c273f46fd2fff9.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7fb8b141f60143c838e56c09cad4d58fa52b5bfba596711986c11e3c0dc2b9cf.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "g2-sentence-02-en",
@@ -8657,8 +8884,14 @@
       "feedbackCorrectAudioAssetPath": "speech/e7c3da9ab01b3d9be57c18707c15ce144a1d22c78b20ea474b9fbc315acbb0a4.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/363f48c420ff241d9255d484a488021a8f8f2cd7fb653937575cf68d874edab1.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON",
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "sci-g2-u01-l1-q01-en",
@@ -10076,10 +10309,14 @@
       "feedbackCorrectAudioAssetPath": "speech/bb9d363731beaf859da71c7b5116f7c0e7ea81fa6a00c6750a445b946cee5bed.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e2795abf68b42a38456c1069b0841afce0c027dd1d80a5dcaf3ce16e6af737db.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-002",
@@ -10121,10 +10358,14 @@
       "feedbackCorrectAudioAssetPath": "speech/792c960114100d7d5e211f0f9b37bfc82253bb09fd0322bbd59e7c27bef64911.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7d2b9af85ab62be0a2c49f358e946595bd745756184a28e5f7f5e3dbb181e3ea.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-003",
@@ -10166,10 +10407,14 @@
       "feedbackCorrectAudioAssetPath": "speech/e47c69a54946c89740bf09c7f53d1cda3f9d632ce02adf18de321e679d0c8bb2.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/fc2198e5afb8c6141ee6fba0e7b3110230a87bc7ccbb069d6716c26816254bf5.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-004",
@@ -10211,10 +10456,14 @@
       "feedbackCorrectAudioAssetPath": "speech/ac75e3a34eceb588c07b001658113143c00bd6d6a207cea6041bbab6fef93b40.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e18c4252ac6840ee3f512f0effa38dcc9a366cee2464bb083e41c46e669054fd.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-005",
@@ -10256,10 +10505,14 @@
       "feedbackCorrectAudioAssetPath": "speech/a4e888aa4aeec26e7e472ab2286caf1e6deb4cd9099e3383dda3ac39d239d91a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/b0ac0c8d53ced3faab8d5adb4d38b1f79caa22da35972c0637c1e0a7fcffc456.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-006",
@@ -10301,10 +10554,14 @@
       "feedbackCorrectAudioAssetPath": "speech/f83393b9232300fb481072eeafdf0c570585eb091895de2db5d360e8b9114e1b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8d361deef531d867f4250f6ae9d99803dd11a822bfc66f62ea7c94e4bdcb2b9c.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-007",
@@ -10346,10 +10603,14 @@
       "feedbackCorrectAudioAssetPath": "speech/4756b6f5ad65713693ddcda71415bb5f8c39ccdb71529c42bd9865e4568e86f6.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/59570c645f9ca49bbe712799d6070693e882f84a92060af43df52c9ed56132c3.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-008",
@@ -10391,10 +10652,14 @@
       "feedbackCorrectAudioAssetPath": "speech/c8974109b086511b36e98902cf76c37cc82af9a382fd78a16ee7fabd747a1054.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/25fb85a1d342eff192f68add84aea3d4390699529e2b65d4853310647527cc0d.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-009",
@@ -10436,10 +10701,14 @@
       "feedbackCorrectAudioAssetPath": "speech/f4f7eeb47d28a9c569e695bc80897e4d1cf8cec1c0109023f99b6224929645f2.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/fd6a2a0b8de9ebb00905924ca8235f600136825fdf02cc562f3ff75606234f75.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-010",
@@ -10481,10 +10750,14 @@
       "feedbackCorrectAudioAssetPath": "speech/55857689a3d068200c3e37fad097997601b724977c82a7fde416b1ff3cf8dc62.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f61fae6f5c4560e4603f9da4bdd86d3d05b67ace6c605e144156b541d4901ce4.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-011",
@@ -10526,10 +10799,14 @@
       "feedbackCorrectAudioAssetPath": "speech/437c02697e40609449ed2735995130d1251af700dec5e0d59cc1cf0bfb71184e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/54ad89b5158421296ee5dc9abdf88974b7836dbadc1cba8ff34143baf287534c.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-012",
@@ -10571,10 +10848,14 @@
       "feedbackCorrectAudioAssetPath": "speech/35886381542bf62cdb076c78a7a694abcbebe27a3dd06803dbdd5fb1913f710c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/146dbb4f0623612c7f4c43e1008e8f29b61bc79ac418474c90d6d596c875c1e9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-013",
@@ -10616,10 +10897,14 @@
       "feedbackCorrectAudioAssetPath": "speech/47b7d195d9d68fe7621d5d5451ec04d0523b4ec4d049ec60e2f4cdefbd52e580.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/3b890b6a26a43d0fac151065ea072c3bc9c2b0d4f507602463946b57b5157d46.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-014",
@@ -10661,10 +10946,14 @@
       "feedbackCorrectAudioAssetPath": "speech/682b2e2535ba66628989d57990cc3fade0f70523bef71080f474717b5c4139a3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/eca3c59c0e263b1d55e62f57ec2cd8be35f5dcabebacf96963f2e37070a6def9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-015",
@@ -10706,10 +10995,14 @@
       "feedbackCorrectAudioAssetPath": "speech/62f5e031526c99ddaf9c9996dedb8628b95ee22c1d2ee6b8f3b0e9dd53d17927.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6689bcb2879686a4e57dabe371c164e1338ab2c59915d8022ec213f926e2b3b0.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-016",
@@ -10751,10 +11044,14 @@
       "feedbackCorrectAudioAssetPath": "speech/d9a10ebf883ded9ecd0377b426a9bfac2c1fbfcbbbc805db3f5d3c374ebd1844.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9a061c4c98d9be210d4c18acbd061330ce446ee14620a12cc29f4f8dba21b741.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-017",
@@ -10796,10 +11093,14 @@
       "feedbackCorrectAudioAssetPath": "speech/d04b2aaa69054307192e20508c2adfb2c9f63528479f24351babe7da415e7621.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e2e00be58c856331371a8fb3b16f1b56ee2cc07a29f8a909cdbd1c3fc17bca43.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-018",
@@ -10841,10 +11142,14 @@
       "feedbackCorrectAudioAssetPath": "speech/03f395ae499f2ba6af877c50dc11a02a30eb6af1d45bad9c10425c132ff51299.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/af18225bdaec72ffb8b268dac7cfcdeda681531a5e095cb6d47e91aec14c8f65.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-019",
@@ -10886,10 +11191,14 @@
       "feedbackCorrectAudioAssetPath": "speech/5426d25d56ca971da7cb02f986ec8b565d9f646e12b385b00f12fdfd7342ef0e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5720e0894d9ff2d5ee04d245e31ec5c62f9f987b6e122dd60d9fc85dfeba9a71.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-020",
@@ -10931,10 +11240,14 @@
       "feedbackCorrectAudioAssetPath": "speech/5246fb4040e403fd9b0170aec43a18802f4e17fa1bc2773b21b96dd8df8af9fb.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a1dfbaba6053485a5a6d0b9e2af102f7a640e7d24a60d27169ffd4b033633e06.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-021",
@@ -10976,10 +11289,14 @@
       "feedbackCorrectAudioAssetPath": "speech/ed2fdadf2d25f7bcc41bb9e418a039c9d51a2d3ac3ab69e6c60ef05a67084602.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/c52b2363478cf5568d19e3d40d175c6171f9e9993e12fbdf38b08dbe2f2e0a01.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-022",
@@ -11021,10 +11338,14 @@
       "feedbackCorrectAudioAssetPath": "speech/b8af27445145e18c7e075262b67ef3dcf6bb904e9e6c07648974c3955dcdf75b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4df1fb5c973e8da0694f27b48e9f13846dee3a63b28842e15a8f5325fb9bea83.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-023",
@@ -11066,10 +11387,14 @@
       "feedbackCorrectAudioAssetPath": "speech/216f2e7a9a9d0360da6b04b6bff9656b5b99f0b04d9d9bba6ee7ba4f5bd0d5fa.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/81eda353034821910d708f0ec1f0e52743fb9458de7f410e23b9b86ef746a9c9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-024",
@@ -11111,10 +11436,14 @@
       "feedbackCorrectAudioAssetPath": "speech/96dc0528ecbd490d2142132d785354d31a8200e79017d67d170a8c413e284f80.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7e5936392be539f78635cbcb4899aaced2ee04b98fbd7e980a8d6c065218f9fc.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-025",
@@ -11156,10 +11485,14 @@
       "feedbackCorrectAudioAssetPath": "speech/13d5dcbfbb396add4f573aa1e3944b9ede0e2720a09cfdf70a61a48c9d175de7.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/819e1144457c9893a04082b6f1b850ed02fb795a0a3cdb54e9d86b4a5ee666cd.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-026",
@@ -11201,10 +11534,14 @@
       "feedbackCorrectAudioAssetPath": "speech/3f55257bc2bd087d4b3d461e51e4bd3556fb79d0a085496922b3d266b8b5a146.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/fcc631cda5affb4fb1a034d2412e4bf10145b30a9420295388e3c908c248ebb9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-027",
@@ -11246,10 +11583,14 @@
       "feedbackCorrectAudioAssetPath": "speech/c27bf1ffc31324bfab00b9e0df04838d1e22662d6a436839fc33bc5ac12d21af.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f9503ce00c5c7de3f6cb67d36f8a7868221a0fb53efec70eb7b09b3b1f34f0f8.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-028",
@@ -11291,10 +11632,14 @@
       "feedbackCorrectAudioAssetPath": "speech/0c654bde24a670dd2702d32789ba3d3827a0a916105ddc6b53b841a26fd58954.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/cec3c9b398cc3e601ee5232a232347a15efc7c955b23892fe5041f3f1e614e48.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-029",
@@ -11336,10 +11681,14 @@
       "feedbackCorrectAudioAssetPath": "speech/d5ff8c562469b8feb0aeedc9737d63d22366ef32e4c6b4d707b6a30849d03bf8.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/931d48374b4059349683cf27cd463672856be03906d9e3ae94785bbcf6456513.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-030",
@@ -11381,10 +11730,14 @@
       "feedbackCorrectAudioAssetPath": "speech/0493e3f4714fa84d0fb231c4b66229ac51ad61307f93c3f858d95cfcbd4d16c9.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0064fb6321cc76f7802b9890acb6dc03a4f02b3ae8ee0f0d5f68edc2d84c72c1.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-032",
@@ -11426,10 +11779,14 @@
       "feedbackCorrectAudioAssetPath": "speech/27146490af661119ef0f0f45ccf8ff0a37a6c54993542cd238887a52fcaafd1f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e6d5dc656acb13ef119beeea3c3e68f6b1f762c873eab2c255a078ca83018a04.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-034",
@@ -11471,10 +11828,14 @@
       "feedbackCorrectAudioAssetPath": "speech/0e40fbaf42bb17d59ea5054b7abc97c5b605dd1cd2dfe3a2c463455fe495dc5a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/1d502fa3fde06cdd5555a8f2c626b157730886672bd92316da1fb2680588e461.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-english-035",
@@ -11516,10 +11877,14 @@
       "feedbackCorrectAudioAssetPath": "speech/6013abc3c021d30b55133a5ffd540b06d36bc8bc31a832f3b5d92269aceab135.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6597009b6faec211c509ca612bc2232f91ebf8a3391f50454a47064c9f6267bb.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "sourceTitle": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-011",
@@ -11561,10 +11926,14 @@
       "feedbackCorrectAudioAssetPath": "speech/48d8b3bdef56d2b4c41ebafc3b3cc4e6670a2a9ff853d4f684b81f25fa2a6ba3.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/db09ed8cb4bb69135e714d08167d6e08d45c2c47439f6f2e56ef7dd39b2297fb.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-012",
@@ -11606,10 +11975,14 @@
       "feedbackCorrectAudioAssetPath": "speech/ee2b3bfd58153ccec17b39c9de1a988d6b894920c45045ec8a3b3f67087fa163.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6caa2a7606ad5ba33f6e645d521794aa33173e2aff1e667dab82b40439eb53a7.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-013",
@@ -11651,10 +12024,14 @@
       "feedbackCorrectAudioAssetPath": "speech/ddad68bca1fbf29fd82088ffa1ca99802c07e91eb268e0c0d40cd6fdce62bb05.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/86ccd913e6864c981976c0a416fa252992f2ca8e5f70602ac0c753f5d72e6f48.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-014",
@@ -11696,10 +12073,14 @@
       "feedbackCorrectAudioAssetPath": "speech/9a45e8363c5be44b7b8b58bc3ab48616d5ca7b5c8de2dd14d3f2de546d2495d7.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5f236a7708f049b056065c5cdedc08493b1dc24e5a45174d89f04eb671c76ef1.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-015",
@@ -11741,10 +12122,14 @@
       "feedbackCorrectAudioAssetPath": "speech/f817552d91e804f59eef07c0e5ae111fb5656c1947e9c18361b362128efc1e63.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7d7968795203eac6f38648249cb7bafc6c64e8249fabfef32e78f4754e98b632.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-016",
@@ -11786,10 +12171,14 @@
       "feedbackCorrectAudioAssetPath": "speech/9276e5362b68088ea50fc271ce18dcf4c9b3464ec854cb26c580675b91d768c8.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ef03e44d35932aeff865f4d9c065768f8f47c36921451cd27225a304cb21a415.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-017",
@@ -11831,10 +12220,14 @@
       "feedbackCorrectAudioAssetPath": "speech/65109e3d3a0175a6208b17cc5346c85da6685f4de9f32008af19a6f460b237af.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/28b51689578020b0000e4d4deeb9a5b3d3dcd7c596f9060bcac3992d64f00683.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-018",
@@ -11876,10 +12269,14 @@
       "feedbackCorrectAudioAssetPath": "speech/df27ac88fb4a732181183f5e406ae107af87d44d466f3207b56a752f14161609.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a5a853bd4c91e735530cdcfcb8c9472f2189baddd5d570430d3432f95a3a6469.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-019",
@@ -11921,10 +12318,14 @@
       "feedbackCorrectAudioAssetPath": "speech/930a98b4bf353e38c4dda7ae67be0094bb0b2f11233c78bad7def8dbdbdd9b85.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e976ec605c8ab8ae8b758133191df1e7f65262827a66071e09290e2d0c173d7e.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-020",
@@ -11966,10 +12367,14 @@
       "feedbackCorrectAudioAssetPath": "speech/b24d60e1ec2e6f67686e6e7937662311c011a53b5edb0a37f6c38f164d194fbb.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/4aba8107f5c30c4c142478592f71756ee6e038d7c2a33a8ca63613a2c941d282.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-021",
@@ -12011,10 +12416,14 @@
       "feedbackCorrectAudioAssetPath": "speech/fdf8f1204fcdf22122bb571c862037b8c7f148cf78b406af0d5974b55a10ea89.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/6edebcd975551768aef335e56e75b1ca4043fd3ca718e7ac62127826dae9b111.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-022",
@@ -12056,10 +12465,14 @@
       "feedbackCorrectAudioAssetPath": "speech/8b1e464d162005a4e2ea10fc484454f4a35acbdda14d03acc83100b7ef7a8b2a.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9a12f2494215f2c52334521e11a6ba1eb89cb920a7bb1d164e4bab4e862a9463.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-023",
@@ -12101,10 +12514,14 @@
       "feedbackCorrectAudioAssetPath": "speech/201a2a78f099db33fdafb36dca5e2f9945b2ea6c99341ef8503765b85a20f168.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a5aabbdd7cb0929f51f8d45a8b8f1090f64ede2e51c9fe801e68da52dedd34bc.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-024",
@@ -12146,10 +12563,14 @@
       "feedbackCorrectAudioAssetPath": "speech/7349f85745eb664bd2dc7e4fe18ab8508cf91afe2aca235077926aabb87aac5f.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ce4e39173fecae91b76c129d3d4520dba6d833037545eea61966e74d06df9628.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-025",
@@ -12191,10 +12612,14 @@
       "feedbackCorrectAudioAssetPath": "speech/10ea4d636529e74dba60d35f3c3b07873a91dbdecb44ee47b01cac66d6f68a93.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/163339046a4a4f9bb2cc6961938552e1d663d5f1d4dc69a27b6091829d2c37e3.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-026",
@@ -12236,10 +12661,14 @@
       "feedbackCorrectAudioAssetPath": "speech/e9f231547a7df573cfc298acfb88d6998666aec474dcb755e334406e3ad81baa.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d190f02fe8f8a6de367e24ef1045a10008f7233f8c1940213f92e8c096489475.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-027",
@@ -12281,10 +12710,14 @@
       "feedbackCorrectAudioAssetPath": "speech/08d8892bdf2fda2fa41d2ee79b7de16c814d9eec3f0623c1ecbfb8cb72751c86.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/45b827c931714e467e0bd41f835a3a4ebd85daf9a1f08caaf350b47cf682295a.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-028",
@@ -12326,10 +12759,14 @@
       "feedbackCorrectAudioAssetPath": "speech/1e15ddf6f5dabac9ea68fbddaea8cf3d55a7c078e5a42050f55e47045c611d4b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/648e6f6723540b947a203370e99dfeffbb17d868bcbd9feda51519d5c5ff0580.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L03",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-029",
@@ -12371,10 +12808,14 @@
       "feedbackCorrectAudioAssetPath": "speech/9a4ce14533e6009692f303344de1ea7798ad6e9a78df0393edac93840ef63dba.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ee75efa9356b406cb44e50476b81f553ae60062b1d4b9eaf6c2476010e293c2b.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-030",
@@ -12416,10 +12857,14 @@
       "feedbackCorrectAudioAssetPath": "speech/001896497650d7a783d7e8d2f73464ea59f788dd68429358ace30b4470e4cb26.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/3e8f5ed97314e88bba83c6c920209187bc424df213088a26b1ea8ac38230516e.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-031",
@@ -12461,10 +12906,14 @@
       "feedbackCorrectAudioAssetPath": "speech/29bc99718dbcdb56c88a8a573bebd35dbe1247a9ad51c659209126168e2ec591.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/73a269c7d787c9e6d4d3a15242b211f1a9e01a436b37c08085351aab97a585b5.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-032",
@@ -12506,10 +12955,14 @@
       "feedbackCorrectAudioAssetPath": "speech/d9a8de5b8572dd4b056fcd88e52016ece5beb4d23356375bd792f77b040fb713.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/324b241231c1fc203447d7edf21a858c6f2c32793c5921ec0504dc0c46d1b41d.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-033",
@@ -12551,10 +13004,14 @@
       "feedbackCorrectAudioAssetPath": "speech/0559db94f17095176be76633b75eacccad2715c1700905fa2ec47069813ce5ff.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/7804047392665a0451764afed44be60c33301b999e9a9c41f6ae12ead9bab524.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-034",
@@ -12596,10 +13053,14 @@
       "feedbackCorrectAudioAssetPath": "speech/9e87a2fc19c8007746e7c2f93df60dcc0ca9a07421edbf0a02fcadef72c45fe1.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/1f5492f29456a0b9eca97489efa1fdab3ec9d1352eed24bbf52903a2fc07b00b.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-035",
@@ -12641,10 +13102,14 @@
       "feedbackCorrectAudioAssetPath": "speech/91285a043408773701f212ed2026130f132e9af7885a6e9250efd9278596685b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d4d264fc5de72d1911890c9904d10eeb1169c644fb5d112d39a931c5c6f63c73.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-036",
@@ -12686,10 +13151,14 @@
       "feedbackCorrectAudioAssetPath": "speech/8a267c858029e14c4920404ffc5fcad117fd44f4f5fd80eb9f097e08282e52c0.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/dc48a014069aea0a84c590cc2af28e99c5e6ceb6ce229f8d310e2466f22cefc7.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-037",
@@ -12731,10 +13200,14 @@
       "feedbackCorrectAudioAssetPath": "speech/a4e12ad895155227a74e36c0a1b619113b6d7ab4a56adea6467095aa5387fa4e.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/762bb737cd651bd33a0e6a5a334358ef18a7ad7923cfd7fbcc71b1720e5222dc.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-038",
@@ -12776,10 +13249,14 @@
       "feedbackCorrectAudioAssetPath": "speech/db4f47fd84a8ab7e0d2abc7831661640e3b3d36d4ebedeefffa400c503bfe735.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/2e45f1bdd0941daa232e95e32875c930352cefb48b4e0c5e20367f50531ef3cc.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-039",
@@ -12821,10 +13298,14 @@
       "feedbackCorrectAudioAssetPath": "speech/6a0f7b2c964db5cc50c6172a47e14e72c92707440ebc5a7556309c7e0b2ce706.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/cf0e99db8133010a543acaf377eb3c5e21ddcee3b085caf861f6820fdfe008ab.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-maths-040",
@@ -12866,10 +13347,14 @@
       "feedbackCorrectAudioAssetPath": "speech/dff88c94b11523a40d0467c432a3025374564417183f3a9de7320656a6509be9.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/1eb8fda2e85d1e20cacb3e50dc3d14f250ce06e1c1d4c10aea08d9cda420d37e.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null,
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L05",
       "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
-      "runtimeEligible": true
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "sourceTitle": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "AAS2_ORIGINAL_SUPPLEMENTARY_NOT_MACMILLAN_LESSON"
     },
     {
       "id": "new-aboudy-science-001",
@@ -24374,7 +24859,7 @@
           "title": "Water and Environmental Care"
         }
       ],
-      "runtimeMappedActivityCount": 24,
+      "runtimeMappedActivityCount": 26,
       "scopeNote": "Original supplementary science enrichment; not represented as Macmillan textbook content.",
       "activityIds": [
         "new-aboudy-science-001",
@@ -24400,8 +24885,262 @@
         "new-aboudy-science-022",
         "new-aboudy-science-023",
         "new-aboudy-science-024",
-        "new-aboudy-science-025"
+        "new-aboudy-science-025",
+        "g2-habitat-01-en",
+        "g2-habitat-02-en"
+      ]
+    },
+    {
+      "sourceId": "aas2-english-enrichment-grade2",
+      "title": "AAS2 English Enrichment and Reading Practice — Grade 2",
+      "learner": "aboudy",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "unitId": "AAS2-EN-G2-X01",
+      "runtimeMappedActivityCount": 37,
+      "activityIds": [
+        "new-aboudy-english-001",
+        "new-aboudy-english-003",
+        "new-aboudy-english-004",
+        "new-aboudy-english-007",
+        "new-aboudy-english-009",
+        "new-aboudy-english-013",
+        "new-aboudy-english-014",
+        "new-aboudy-english-015",
+        "new-aboudy-english-016",
+        "new-aboudy-english-018",
+        "new-aboudy-english-022",
+        "new-aboudy-english-023",
+        "new-aboudy-english-025",
+        "new-aboudy-english-026",
+        "new-aboudy-english-030",
+        "g2-sentence-01-en",
+        "g2-sentence-02-en",
+        "new-aboudy-english-002",
+        "new-aboudy-english-005",
+        "new-aboudy-english-006",
+        "new-aboudy-english-008",
+        "new-aboudy-english-010",
+        "new-aboudy-english-011",
+        "new-aboudy-english-012",
+        "new-aboudy-english-017",
+        "new-aboudy-english-020",
+        "new-aboudy-english-021",
+        "new-aboudy-english-024",
+        "new-aboudy-english-027",
+        "new-aboudy-english-028",
+        "new-aboudy-english-029",
+        "g2-vocab-01-en",
+        "g2-vocab-02-en",
+        "new-aboudy-english-019",
+        "new-aboudy-english-032",
+        "new-aboudy-english-034",
+        "new-aboudy-english-035"
+      ],
+      "lessons": [
+        {
+          "lessonId": "AAS2-EN-G2-X01-L01",
+          "title": "Grammar and Sentence Building",
+          "skillIds": [
+            "aas2-aboudy-grammar-and-word-study",
+            "english-sentence-order"
+          ],
+          "activityIds": [
+            "new-aboudy-english-001",
+            "new-aboudy-english-003",
+            "new-aboudy-english-004",
+            "new-aboudy-english-007",
+            "new-aboudy-english-009",
+            "new-aboudy-english-013",
+            "new-aboudy-english-014",
+            "new-aboudy-english-015",
+            "new-aboudy-english-016",
+            "new-aboudy-english-018",
+            "new-aboudy-english-022",
+            "new-aboudy-english-023",
+            "new-aboudy-english-025",
+            "new-aboudy-english-026",
+            "new-aboudy-english-030",
+            "g2-sentence-01-en",
+            "g2-sentence-02-en"
+          ]
+        },
+        {
+          "lessonId": "AAS2-EN-G2-X01-L02",
+          "title": "Vocabulary and Phonics",
+          "skillIds": [
+            "aas2-aboudy-grammar-and-word-study",
+            "english-context-vocabulary"
+          ],
+          "activityIds": [
+            "new-aboudy-english-002",
+            "new-aboudy-english-005",
+            "new-aboudy-english-006",
+            "new-aboudy-english-008",
+            "new-aboudy-english-010",
+            "new-aboudy-english-011",
+            "new-aboudy-english-012",
+            "new-aboudy-english-017",
+            "new-aboudy-english-020",
+            "new-aboudy-english-021",
+            "new-aboudy-english-024",
+            "new-aboudy-english-027",
+            "new-aboudy-english-028",
+            "new-aboudy-english-029",
+            "g2-vocab-01-en",
+            "g2-vocab-02-en"
+          ]
+        },
+        {
+          "lessonId": "AAS2-EN-G2-X01-L03",
+          "title": "Reading Comprehension",
+          "skillIds": [
+            "aas2-aboudy-reading-comprehension"
+          ],
+          "activityIds": [
+            "new-aboudy-english-019",
+            "new-aboudy-english-032",
+            "new-aboudy-english-034",
+            "new-aboudy-english-035"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "title": "AAS2 Mathematics Enrichment and Transfer Practice — Grade 2",
+      "learner": "aboudy",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "unitId": "AAS2-MATH-G2-X01",
+      "runtimeMappedActivityCount": 36,
+      "activityIds": [
+        "g2-place-01-en",
+        "g2-place-02-en",
+        "new-aboudy-maths-011",
+        "new-aboudy-maths-012",
+        "new-aboudy-maths-013",
+        "new-aboudy-maths-014",
+        "new-aboudy-maths-015",
+        "new-aboudy-maths-016",
+        "new-aboudy-maths-017",
+        "new-aboudy-maths-018",
+        "new-aboudy-maths-019",
+        "new-aboudy-maths-020",
+        "g2-add-01-en",
+        "g2-add-02-en",
+        "new-aboudy-maths-021",
+        "new-aboudy-maths-022",
+        "new-aboudy-maths-023",
+        "new-aboudy-maths-024",
+        "new-aboudy-maths-025",
+        "new-aboudy-maths-026",
+        "new-aboudy-maths-027",
+        "new-aboudy-maths-028",
+        "new-aboudy-maths-029",
+        "new-aboudy-maths-030",
+        "new-aboudy-maths-031",
+        "new-aboudy-maths-032",
+        "new-aboudy-maths-033",
+        "new-aboudy-maths-034",
+        "g2-measure-01-en",
+        "g2-measure-02-en",
+        "new-aboudy-maths-035",
+        "new-aboudy-maths-036",
+        "new-aboudy-maths-037",
+        "new-aboudy-maths-038",
+        "new-aboudy-maths-039",
+        "new-aboudy-maths-040"
+      ],
+      "lessons": [
+        {
+          "lessonId": "AAS2-MATH-G2-X01-L01",
+          "title": "Place Value",
+          "skillIds": [
+            "place-value-to-1000"
+          ],
+          "activityIds": [
+            "g2-place-01-en",
+            "g2-place-02-en"
+          ]
+        },
+        {
+          "lessonId": "AAS2-MATH-G2-X01-L02",
+          "title": "Addition and Subtraction",
+          "skillIds": [
+            "aas2-aboudy-addition-and-subtraction",
+            "addition-within-100"
+          ],
+          "activityIds": [
+            "new-aboudy-maths-011",
+            "new-aboudy-maths-012",
+            "new-aboudy-maths-013",
+            "new-aboudy-maths-014",
+            "new-aboudy-maths-015",
+            "new-aboudy-maths-016",
+            "new-aboudy-maths-017",
+            "new-aboudy-maths-018",
+            "new-aboudy-maths-019",
+            "new-aboudy-maths-020",
+            "g2-add-01-en",
+            "g2-add-02-en"
+          ]
+        },
+        {
+          "lessonId": "AAS2-MATH-G2-X01-L03",
+          "title": "Multiplication and Equal Groups",
+          "skillIds": [
+            "aas2-aboudy-multiplication"
+          ],
+          "activityIds": [
+            "new-aboudy-maths-021",
+            "new-aboudy-maths-022",
+            "new-aboudy-maths-023",
+            "new-aboudy-maths-024",
+            "new-aboudy-maths-025",
+            "new-aboudy-maths-026",
+            "new-aboudy-maths-027",
+            "new-aboudy-maths-028"
+          ]
+        },
+        {
+          "lessonId": "AAS2-MATH-G2-X01-L04",
+          "title": "Time and Measurement",
+          "skillIds": [
+            "aas2-aboudy-measure-and-apply",
+            "measure-length-centimeters"
+          ],
+          "activityIds": [
+            "new-aboudy-maths-029",
+            "new-aboudy-maths-030",
+            "new-aboudy-maths-031",
+            "new-aboudy-maths-032",
+            "new-aboudy-maths-033",
+            "new-aboudy-maths-034",
+            "g2-measure-01-en",
+            "g2-measure-02-en"
+          ]
+        },
+        {
+          "lessonId": "AAS2-MATH-G2-X01-L05",
+          "title": "Fractions and Measurement",
+          "skillIds": [
+            "aas2-aboudy-fractions-and-measure"
+          ],
+          "activityIds": [
+            "new-aboudy-maths-035",
+            "new-aboudy-maths-036",
+            "new-aboudy-maths-037",
+            "new-aboudy-maths-038",
+            "new-aboudy-maths-039",
+            "new-aboudy-maths-040"
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "reviewStatusSummary": {
+    "activeRuntimeActivities": 482,
+    "pendingRevisionCandidates": 14,
+    "approvedSupplementaryActivities": 99,
+    "mediaReferenceAudit": "All active question image, prompt audio, option audio and feedback audio paths resolve to bundled assets; device playback/render acceptance remains pending."
+  }
 }
