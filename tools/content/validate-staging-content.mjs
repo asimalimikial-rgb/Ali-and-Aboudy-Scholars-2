@@ -136,7 +136,7 @@ for (const record of mxskgExtension.records) {
   assert.equal(Object.keys(runtime.optionAudioAssetPaths || {}).length, 3);
 }
 assert.equal(grade2Pack.version, "0.4.9");
-assert.equal(grade2Pack.activities.length, 354);
+assert.equal(grade2Pack.activities.length, 348);
 assert.equal(grade2Pack.activities.filter(x => x.activityId.startsWith("aas2-xpress2-")).length, 15);
 assert.equal(grade2Pack.activities.filter(x => /^aas2-g2-sci-u0[345]-/.test(x.activityId)).length, 72);
 const mathActivities = grade2Pack.activities.filter(item => item.activityId.startsWith("new-aboudy-maths-"));
@@ -619,7 +619,8 @@ for (const item of scienceEnrichment.items) {
 }
 
 assert.equal(kg2Pack.activities.length, 135);
-assert.ok(kg2Pack.activities.every(activity => activity.language !== "ar"), "KG2 runtime must not expose Arabic questions.");
+assert.ok(kg2Pack.activities.every(activity => activity.language === "en"), "KG2 runtime must remain English-only.");
+assert.ok(grade2Pack.activities.every(activity => activity.language === "en"), "Grade 2 runtime must remain English-only.");
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-english-")).length, 33);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-maths-")).length, 30);
 assert.equal(grade2Pack.activities.filter(activity => activity.activityId.startsWith("new-aboudy-science-")).length, 24);
