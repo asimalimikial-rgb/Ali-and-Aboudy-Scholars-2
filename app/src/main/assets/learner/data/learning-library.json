@@ -10077,7 +10077,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/e2795abf68b42a38456c1069b0841afce0c027dd1d80a5dcaf3ce16e6af737db.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-002",
@@ -10120,7 +10122,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/7d2b9af85ab62be0a2c49f358e946595bd745756184a28e5f7f5e3dbb181e3ea.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-003",
@@ -10163,7 +10167,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/fc2198e5afb8c6141ee6fba0e7b3110230a87bc7ccbb069d6716c26816254bf5.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-004",
@@ -10206,7 +10212,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/e18c4252ac6840ee3f512f0effa38dcc9a366cee2464bb083e41c46e669054fd.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-005",
@@ -10249,7 +10257,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/b0ac0c8d53ced3faab8d5adb4d38b1f79caa22da35972c0637c1e0a7fcffc456.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-006",
@@ -10292,7 +10302,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/8d361deef531d867f4250f6ae9d99803dd11a822bfc66f62ea7c94e4bdcb2b9c.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-007",
@@ -10335,7 +10347,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/59570c645f9ca49bbe712799d6070693e882f84a92060af43df52c9ed56132c3.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-008",
@@ -10378,7 +10392,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/25fb85a1d342eff192f68add84aea3d4390699529e2b65d4853310647527cc0d.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-009",
@@ -10421,7 +10437,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/fd6a2a0b8de9ebb00905924ca8235f600136825fdf02cc562f3ff75606234f75.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-010",
@@ -10464,7 +10482,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/f61fae6f5c4560e4603f9da4bdd86d3d05b67ace6c605e144156b541d4901ce4.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-011",
@@ -10507,7 +10527,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/54ad89b5158421296ee5dc9abdf88974b7836dbadc1cba8ff34143baf287534c.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-012",
@@ -10550,7 +10572,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/146dbb4f0623612c7f4c43e1008e8f29b61bc79ac418474c90d6d596c875c1e9.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-013",
@@ -10593,7 +10617,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/3b890b6a26a43d0fac151065ea072c3bc9c2b0d4f507602463946b57b5157d46.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-014",
@@ -10636,7 +10662,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/eca3c59c0e263b1d55e62f57ec2cd8be35f5dcabebacf96963f2e37070a6def9.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-015",
@@ -10679,7 +10707,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/6689bcb2879686a4e57dabe371c164e1338ab2c59915d8022ec213f926e2b3b0.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-016",
@@ -10722,7 +10752,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/9a061c4c98d9be210d4c18acbd061330ce446ee14620a12cc29f4f8dba21b741.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-017",
@@ -10765,7 +10797,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/e2e00be58c856331371a8fb3b16f1b56ee2cc07a29f8a909cdbd1c3fc17bca43.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-018",
@@ -10808,7 +10842,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/af18225bdaec72ffb8b268dac7cfcdeda681531a5e095cb6d47e91aec14c8f65.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-019",
@@ -10851,7 +10887,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/5720e0894d9ff2d5ee04d245e31ec5c62f9f987b6e122dd60d9fc85dfeba9a71.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-020",
@@ -10894,7 +10932,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/a1dfbaba6053485a5a6d0b9e2af102f7a640e7d24a60d27169ffd4b033633e06.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-021",
@@ -10937,7 +10977,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/c52b2363478cf5568d19e3d40d175c6171f9e9993e12fbdf38b08dbe2f2e0a01.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-022",
@@ -10980,7 +11022,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/4df1fb5c973e8da0694f27b48e9f13846dee3a63b28842e15a8f5325fb9bea83.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-023",
@@ -11023,7 +11067,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/81eda353034821910d708f0ec1f0e52743fb9458de7f410e23b9b86ef746a9c9.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-024",
@@ -11066,7 +11112,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/7e5936392be539f78635cbcb4899aaced2ee04b98fbd7e980a8d6c065218f9fc.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-025",
@@ -11109,7 +11157,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/819e1144457c9893a04082b6f1b850ed02fb795a0a3cdb54e9d86b4a5ee666cd.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-026",
@@ -11152,7 +11202,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/fcc631cda5affb4fb1a034d2412e4bf10145b30a9420295388e3c908c248ebb9.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-027",
@@ -11195,7 +11247,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/f9503ce00c5c7de3f6cb67d36f8a7868221a0fb53efec70eb7b09b3b1f34f0f8.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-028",
@@ -11238,7 +11292,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/cec3c9b398cc3e601ee5232a232347a15efc7c955b23892fe5041f3f1e614e48.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-029",
@@ -11281,7 +11337,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/931d48374b4059349683cf27cd463672856be03906d9e3ae94785bbcf6456513.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-030",
@@ -11324,50 +11382,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/0064fb6321cc76f7802b9890acb6dc03a4f02b3ae8ee0f0d5f68edc2d84c72c1.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-english-031",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-reading-comprehension",
-      "skillTitle": "Reading Comprehension",
-      "domain": "English",
-      "outcome": "Identifies meaning and key details in short age-appropriate English texts.",
-      "prompt": "Lina planted sunflower seeds and watered them near a sunny window. Where did Lina put the pot?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-english-031.png",
-      "options": [
-        {
-          "id": "a",
-          "text": "Under her bed",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/63499dac3aa44bc6e2b677e8.svg"
-        },
-        {
-          "id": "b",
-          "text": "Near a sunny window",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/071187a826d3b9b462c200f8.svg"
-        },
-        {
-          "id": "c",
-          "text": "In a cupboard",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/d6b487f9b0ca8ba0f580209a.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Fantastic effort!",
-      "incorrect": "Good try! Keep going!",
-      "difficulty": 2,
-      "hint": "Identifies meaning and key details in short age-appropriate English texts.",
-      "promptAudioAssetPath": "speech/17cafb39d6f85ff18008320bd2782087254b3d4608912178ab300a3016d89aa3.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/63cdd71c4e201056c799e0adef46c3eae6a4eb48fe2921b1b3f344910bf07d74.ogg",
-        "b": "speech/f61b24330dd5031d84d010506119da38376bbad1cf74c83cfa8f7cdcc05cd710.ogg",
-        "c": "speech/c005ad9864a7fac2606600b8aa556b5eb05fc1d538ba9fa74cf99c6c04a39ef2.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/920bde5710f70369b1c6bb4c0fa65aeb3ed495e34ff3f0fe4e9d613b351392ef.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/85921c7d8a196f8802b7504b8ec470d6c6e20c1dce73e89d3bb88f35fb641888.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-032",
@@ -11410,50 +11427,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/e6d5dc656acb13ef119beeea3c3e68f6b1f762c873eab2c255a078ca83018a04.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-english-033",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-reading-comprehension",
-      "skillTitle": "Reading Comprehension",
-      "domain": "English",
-      "outcome": "Identifies meaning and key details in short age-appropriate English texts.",
-      "prompt": "Sami reads with his grandmother and waters flowers every Friday. What do they do together?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-english-033.png",
-      "options": [
-        {
-          "id": "a",
-          "text": "Go swimming",
-          "image": null
-        },
-        {
-          "id": "b",
-          "text": "Read and water flowers",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/660b11a1e2f14674b7c71569.svg"
-        },
-        {
-          "id": "c",
-          "text": "Play football",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/001fa9e59b2827305f5b9742.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Smart thinking!",
-      "incorrect": "You can do it!",
-      "difficulty": 2,
-      "hint": "Identifies meaning and key details in short age-appropriate English texts.",
-      "promptAudioAssetPath": "speech/d7d7fe581a54e45cc35617bf625fea65459764b5bb0b729c81590496a4b65786.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/235d97bed3fa07fab246f6f36e2dfd5684e167f1784f13ea275f96aa652cb5cb.ogg",
-        "b": "speech/aeb1e23b719198bc75b91c0a087d0b82b6aba9b9116cb75d6d91496862061f3b.ogg",
-        "c": "speech/00aa79caa2d13ecbdebedffe125787417079c62e61ab5d4fd7212c545c78b3f7.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/73bd993458841a9c862bf9a574dcb51fa6a2a769f5c9a1b721e422ec091c519b.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/a102e85154d405bd4697ede14ac5edf4bcb33df564f33b31eee7e3573eed0d47.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-034",
@@ -11496,7 +11472,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/1d502fa3fde06cdd5555a8f2c626b157730886672bd92316da1fb2680588e461.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-english-035",
@@ -11539,437 +11517,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/6597009b6faec211c509ca612bc2232f91ebf8a3391f50454a47064c9f6267bb.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-001",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 347, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-001.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "3",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/a3a610226d3e689275623dc8.svg"
-        },
-        {
-          "id": "b",
-          "text": "30",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/7802499ced013e88b3a2245d.svg"
-        },
-        {
-          "id": "c",
-          "text": "300",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/5ac196a75b24873297c37e2d.svg"
-        }
-      ],
-      "answer": "c",
-      "correct": "That was great!",
-      "incorrect": "One more try!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/959bcce38062c0df58715483b1dfc38f36085bf3f56c8234ed277e67794dfb4b.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/439d8405670c054beec505cb6ddc5f028a7a64242922ab6524ba4b1665c9bb9a.ogg",
-        "b": "speech/0a18bcd9d906c585c72081da55f88c867adab9c66c5184e26da42d93aa86b8a7.ogg",
-        "c": "speech/91902a6bbb21396d90f01ab9c8ae69c8e9a23948c4f3ef1406d5b3f6713f92d7.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/462e6fe8cbbd675de3ba1d2a6eb3c78d4129e66f13b6a14924267c2ac24659b4.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/d28a53711ecfdc90447f5b8da0efa3877071005e8cee7246a828533f492613c1.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-002",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 582, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-002.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "5",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/aa789315be34e6ca89fe3b86.svg"
-        },
-        {
-          "id": "b",
-          "text": "500",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/39bd5a2229a616f21d921453.svg"
-        },
-        {
-          "id": "c",
-          "text": "50",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/6bbc67cb2d8db0d293489346.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Excellent work!",
-      "incorrect": "You're getting there!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/f8835af28320635246d216a586bb466162892a0b8d50b23d3ce32483c070af20.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/daee3c8978b7f08fddeba420fe1fa14665354407212004bf2eb13b245b605b44.ogg",
-        "b": "speech/c1df938b01d08443a37ef0a2f658018eee58a7a476ebd3b051a9505d0be8c151.ogg",
-        "c": "speech/cecf270ae2f778d89e404aae0b6637232dd1bf88b1e905526e01f0a9b9bda6b1.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/91012107145ca22e9ff77690b82c08871d82882c218f4f9578238448a2da046e.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/6371999957fbd07f82710c43dce7e939e6ba45ca38eee1e835715f9293b3b56b.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-003",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 719, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-003.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "7",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/fdd07ba426088e4bac1112ea.svg"
-        },
-        {
-          "id": "b",
-          "text": "700",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/f8448d0a47f10407288d1bc8.svg"
-        },
-        {
-          "id": "c",
-          "text": "70",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/e7c623e01f3ab0aca2ffeeda.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Brilliant thinking!",
-      "incorrect": "Great effort! Try again!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/937b0187bb943b18551957e7e59f09e5160975cda0d4e3d9de1df69b2ea00806.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/47f9a5cf27fb61c95b13f4ab66a6583375f45b6e22fbf963c5bd630b83c12121.ogg",
-        "b": "speech/76cd9de44f3e3135fee30ac82dff09107b28de87c08a7668bfdc438a8f613c5a.ogg",
-        "c": "speech/0200c8aa2b3e10d52215bdded82b4059841955e5d4b68ac79b10c533cbdf30ca.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/eac2509753ab6299a31cedd285baf3e20b7de51dba3b930ce99be72daab43518.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/621f6a61b281f80778b8143d66d8a3334f8edf8f61977f4048ae9b1189f49476.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-004",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 406, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-004.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "4",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/035e85b936868efbd2a1250e.svg"
-        },
-        {
-          "id": "b",
-          "text": "400",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/892d09b58157c7dcc8bedd7d.svg"
-        },
-        {
-          "id": "c",
-          "text": "40",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/857dfbaef0b6d41248d8d562.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "You got it!",
-      "incorrect": "No worries! Try again!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/40d6c5d603cb95ddf9e9610f0b89919534c47ebaa0e4778f9f9585a200b9cedd.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/9c73faf053469ec217d614b02cfff7219270d1005e804855d27750a9b49d0904.ogg",
-        "b": "speech/f20e5d8a7303a410e00f641c608874c53331e9b69efce374f131e2e423270eb9.ogg",
-        "c": "speech/9d156cca7e62988e10f0d32f222583891ca270c66285c70dd5e1fe99e6f676a3.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/8a6c6c0336ebe78ae2e545c072dc5a55ebdf0baa29688cebb09d7822b9bd376b.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/d7e22a18f470eddfd102bad374671de631701fdc6d83c6ef0e0656be9020a185.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-005",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 935, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-005.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "900",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/75d388a8064c5e56b7a7fd6a.svg"
-        },
-        {
-          "id": "b",
-          "text": "9",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/f15f2b9f3addd38907647ea1.svg"
-        },
-        {
-          "id": "c",
-          "text": "90",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/3d0f9aa8170e8140e7f1a942.svg"
-        }
-      ],
-      "answer": "a",
-      "correct": "Super job!",
-      "incorrect": "Keep learning!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/7389ea343bf5298f391e6f79a6143a26a24cf076c5a6a60aea883d3b03931c9d.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/2273c2762288f79ae6367a8cb96da14868801a64db6169f5ea68ccf1374d07ff.ogg",
-        "b": "speech/64a3de4b887e65d94ca2825a73ebc7cbd241c079b56c7f2bb82fcd306e8744b1.ogg",
-        "c": "speech/2a03fbbb82513c1701568e968c7b0a8bed68ebf09f706f072df39f8ef646ca1c.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/3201b69bce1a9e2579f155adf6c3ed4fc5e0f06e0dfda0708ff1d6ea3a224815.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/4ba7ad3abf7100296db779843d8fccfd68c8e0b4a2c544a704f20d3cb9537dab.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-006",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 261, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-006.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "2",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/57fb05258ce112c4f5ece7f9.svg"
-        },
-        {
-          "id": "b",
-          "text": "200",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/c18850700b251c0ee4457189.svg"
-        },
-        {
-          "id": "c",
-          "text": "20",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/4aaeff2018427c50d772bbc5.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Wonderful work!",
-      "incorrect": "Good try! Keep going!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/94391c83c1603a11f54f47ef9232a6af4b5558342c3bc79daa7bb4ef1871e128.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/80d700cbcdecc0f98d70e5999e61fa718b277bf9dc0f8b4e3f7c6e3144dd725a.ogg",
-        "b": "speech/c555d3ba0f06d927dde7a774dc978f58548d71dece3aa6ce909b82a844df6ba5.ogg",
-        "c": "speech/4d816a3979432009d179ddb71935d9c122ed1598ab42fb0a8103eb8dbd81f55d.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/747b900f5f86030e0da606e9cffa57c8ccc4a28e0ecfe97b0fbc3f4169de5b86.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/a2ff6a6603862e4b2018cdf9cc4f77ebe41608d7e56c19fdebbf6434581abfc5.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-007",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 804, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-007.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "8",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/f76aac969985617d1d444e9a.svg"
-        },
-        {
-          "id": "b",
-          "text": "800",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/f1035810d50cb373d68e765a.svg"
-        },
-        {
-          "id": "c",
-          "text": "80",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/ce4c69cef55ed3129ceb7cd4.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Great answer!",
-      "incorrect": "Nice effort! Try again!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/869930e42c801dfd1aac6eaa4d052051b57382fbd3253cd52739cb9a8f35dfe0.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/7c74e554b075393ba85fe6f3c29f7ec568ac61cdaa9e47b7da77190b5eea26c7.ogg",
-        "b": "speech/41b09759ddd013f75de155470294de4bbc5413b06af17ec2a929b3d84752bcec.ogg",
-        "c": "speech/fa525789331f52497780cd8138aa7bef7f249f0036be2f78f8c6f6079ccb630d.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/460358f2f26d709b1a780370a5807131f5abfe16fd898b08da0ec64e304422ca.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/4e251089c8668784396c35fe06f36aca5e1a0a918d46fe63f0292abcaec46e6f.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-008",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 653, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-008.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "6",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/ac7b2dabcbe71e66bb4c948f.svg"
-        },
-        {
-          "id": "b",
-          "text": "600",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/c70c6b78940e0f783343e355.svg"
-        },
-        {
-          "id": "c",
-          "text": "60",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/07eac41fdba944cd3eb179c6.svg"
-        }
-      ],
-      "answer": "b",
-      "correct": "Fantastic effort!",
-      "incorrect": "You can do it!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/aa3e7969f8f073744de6e68f79ee70f1a44c62bcb00a2c4145c6ac6f868a996c.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/9bd4ad5da25b3d9654b29b9e9561660e61e809eccf7e5510136847bc38a43a1e.ogg",
-        "b": "speech/230e9e3dbdece54468a871fac78521b7be66d9afd16c8d346d6c79db9f7370d4.ogg",
-        "c": "speech/d11105a16ce880b8cd7ed9f3e5bb759fee675128f28ac93ed3c81d85853bbeb3.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/c199d5513d2285a8cd0840161a533068d65037265ad06abba57658b0e8b3ecbe.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/41c82c61d7701e71d702ff7fc311543b90a8da335c8515bb447019a951e7f525.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-009",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 190, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-009.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "100",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/ebd3fdf8830dd67a7ae746a4.svg"
-        },
-        {
-          "id": "b",
-          "text": "1",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/830127ab62db86bf97f3a6dc.svg"
-        },
-        {
-          "id": "c",
-          "text": "10",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/2d8b6c68e461048da6de4591.svg"
-        }
-      ],
-      "answer": "a",
-      "correct": "Well done!",
-      "incorrect": "Take your time!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/528e1fe580a19a65a7151ebf1023a88c2805ba966eaf9da8b5ce0fa9a3b1e76d.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/4dee07f655ab26e602d21d0ff599f9d5e1fc7cab2474f8fa4c4c21abddbaf662.ogg",
-        "b": "speech/4aa5c091b3ddd6aa3aea2db461379ec4341420eab2baf7d02466de781184c554.ogg",
-        "c": "speech/c8b41ba6e48b10d434f339f5fb74edc315997cdc9a7067fd5ed739b5960f1598.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/10f5ffd9ea102ee33109a4e484a07d0a7314851bd5fc94d334c71602a345b502.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/8b5d9ca25163d58582231a3470e67b318bf27c376d96eadfdb0d8fe80f90c8cd.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-maths-010",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-place-value",
-      "skillTitle": "Place Value",
-      "domain": "Mathematics",
-      "outcome": "Identifies the value of digits in two- and three-digit numbers.",
-      "prompt": "In 728, what is the value of the hundreds digit?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-maths-010.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "700",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/f8448d0a47f10407288d1bc8.svg"
-        },
-        {
-          "id": "b",
-          "text": "7",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/fdd07ba426088e4bac1112ea.svg"
-        },
-        {
-          "id": "c",
-          "text": "70",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/e7c623e01f3ab0aca2ffeeda.svg"
-        }
-      ],
-      "answer": "a",
-      "correct": "Smart thinking!",
-      "incorrect": "Keep thinking!",
-      "difficulty": 2,
-      "hint": "Identifies the value of digits in two- and three-digit numbers.",
-      "promptAudioAssetPath": "speech/91ace28cdbd56024922441216a6c87c6067348b1ec314341dad4759e70eb13a2.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/cbccf5e4a9bb4802f9be4f682ad54c422e95de62f8d1505e2062531245d30148.ogg",
-        "b": "speech/7accfbf575c6e64e8425c6cbd4d885e5814f37497cea181e832063f00e9c3f71.ogg",
-        "c": "speech/5ee6857e45b0e2ec8c6f3bf30ac39d645dcaf23b95b74fa06a97fee0b5707f5a.ogg"
-      },
-      "feedbackCorrectAudioAssetPath": "speech/c484340b86c0e4e458c5adedd43fa997baa38067b3a908d147f2fba442733f36.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/14a70be3bf6723131ebe4be518b1540872b4a1cbddf5d8feb2ce7223d3e72eb9.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-011",
@@ -12012,7 +11562,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/db09ed8cb4bb69135e714d08167d6e08d45c2c47439f6f2e56ef7dd39b2297fb.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-012",
@@ -12055,7 +11607,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/6caa2a7606ad5ba33f6e645d521794aa33173e2aff1e667dab82b40439eb53a7.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-013",
@@ -12098,7 +11652,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/86ccd913e6864c981976c0a416fa252992f2ca8e5f70602ac0c753f5d72e6f48.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-014",
@@ -12141,7 +11697,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/5f236a7708f049b056065c5cdedc08493b1dc24e5a45174d89f04eb671c76ef1.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-015",
@@ -12184,7 +11742,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/7d7968795203eac6f38648249cb7bafc6c64e8249fabfef32e78f4754e98b632.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-016",
@@ -12227,7 +11787,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/ef03e44d35932aeff865f4d9c065768f8f47c36921451cd27225a304cb21a415.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-017",
@@ -12270,7 +11832,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/28b51689578020b0000e4d4deeb9a5b3d3dcd7c596f9060bcac3992d64f00683.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-018",
@@ -12313,7 +11877,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/a5a853bd4c91e735530cdcfcb8c9472f2189baddd5d570430d3432f95a3a6469.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-019",
@@ -12356,7 +11922,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/e976ec605c8ab8ae8b758133191df1e7f65262827a66071e09290e2d0c173d7e.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-020",
@@ -12399,7 +11967,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/4aba8107f5c30c4c142478592f71756ee6e038d7c2a33a8ca63613a2c941d282.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-021",
@@ -12442,7 +12012,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/6edebcd975551768aef335e56e75b1ca4043fd3ca718e7ac62127826dae9b111.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-022",
@@ -12485,7 +12057,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/9a12f2494215f2c52334521e11a6ba1eb89cb920a7bb1d164e4bab4e862a9463.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-023",
@@ -12528,7 +12102,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/a5aabbdd7cb0929f51f8d45a8b8f1090f64ede2e51c9fe801e68da52dedd34bc.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-024",
@@ -12571,7 +12147,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/ce4e39173fecae91b76c129d3d4520dba6d833037545eea61966e74d06df9628.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-025",
@@ -12614,7 +12192,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/163339046a4a4f9bb2cc6961938552e1d663d5f1d4dc69a27b6091829d2c37e3.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-026",
@@ -12657,7 +12237,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/d190f02fe8f8a6de367e24ef1045a10008f7233f8c1940213f92e8c096489475.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-027",
@@ -12700,7 +12282,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/45b827c931714e467e0bd41f835a3a4ebd85daf9a1f08caaf350b47cf682295a.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-028",
@@ -12743,7 +12327,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/648e6f6723540b947a203370e99dfeffbb17d868bcbd9feda51519d5c5ff0580.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-029",
@@ -12786,7 +12372,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/ee75efa9356b406cb44e50476b81f553ae60062b1d4b9eaf6c2476010e293c2b.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-030",
@@ -12829,7 +12417,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/3e8f5ed97314e88bba83c6c920209187bc424df213088a26b1ea8ac38230516e.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-031",
@@ -12872,7 +12462,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/73a269c7d787c9e6d4d3a15242b211f1a9e01a436b37c08085351aab97a585b5.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-032",
@@ -12915,7 +12507,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/324b241231c1fc203447d7edf21a858c6f2c32793c5921ec0504dc0c46d1b41d.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-033",
@@ -12958,7 +12552,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/7804047392665a0451764afed44be60c33301b999e9a9c41f6ae12ead9bab524.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-034",
@@ -13001,7 +12597,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/1f5492f29456a0b9eca97489efa1fdab3ec9d1352eed24bbf52903a2fc07b00b.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-035",
@@ -13044,7 +12642,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/d4d264fc5de72d1911890c9904d10eeb1169c644fb5d112d39a931c5c6f63c73.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-036",
@@ -13087,7 +12687,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/dc48a014069aea0a84c590cc2af28e99c5e6ceb6ce229f8d310e2466f22cefc7.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-037",
@@ -13130,7 +12732,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/762bb737cd651bd33a0e6a5a334358ef18a7ad7923cfd7fbcc71b1720e5222dc.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-038",
@@ -13173,7 +12777,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/2e45f1bdd0941daa232e95e32875c930352cefb48b4e0c5e20367f50531ef3cc.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-039",
@@ -13216,7 +12822,9 @@
       "feedbackIncorrectAudioAssetPath": "speech/cf0e99db8133010a543acaf377eb3c5e21ddcee3b085caf861f6820fdfe008ab.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-maths-040",
@@ -13259,12 +12867,14 @@
       "feedbackIncorrectAudioAssetPath": "speech/1eb8fda2e85d1e20cacb3e50dc3d14f250ce06e1c1d4c10aea08d9cda420d37e.ogg",
       "bookId": null,
       "unitId": null,
-      "lessonId": null
+      "lessonId": null,
+      "reviewStatus": "AI_APPROVED_AS_ADDITIONAL_PRACTICE",
+      "runtimeEligible": true
     },
     {
       "id": "new-aboudy-science-001",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13301,13 +12911,25 @@
       "feedbackCorrectAudioAssetPath": "speech/c70f5407a26ba5ab6e87ce618cb7c285b48e9d64a7aface04a594813b75b497c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/09066f8ccf7d318364c53514148990a03fe7d488da8691c781ed83d4ca487adf.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "Flowers do not turn directly into roots.",
+        "b": "Flowers do not take in all the water from soil.",
+        "c": "Flowers help many flowering plants reproduce by forming seeds."
+      },
+      "misconceptionCode": "SCI_G2_X01_001",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-002",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13344,13 +12966,25 @@
       "feedbackCorrectAudioAssetPath": "speech/098daf9feff01629efc48761c1dd77e3e02879bae0b86b83e17f4770dcf13fbb.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/bcf632d0eb7d9b0619f240015971812b210b2c8022ce7a69a450375a1ca52eee.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "A butterfly develops from an egg.",
+        "b": "Seeds grow into plants, not butterflies.",
+        "c": "Butterflies are insects, not birds."
+      },
+      "misconceptionCode": "SCI_G2_X01_002",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-003",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13387,13 +13021,25 @@
       "feedbackCorrectAudioAssetPath": "speech/aab56b5e651d52208d6c8f6600650c8ef8b20e1e40f88ebb1cf5a1286eaa1d39.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/183be34fe34ff1de1a70bb6fedb6209ee549fc6deb326e256ae0065da92e603e.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "Soil provides minerals and support, but plants make sugars using light energy.",
+        "b": "Green plants use carbon dioxide in photosynthesis and release oxygen; they do not use oxygen to make their food.",
+        "c": "Green plants take in carbon dioxide from the air for photosynthesis."
+      },
+      "misconceptionCode": "SCI_G2_X01_003",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-004",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13430,13 +13076,25 @@
       "feedbackCorrectAudioAssetPath": "speech/a909ab79028c6b2c9a3ed24136bca54fdecf49bdf34c4ef25a843350fba01553.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5870ad42ed0d9f72ed3fdc6bfbb8645a5fb26c87009e382e86f91c1d16054447.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "Polar bears are adapted to Arctic habitats, not tropical rainforests.",
+        "b": "Polar bears do not live naturally in Antarctica.",
+        "c": "Polar bears live in Arctic regions."
+      },
+      "misconceptionCode": "SCI_G2_X01_004",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-005",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13473,13 +13131,25 @@
       "feedbackCorrectAudioAssetPath": "speech/cbc69105e37c1c484f6f061d630491c69c085e0aa95c46aedfbffcaf2d51f004.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9d68aec1c8cee8f0eed72f08669ce9eb5552bb1933ca2e14defd74d1edf19ba2.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "A food chain is not about freezing water.",
+        "b": "A food chain shows how food and energy pass between living things.",
+        "c": "Rocks are not the focus of a food chain."
+      },
+      "misconceptionCode": "SCI_G2_X01_005",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-006",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-PLANT-ANIMAL",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13516,13 +13186,25 @@
       "feedbackCorrectAudioAssetPath": "speech/5af0fe39279d1c0121bdd414b10e86f3d71ca380f61d513641661f279c1e33a5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/715b182f98c91acdf59d6676bdab27936617fd8132fc73d1a399abc71538c432.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "optionRationales": {
+        "a": "Rabbits mainly eat plants, so they are not omnivores.",
+        "b": "Rabbits do not eat other animals as their main food source.",
+        "c": "Rabbits are herbivores because they eat plants."
+      },
+      "misconceptionCode": "SCI_G2_X01_006",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-007",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13559,13 +13241,25 @@
       "feedbackCorrectAudioAssetPath": "speech/a65303c6da558a83674889924d12578fc1d6fe7675f418bb77747ae6aac4fba8.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0182155c6a73a3b41ecdcf6739f41cdfada102ed04dc29be1e66b53fb7eccb89.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L2",
+      "optionRationales": {
+        "a": "The heart pumps blood around the body.",
+        "b": "The stomach helps digest food.",
+        "c": "The lungs help us breathe."
+      },
+      "misconceptionCode": "SCI_G2_X01_007",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-008",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13602,13 +13296,25 @@
       "feedbackCorrectAudioAssetPath": "speech/5a891351c973138852f167ac29df227dc279eddb599236ae984b8d33771fefb0.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/a4a08cdead7fca5c624cb75b4c1198fabdd95fd2bc0ee617a6b6a316d41f7482.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L2",
+      "optionRationales": {
+        "a": "A balanced diet includes different foods and nutrients.",
+        "b": "A diet of only sweets is not balanced.",
+        "c": "A balanced diet provides a variety of nutrients."
+      },
+      "misconceptionCode": "SCI_G2_X01_008",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-009",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13645,13 +13351,25 @@
       "feedbackCorrectAudioAssetPath": "speech/6bd5c3193dad1813f39114a7f0afa5bc6092388a215bdf4cd91e9e28490c1397.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/38a3df9c2648840eee7640d1a2ed4f8f6be2492d7d93343216eaf3fb1847b5a2.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L2",
+      "optionRationales": {
+        "a": "The lungs are the main organs used for breathing.",
+        "b": "The stomach digests food.",
+        "c": "The liver has other functions; it is not the main breathing organ."
+      },
+      "misconceptionCode": "SCI_G2_X01_009",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-010",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13688,13 +13406,25 @@
       "feedbackCorrectAudioAssetPath": "speech/32e888fcf9b3d26206e56ae76e0c60f883e896d45b7b397e33f66cdb051da914.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/ac376f5eded787725ecc4ceeab8b6935e4c58d6b8e654021a3e94772227de2a0.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L2",
+      "optionRationales": {
+        "a": "Soap and water help remove dirt and many germs from hands.",
+        "b": "Soap does not add germs when used properly.",
+        "c": "Perfume does not remove germs and dry air is not a hand-cleaning method."
+      },
+      "misconceptionCode": "SCI_G2_X01_010",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-011",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-MATTER",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13731,13 +13461,25 @@
       "feedbackCorrectAudioAssetPath": "speech/165d3cef789975dfad70cdcb949a7ba5928f4335f398b0eb7b74ad6944aabb8b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/f96deb9110b987a98918d3730fa479d0c0abe1459313557985993c37c5adb11a.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L3",
+      "optionRationales": {
+        "a": "Solids generally keep their own shape.",
+        "b": "Solids do not take the shape of every container.",
+        "c": "Solids do not flow like liquids."
+      },
+      "misconceptionCode": "SCI_G2_X01_011",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-012",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-MATTER",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13774,13 +13516,25 @@
       "feedbackCorrectAudioAssetPath": "speech/f9828597dfc43ad3866ce5c1a3aadaedfc1d5235c3a02071829f039650c0d415.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/2caeced398a517496eb22bf6f95a25323c6fbee4e31df11cbc5bb17ddb8cd672.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L3",
+      "optionRationales": {
+        "a": "Freezing does not change water into steam.",
+        "b": "Water vapour forms by evaporation, not freezing.",
+        "c": "Freezing changes liquid water into solid ice."
+      },
+      "misconceptionCode": "SCI_G2_X01_012",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-013",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-MATTER",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13817,13 +13571,25 @@
       "feedbackCorrectAudioAssetPath": "speech/70438ee379ac73fb401107a688bcd59cf19a475823e8e0de2b51fb61aca4f1b1.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/8458f6cceabf2638ce9e6d68dc78d42cabe37a4c9ce848f712fae548691d46be.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L3",
+      "optionRationales": {
+        "a": "Plastic is generally a poor heat conductor compared with metal.",
+        "b": "Metal transfers heat well and is a good conductor.",
+        "c": "Wood is generally a poorer heat conductor than metal."
+      },
+      "misconceptionCode": "SCI_G2_X01_013",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-014",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-FORCES",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13860,56 +13626,25 @@
       "feedbackCorrectAudioAssetPath": "speech/6b7686cca48727217e798f052760a37a00e771a2f2a3e6ed298dfa976608c54b.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9c4ff80ef789f6a5ffb47923adc0f7ab82f2a16ac288fe730844b9e713f6ccbc.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
-    },
-    {
-      "id": "new-aboudy-science-015",
-      "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
-      "skillTitle": "Living World Matter And Earth",
-      "domain": "Science",
-      "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
-      "prompt": "Which statement about ramps is scientifically correct?",
-      "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/question-art/new-aboudy-science-015.svg",
-      "options": [
-        {
-          "id": "a",
-          "text": "A ramp removes the force of gravity",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/e05059c35c61808632f3657d.svg"
-        },
-        {
-          "id": "b",
-          "text": "A ramp makes a toy car heavier",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/29ef08ed35fc51e29370533c.svg"
-        },
-        {
-          "id": "c",
-          "text": "A steeper ramp can make a toy car move faster",
-          "image": "https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/main/app/src/main/assets/option-art/29ef08ed35fc51e29370533c.svg"
-        }
-      ],
-      "answer": "c",
-      "correct": "Great answer!",
-      "incorrect": "Keep learning!",
-      "difficulty": 2,
-      "hint": "Recognizes basic concepts about living things, materials and the Earth.",
-      "promptAudioAssetPath": "speech/f482678651451f42c4a53041efcf514ffec02f541fc89a324ffc7280036fd083.ogg",
-      "optionAudioAssetPaths": {
-        "a": "speech/08c7a38e6048f312a876e905a970513aa8df575019b121d9dd5c2206725d9882.ogg",
-        "b": "speech/13daa61119981dd2fcb2d6cc29f66a7d985bb77166baa1de329ec73d0445faac.ogg",
-        "c": "speech/5aa4a9961c5233dbb0170c959a4a8097caf62807da5b47bd0cbf0a5ec44b3304.ogg"
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L4",
+      "optionRationales": {
+        "a": "Gravity acts on objects of different masses, not only very heavy ones.",
+        "b": "Gravity pulls objects toward Earth rather than pushing them away.",
+        "c": "Near Earth's surface, gravity pulls objects toward Earth."
       },
-      "feedbackCorrectAudioAssetPath": "speech/7fb19736f045b2a0f18c436e140f47fd1737fdd47ddf6114194a1d63b1026bbb.ogg",
-      "feedbackIncorrectAudioAssetPath": "speech/1fa762b2563d90b1801b72f937718fdd173b67133fa0b1f9462c538386bd2cc3.ogg",
-      "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "misconceptionCode": "SCI_G2_X01_014",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-016",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-EARTH-LIGHT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13946,13 +13681,25 @@
       "feedbackCorrectAudioAssetPath": "speech/7349ac2bafa63ad91fdd32eb1f7db70e3781779f4647c8ac94878e16eed8d2d7.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/abad3414d5a1a783f7a6da26cff13d99e7cee382cb36a2abf027afb9241e836a.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L5",
+      "optionRationales": {
+        "a": "Earth's rotation on its axis causes the cycle of day and night.",
+        "b": "The Moon's orbit around Earth does not cause day and night.",
+        "c": "Earth's revolution around the Sun causes a year, not the daily cycle of day and night."
+      },
+      "misconceptionCode": "SCI_G2_X01_016",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-017",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-EARTH-LIGHT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -13989,13 +13736,25 @@
       "feedbackCorrectAudioAssetPath": "speech/1ecd10b62d7937523112943bb4d8835bec52e060301aba478e2cfbbad4765979.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/5cd8046470a85e35ff78d97cbf0eca991a12925f81c985ec4f0ee6faa89a8c66.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L5",
+      "optionRationales": {
+        "a": "A mirror reflects light; it does not create its own light.",
+        "b": "The Sun is a natural source of light.",
+        "c": "The Moon reflects sunlight and does not make its own light."
+      },
+      "misconceptionCode": "SCI_G2_X01_017",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-018",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-ENVIRONMENT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14032,13 +13791,25 @@
       "feedbackCorrectAudioAssetPath": "speech/975b4f41d2fdafa238229ea5e7e0dd28d66cf74e460e786d3f00be053b123105.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/48a5a4f785efe9e112f1cc00d4d1723897b24cd8fff9db5719d3559997347dab.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L6",
+      "optionRationales": {
+        "a": "Evaporation changes liquid water into water vapour.",
+        "b": "Water vapour does not change into rocks by evaporation.",
+        "c": "Freezing changes liquid water into ice."
+      },
+      "misconceptionCode": "SCI_G2_X01_018",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-019",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-ENVIRONMENT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14075,13 +13846,25 @@
       "feedbackCorrectAudioAssetPath": "speech/a688650c5719c6bfeea0174dd74f945914d6cf97a2bd677b849a74bf8d12e66d.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d54bd075e9b16a73b64a2633b3fea6b6f01536b651b34ce6a7fe8e232aaba1e9.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L6",
+      "optionRationales": {
+        "a": "Recycling paper can reduce waste and the need for new materials.",
+        "b": "Throwing paper away is not recycling.",
+        "c": "Burning paper creates smoke and is not the best recycling method."
+      },
+      "misconceptionCode": "SCI_G2_X01_019",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-020",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-ENVIRONMENT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14118,13 +13901,25 @@
       "feedbackCorrectAudioAssetPath": "speech/fd40c4775f465b42d27d0c744beb716330cafb96b651dc34371ec3ac87de0d27.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/0967e45effc0254f3c911d1cab399a407135ee0b17c669f33734d4feaaa0ed24.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L6",
+      "optionRationales": {
+        "a": "People and plants need clean water for health and growth.",
+        "b": "Dirty water may contain harmful germs and is not always safe to drink.",
+        "c": "People as well as plants need clean water."
+      },
+      "misconceptionCode": "SCI_G2_X01_020",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-021",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-BODY-HEALTH",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14161,13 +13956,25 @@
       "feedbackCorrectAudioAssetPath": "speech/f9a1fe5ccccd91ee4dc78883482b889d9c0b34600e21f5929a326260791804b5.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/e1014bdba06fa1e723a98a1cbf585799c3599f5cd243c54b58e43ea64ccf2035.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L2",
+      "optionRationales": {
+        "a": "The rib cage helps protect the heart and lungs.",
+        "b": "The rib cage does not digest food.",
+        "c": "The skull protects the brain; the rib cage protects the chest organs."
+      },
+      "misconceptionCode": "SCI_G2_X01_021",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-022",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-FORCES",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14204,13 +14011,25 @@
       "feedbackCorrectAudioAssetPath": "speech/0bba1bcf2431ce0e5387ccd9d584d11d4279e3c488eb7b8edb9b4a831a2c0a43.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/9973b55ab5c439b909ffd7209e0a6f77383a384909634ee03c12273a502d8712.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L4",
+      "optionRationales": {
+        "a": "A pulley and a lever are different simple machines.",
+        "b": "A ramp is an example of an inclined plane.",
+        "c": "A lever is not an inclined plane."
+      },
+      "misconceptionCode": "SCI_G2_X01_022",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-023",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-EARTH-LIGHT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14247,13 +14066,25 @@
       "feedbackCorrectAudioAssetPath": "speech/1544bca128538034021c29bba657501dc22d11c1652419f8e1ada8cfdf567e5c.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/d0bf611b8c828cd86c255e0afadc40f089143ac21316bf3934619425507157c7.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L5",
+      "optionRationales": {
+        "a": "A shadow needs a light source; it does not form without light.",
+        "b": "A shadow forms when an object blocks some light.",
+        "c": "Sound is not light, so blocking sound does not make a shadow."
+      },
+      "misconceptionCode": "SCI_G2_X01_023",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-024",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-EARTH-LIGHT",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14290,13 +14121,25 @@
       "feedbackCorrectAudioAssetPath": "speech/5ba23f30974b083020df04c938f90b7d839719f18ace7bdb3728b97901ebd617.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/59e07294a856825c0e12430507d2fe430f9effe391100d092c3ed41195a0d6f0.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L5",
+      "optionRationales": {
+        "a": "Earth is the planet on which we live.",
+        "b": "Earth is not the Moon's satellite; the Moon is Earth's natural satellite.",
+        "c": "Earth is a planet, not a star."
+      },
+      "misconceptionCode": "SCI_G2_X01_024",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "new-aboudy-science-025",
       "profile": "aboudy",
-      "skillId": "aas2-aboudy-living-world-matter-and-earth",
+      "skillId": "SCI-G2-X01-MATTER",
       "skillTitle": "Living World Matter And Earth",
       "domain": "Science",
       "outcome": "Recognizes basic concepts about living things, materials and the Earth.",
@@ -14333,8 +14176,20 @@
       "feedbackCorrectAudioAssetPath": "speech/e95a90cb92f4a45e8659859534b540f267dcfa24acd12d132d1642b1fa621c10.ogg",
       "feedbackIncorrectAudioAssetPath": "speech/237a55cddb5456658809781e2a671cfa0d9c09d5d0060248ee13c5bd8152a989.ogg",
       "bookId": null,
-      "unitId": null,
-      "lessonId": null
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L3",
+      "optionRationales": {
+        "a": "A thermometer measures temperature.",
+        "b": "A clock measures time.",
+        "c": "A ruler measures length."
+      },
+      "misconceptionCode": "SCI_G2_X01_025",
+      "assessmentPhase": "GUIDED",
+      "sourceId": "aas2-science-enrichment-grade2",
+      "sourceTitle": "AAS2 Science Enrichment and Everyday Science",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "curriculumStatus": "SUPPLEMENTARY_NOT_CORE_MACMILLAN_SEQUENCE",
+      "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT"
     },
     {
       "id": "sci-g2-u02-l1-q01-en",
@@ -24484,6 +24339,43 @@
         "Describes one part of the picture in their own words"
       ],
       "assessment": "Adult observation; no fixed right/wrong answer. An adult handles cutting tools."
+    }
+  ],
+  "supplementarySources": [
+    {
+      "sourceId": "aas2-science-enrichment-grade2",
+      "title": "AAS2 Science Enrichment and Everyday Science",
+      "learner": "aboudy",
+      "sourceType": "AAS2_ORIGINAL_SUPPLEMENTARY",
+      "unitId": "SCI-G2-X01",
+      "lessons": [
+        {
+          "lessonId": "SCI-G2-X01-L1",
+          "title": "Plants and Animal Facts"
+        },
+        {
+          "lessonId": "SCI-G2-X01-L2",
+          "title": "Body Systems and Healthy Habits"
+        },
+        {
+          "lessonId": "SCI-G2-X01-L3",
+          "title": "Materials and Temperature"
+        },
+        {
+          "lessonId": "SCI-G2-X01-L4",
+          "title": "Forces and Simple Machines"
+        },
+        {
+          "lessonId": "SCI-G2-X01-L5",
+          "title": "Earth, Light and Day/Night"
+        },
+        {
+          "lessonId": "SCI-G2-X01-L6",
+          "title": "Water and Environmental Care"
+        }
+      ],
+      "runtimeMappedActivityCount": 24,
+      "scopeNote": "Original supplementary science enrichment; not represented as Macmillan textbook content."
     }
   ]
 }
