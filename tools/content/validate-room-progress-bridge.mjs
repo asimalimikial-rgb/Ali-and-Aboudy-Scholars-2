@@ -26,7 +26,7 @@ assert.deepEqual(vercelHeaders, docsVercelHeaders, "Root and docs Vercel header 
 const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key === "Content-Security-Policy");
 const parseDirectives = value => new Map(
   value.split(";").map(part => part.trim()).filter(Boolean).map(part => {
-    const [name, ...tokens] = part.split(/\\s+/);
+    const [name, ...tokens] = part.split(/\s+/);
     return [name, tokens];
   })
 );
