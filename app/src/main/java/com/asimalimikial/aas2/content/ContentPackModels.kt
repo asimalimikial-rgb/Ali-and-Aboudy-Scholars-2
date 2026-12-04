@@ -104,7 +104,7 @@ data class ContentSourceReference(
     val sourceReferenceId: String,
     val title: String,
     val publisher: String,
-    val url: String,
+    val url: String? = null,
     val license: String,
     val licenseUrl: String? = null,
     val attribution: String? = null,
