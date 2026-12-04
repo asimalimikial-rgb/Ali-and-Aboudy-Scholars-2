@@ -45,9 +45,10 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
 }
 
 /**
- * Data-preserving downgrade for rollback to the v2 application binary.
- * The browser progress mirror is maintained separately by the WebView adapter;
- * the v3-only aggregate table is dropped so a later 2→3 upgrade can re-import it.
+ * Downgrade for a separately built v2 recovery binary that explicitly registers
+ * this migration. The already-released v2 binary does not contain this migration,
+ * so reinstalling that binary over a v3 database is not a supported rollback.
+ * The v3-only aggregate table is dropped so a later 2→3 upgrade can re-import it.
  */
 internal val MIGRATION_3_2 = object : Migration(3, 2) {
     override fun migrate(db: SupportSQLiteDatabase) {
