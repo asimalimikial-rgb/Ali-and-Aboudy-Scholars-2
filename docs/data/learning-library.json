@@ -13949,9 +13949,9 @@
       "unitId": "SCI-G2-X01",
       "lessonId": "SCI-G2-X01-L3",
       "optionRationales": {
-        "a": "Solids generally keep their own shape.",
-        "b": "Solids do not take the shape of every container.",
-        "c": "Solids do not flow like liquids."
+        "a": "Solids keep their own shape, so they do not take the shape of every container.",
+        "b": "Solids keep their own shape and do not flow like liquids.",
+        "c": "Correct. Solids keep their own shape."
       },
       "misconceptionCode": "SCI_G2_X01_011",
       "assessmentPhase": "GUIDED",
