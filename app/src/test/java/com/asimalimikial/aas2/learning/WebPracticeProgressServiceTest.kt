@@ -39,7 +39,11 @@ class WebPracticeProgressServiceTest {
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             rows.firstOrNull { it.attemptId == attemptId }
         override suspend fun deletePracticeForLearner(learnerId: String) {
-            rows.removeAll { it.learnerId == learnerId && it.isCorrect != null }
+            rows.removeAll {
+                it.learnerId == learnerId &&
+                    it.contentPackId == "web-learning-library" &&
+                    it.isCorrect != null
+            }
         }
         override fun observeForLearner(learnerId: String): Flow<List<LearningAttemptEntity>> =
             flowOf(rows.filter { it.learnerId == learnerId }.toList())
@@ -80,7 +84,7 @@ class WebPracticeProgressServiceTest {
     fun importsLegacySnapshotOnceThenPersistsNewAttemptsIdempotently() = runBlocking<Unit> {
         val attempts = Attempts(
             listOf(
-                LearningAttemptEntity("old-room-1", "ali", "old-question", "counting", true, false, 100L)
+                LearningAttemptEntity("old-room-1", "ali", "old-question", "counting", true, false, 100L, contentPackId = "web-learning-library")
             )
         )
         val snapshots = Snapshots()
@@ -120,8 +124,9 @@ class WebPracticeProgressServiceTest {
     fun resetRemovesOnlySelectedLearnersPracticeData() = runBlocking<Unit> {
         val attempts = Attempts(
             listOf(
-                LearningAttemptEntity("ali-1", "ali", "q1", "counting", true, false, 100L),
-                LearningAttemptEntity("aboudy-1", "aboudy", "q1", "counting", false, false, 101L),
+                LearningAttemptEntity("ali-1", "ali", "q1", "counting", true, false, 100L, contentPackId = "web-learning-library"),
+                LearningAttemptEntity("aboudy-1", "aboudy", "q1", "counting", false, false, 101L, contentPackId = "web-learning-library"),
+                LearningAttemptEntity("ali-native-1", "ali", "native-q1", "science", true, false, 101L, contentPackId = "aas2-kg2-foundation"),
                 LearningAttemptEntity("ali-guided", "ali", "guided-1", "handwriting", null, false, 102L, feedbackText = "Held pencil with a stable grip")
             )
         )
@@ -132,7 +137,8 @@ class WebPracticeProgressServiceTest {
         val reset = org.json.JSONObject(service.reset("ali"))
 
         assertEquals(0, reset.getInt("answered"))
-        assertTrue(attempts.rows.none { it.learnerId == "ali" && it.isCorrect != null })
+        assertTrue(attempts.rows.none { it.learnerId == "ali" && it.contentPackId == "web-learning-library" && it.isCorrect != null })
+        assertTrue(attempts.rows.any { it.attemptId == "ali-native-1" && it.isCorrect == true })
         assertTrue(attempts.rows.any { it.learnerId == "ali" && it.activityId == "guided-1" && it.feedbackText == "Held pencil with a stable grip" })
         assertTrue(attempts.rows.any { it.learnerId == "aboudy" })
         val tombstone = snapshots.findForLearner("ali")
@@ -188,7 +194,8 @@ class WebPracticeProgressServiceTest {
                 skillId = "counting",
                 isCorrect = true,
                 usedHint = false,
-                createdAtEpochMillis = index.toLong()
+                createdAtEpochMillis = index.toLong(),
+                contentPackId = "web-learning-library"
             )
         }
         val attempts = Attempts(oldAttempts)
@@ -206,8 +213,8 @@ class WebPracticeProgressServiceTest {
     fun roomOnlyMigrationCollapsesHistoricalRetriesByLatestActivityResult() = runBlocking<Unit> {
         val attempts = Attempts(
             listOf(
-                LearningAttemptEntity("old-wrong", "ali", "q1", "counting", false, false, 100L),
-                LearningAttemptEntity("old-correct", "ali", "q1", "counting", true, false, 200L)
+                LearningAttemptEntity("old-wrong", "ali", "q1", "counting", false, false, 100L, contentPackId = "web-learning-library"),
+                LearningAttemptEntity("old-correct", "ali", "q1", "counting", true, false, 200L, contentPackId = "web-learning-library")
             )
         )
         val result = org.json.JSONObject(service(attempts).synchronize("ali", null))
