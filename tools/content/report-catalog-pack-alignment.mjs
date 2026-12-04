@@ -147,6 +147,9 @@ function analyzePack(learnerPath) {
           structuralErrors.push(`${activityId} has no lesson in supplementary source ${source.sourceId}`);
         }
         const lesson = runtimeLessons.get(activity.lessonId);
+        if (lesson && lesson.unitId !== source.unitId) {
+          structuralErrors.push(`${activityId} lesson ${activity.lessonId} belongs to unit ${lesson.unitId}, not supplementary unit ${source.unitId}`);
+        }
         if (!lesson || !(lesson.skillIds ?? []).includes(activity.skillId)) {
           structuralErrors.push(`${activityId} skill ${activity.skillId} is not attached to its runtime supplementary lesson`);
         }
@@ -157,12 +160,13 @@ function analyzePack(learnerPath) {
           explicitOwner.set(activityId, source.sourceId);
         }
       }
+      const catalogSource = (catalog.companionLearningPaths ?? []).find((item) => item.pathId === source.sourceId);
       supplementaryRows.push({
         sourceId: source.sourceId,
         title: source.title,
         declaredActivityIds: sourceIds.length,
         runtimeActivityIds: sourceIds.filter((id) => runtimeIds.has(id)).length,
-        catalogRuntimeMapped: source.runtimeMappedActivityCount ?? null,
+        catalogRuntimeMapped: catalogSource?.runtimeMappedActivities ?? null,
       });
     }
   }
