@@ -95,7 +95,7 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
 function subject(){
  const list=S.data.books.filter(b=>b.learner===S.profile&&(b.subjects||[]).includes(S.subject));
  const mapped=new Set(S.data.books.filter(x=>x.learner===S.profile).flatMap(x=>Array.isArray(x.activityIds)?x.activityIds:[]));
- const supplementary=(S.data.supplementarySources||[]).filter(source=>(source.learner===S.profile||source.learnerPath===(S.profile==="ali"?"KG2":"GRADE_2"))&&(source.lessons||[]).some(lesson=>(lesson.activityIds||[]).some(id=>{const a=acts().find(item=>item.id===id);return a&&a.domain===S.subject&&!mapped.has(id)})));
+ const supplementary=(S.data.supplementarySources||[]).filter(source=>(source.learner===S.profile||source.learnerPath===(S.profile==="ali"?"KG2":"GRADE_2"))&&(source.activityIds||[]).some(id=>{const a=acts().find(item=>item.id===id);return a&&a.domain===S.subject&&!mapped.has(id)&&(source.lessons||[]).some(lesson=>lesson.lessonId===a.lessonId)}));
  const supplementaryIds=new Set(supplementary.flatMap(source=>source.activityIds||[]));
  const extraItems=acts().filter(a=>a.domain===S.subject&&!mapped.has(a.id)&&!supplementaryIds.has(a.id));
  const extras=groups(extraItems);
