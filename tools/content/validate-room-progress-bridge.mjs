@@ -24,18 +24,23 @@ assert.equal(androidCss, webCss, "Android and Vercel learner styles must remain 
 assert.ok(androidHtml.includes("Content-Security-Policy"), "Learner HTML must declare a CSP");
 assert.deepEqual(vercelHeaders, docsVercelHeaders, "Root and docs Vercel header policies must match");
 const cspHeader = vercelHeaders.headers?.[0]?.headers?.find(header => header.key === "Content-Security-Policy");
-const scriptDirective = cspHeader?.value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
-const scriptAllowsInline = value => {
-  const directive = value.split(";").map(part => part.trim()).find(part => part.startsWith("script-src "));
-  return Boolean(directive?.split(/\s+/).includes("'unsafe-inline'"));
-};
-assert.ok(scriptDirective?.split(/\s+/).includes("'self'"), "Vercel script-src must allow same-origin scripts");
-assert.equal(scriptAllowsInline(cspHeader?.value || ""), false, "Vercel CSP must reject inline scripts");
-assert.equal(
-  scriptAllowsInline("default-src 'self'; script-src 'self' 'unsafe-inline'"),
-  true,
-  "CSP validator must detect the prohibited unsafe-inline token"
+const parseDirectives = value => new Map(
+  value.split(";").map(part => part.trim()).filter(Boolean).map(part => {
+    const [name, ...tokens] = part.split(/\\s+/);
+    return [name, tokens];
+  })
 );
+const scriptAllowsInline = value => {
+  const directives = parseDirectives(value);
+  const fallback = directives.get("script-src") ?? directives.get("default-src") ?? [];
+  const effective = name => directives.get(name) ?? fallback;
+  return ["script-src-elem", "script-src-attr"].some(name => effective(name).includes("'unsafe-inline'"));
+};
+assert.ok(parseDirectives(cspHeader?.value || "").get("script-src")?.includes("'self'"), "Vercel script-src must allow same-origin scripts");
+assert.equal(scriptAllowsInline(cspHeader?.value || ""), false, "Vercel CSP must reject inline scripts and event handlers");
+assert.equal(scriptAllowsInline("default-src 'self'; script-src 'self' 'unsafe-inline'"), true, "CSP validator must detect unsafe-inline in script-src");
+assert.equal(scriptAllowsInline("default-src 'self'; script-src 'self'; script-src-elem 'unsafe-inline'"), true, "CSP validator must detect unsafe-inline overriding script elements");
+assert.equal(scriptAllowsInline("default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'"), true, "CSP validator must detect unsafe-inline overriding script attributes");
 assert.ok(cspHeader?.value.includes("frame-ancestors 'none'"), "Vercel CSP must prevent framing");
 for (const marker of [
   "function syncNativeProgress(profile)",
