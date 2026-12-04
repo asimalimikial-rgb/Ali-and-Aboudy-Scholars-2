@@ -91,7 +91,32 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
   try{window.AAS2Native.resetPracticeProgress(profile,requestId)}catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress reset could not start.")}
  }
 };const manager=document.getElementById("assessment-manager");if(manager)manager.onclick=async()=>{if(await parentGate()){A.learner=S.profile||"ali";A.bookId="";A.unitId="";A.lessonId="";A.skillId="";A.editId=null;assessmentManager()}};document.querySelectorAll("[data-run-assessment]").forEach(b=>b.onclick=()=>startAssessment(b.dataset.runAssessment))}
-function subject(){const list=S.data.books.filter(b=>b.learner===S.profile&&(b.subjects||[]).includes(S.subject));const mapped=new Set(S.data.books.filter(x=>x.learner===S.profile).flatMap(x=>Array.isArray(x.activityIds)?x.activityIds:[]));const extraItems=acts().filter(a=>a.domain===S.subject&&!mapped.has(a.id));const extras=groups(extraItems);APP.innerHTML=header("← All subjects")+banner()+'<div class="section-head"><div><h2>'+(META[S.subject]?.[0]||"📚")+' '+esc(S.subject)+'</h2><p>Choose one of your books.</p></div></div>'+(list.length?'<section class="book-grid">'+list.map(bookCard).join("")+'</section>':'<div class="empty-card">No book is linked to this subject yet.</div>')+'<div class="section-head"><div><h2>Extra practice · '+extraItems.length+'</h2><p>'+extras.length+' skill collections · '+extraItems.length+' activities not assigned to a book lesson.</p></div></div><section class="collection-grid">'+extras.map(g=>collectionCard(g)).join("")+'</section>';back(dashboard);document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>{S.book=b.dataset.book;bookPage()});wireCollections(subject)}
+function subject(){
+ const list=S.data.books.filter(b=>b.learner===S.profile&&(b.subjects||[]).includes(S.subject));
+ const mapped=new Set(S.data.books.filter(x=>x.learner===S.profile).flatMap(x=>Array.isArray(x.activityIds)?x.activityIds:[]));
+ const supplementary=(S.data.supplementarySources||[]).filter(source=>(source.learner===S.profile||source.learnerPath===(S.profile==="ali"?"KG2":"GRADE_2"))&&(source.lessons||[]).some(lesson=>(lesson.activityIds||[]).some(id=>{const a=acts().find(item=>item.id===id);return a&&a.domain===S.subject&&!mapped.has(id)})));
+ const supplementaryIds=new Set(supplementary.flatMap(source=>source.activityIds||[]));
+ const extraItems=acts().filter(a=>a.domain===S.subject&&!mapped.has(a.id)&&!supplementaryIds.has(a.id));
+ const extras=groups(extraItems);
+ const supplementaryMarkup=supplementary.map(source=>{
+  const lessonCards=(source.lessons||[]).map(lesson=>{
+   const items=(lesson.activityIds||[]).map(id=>acts().find(a=>a.id===id)).filter(a=>a&&a.domain===S.subject&&!mapped.has(a.id));
+   if(!items.length)return "";
+   return '<button class="collection-card" data-supplementary-source="'+esc(source.sourceId)+'" data-supplementary-lesson="'+esc(lesson.lessonId)+'"><span class="book-cover">✨</span><span class="collection-copy"><h3>'+esc(lesson.title)+'</h3><p>'+items.length+' activities · Original enrichment</p></span><span class="collection-go">→</span></button>';
+  }).join("");
+  return lessonCards?'<section class="supplementary-section"><div class="section-head"><div><h2>'+esc(source.title)+'</h2><p>Original AAS2 supplementary learning · Separate from publisher textbook lessons</p></div></div><div class="collection-grid">'+lessonCards+'</div></section>':"";
+ }).join("");
+ APP.innerHTML=header("← All subjects")+banner()+'<div class="section-head"><div><h2>'+(META[S.subject]?.[0]||"📚")+' '+esc(S.subject)+'</h2><p>Choose one of your books.</p></div></div>'+(list.length?'<section class="book-grid">'+list.map(bookCard).join("")+'</section>':'<div class="empty-card">No book is linked to this subject yet.</div>')+supplementaryMarkup+'<div class="section-head"><div><h2>Extra practice · '+extraItems.length+'</h2><p>'+extras.length+' skill collections · '+extraItems.length+' activities not assigned to a book lesson.</p></div></div><section class="collection-grid">'+extras.map(g=>collectionCard(g)).join("")+'</section>';
+ back(dashboard);
+ document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>{S.book=b.dataset.book;bookPage()});
+ document.querySelectorAll("[data-supplementary-source]").forEach(b=>b.onclick=()=>{
+  const source=(S.data.supplementarySources||[]).find(item=>item.sourceId===b.dataset.supplementarySource);
+  const lesson=source?.lessons?.find(item=>item.lessonId===b.dataset.supplementaryLesson);
+  const items=(lesson?.activityIds||[]).map(id=>acts().find(a=>a.id===id)).filter(a=>a&&a.domain===S.subject&&!mapped.has(a.id));
+  if(items.length)practice(items,lesson.title,subject);
+ });
+ wireCollections(subject);
+}
 function bookCard(b){const a=ART[b.bookId]||["📘","#6a9bd4","#edf4ff"];const status=b.bookId==="macmillan-science-level2"?"Five units · mapped lessons":b.unitMode==="PUBLISHER_SEQUENCE"?"Publisher sequence · mapped lessons":b.unitMode==="SKILL_COLLECTIONS"?"Skill collections · unit sequence not verified":"Book sequence not verified";const count=Array.isArray(b.activityIds)?b.activityIds.length:0;return '<button class="book-card" data-book="'+esc(b.bookId)+'"><span class="book-art" style="--book-accent:'+a[1]+';--book-tint:'+a[2]+'"><b>'+a[0]+'</b><small>'+esc(b.title)+'</small></span><span class="book-copy"><strong>'+esc(b.title)+'</strong><small>'+esc(b.publisher)+'</small><span class="book-count">'+count+' mapped activities</span><span class="book-status">'+status+'</span></span><span class="collection-go">→</span></button>'}
 function collectionCard(g){return '<button class="collection-card" data-skill="'+esc(g.id)+'"><span class="book-cover">✨</span><span class="collection-copy"><h3>'+esc(g.title)+'</h3><p>'+g.items.length+' activities · Explore this skill</p></span><span class="collection-go">→</span></button>'}
 function wireCollections(backFn){document.querySelectorAll("[data-skill]").forEach(b=>b.onclick=()=>{const g=groups(acts()).find(x=>x.id===b.dataset.skill);if(g)practice(g.items,g.title,backFn)})}
