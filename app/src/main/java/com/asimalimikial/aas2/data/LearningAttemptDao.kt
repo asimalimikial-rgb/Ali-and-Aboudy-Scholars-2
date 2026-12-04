@@ -18,7 +18,7 @@ interface LearningAttemptDao {
     @Query("SELECT * FROM learning_attempts WHERE attemptId = :attemptId LIMIT 1")
     suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity?
 
-    @Query("DELETE FROM learning_attempts WHERE learnerId = :learnerId AND isCorrect IS NOT NULL")
+    @Query("DELETE FROM learning_attempts WHERE learnerId = :learnerId AND contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL")
     suspend fun deletePracticeForLearner(learnerId: String)
 
     @Query(
