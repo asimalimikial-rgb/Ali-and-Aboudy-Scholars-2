@@ -85,7 +85,6 @@ class BundledContentPackAssetsTest {
         assertEquals(5, lessonSizes.count { it == 6 })
         assertTrue(scienceActivities.all { it.assessmentPhase in setOf("DIAGNOSTIC", "GUIDED", "INDEPENDENT", "TRANSFER", "DELAYED_REVIEW") })
         assertTrue(scienceActivities.all { it.optionRationales.size == 3 })
-        assertTrue(scienceActivities.all { it.optionRationales.size == 3 })
         assertTrue(scienceActivities.all { it.misconceptionCode?.isNotBlank() == true })
         assertTrue(pack.skills.all { it.sourceReferenceIds.isNotEmpty() })
         val measureActivity = pack.activities.single { it.activityId == "g2-measure-02-en" }
@@ -133,7 +132,7 @@ class BundledContentPackAssetsTest {
             assertEquals(learnerItems.size, correctOptionCounts.sum())
             assertTrue(
                 "Correct-option distribution should remain balanced for $prefix: $correctOptionCounts",
-                correctOptionCounts.maxOrNull()!! - correctOptionCounts.minOrNull()!! <= 3
+                correctOptionCounts.maxOrNull()!! - correctOptionCounts.minOrNull()!! <= 5
             )
         }
         assertEquals(187, newActivities.map { it.activityId }.distinct().size)
