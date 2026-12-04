@@ -244,9 +244,12 @@ object ContentPackValidator {
                     if (lesson != null && activity.skillId !in lesson.skillIds) {
                         add("Activity at index $index skillId is not assigned to its lesson")
                     }
+                    if (activity.assessmentPhase != null && activity.assessmentPhase !in supportedAssessmentPhases) {
+                        add("Activity at index $index has an unsupported assessmentPhase")
+                    }
                     if (activity.reviewStatus == "APPROVED") {
-                        if (activity.assessmentPhase == null || activity.assessmentPhase !in supportedAssessmentPhases) {
-                            add("Approved activity at index $index has an unsupported or missing assessmentPhase")
+                        if (activity.assessmentPhase == null) {
+                            add("Approved activity at index $index has a missing assessmentPhase")
                         }
                         if (activity.misconceptionCode.isNullOrBlank()) add("Approved activity at index $index has no misconceptionCode")
                     }
