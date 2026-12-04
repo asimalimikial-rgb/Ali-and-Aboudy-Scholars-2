@@ -116,10 +116,20 @@ function analyzePack(learnerPath) {
 
     const catalogBook = catalog.books.find((item) => item.bookId === book.bookId)
       ?? (catalog.companionLearningPaths ?? []).find((item) => item.pathId === book.bookId);
+    const coreMappedIds = declaredIds.filter((id) => {
+      const activity = library.activities.find((item) => item.id === id);
+      return activity && (!activity.reviewStatus || activity.reviewStatus === "APPROVED");
+    });
+    const companionPracticeIds = declaredIds.filter((id) => {
+      const activity = library.activities.find((item) => item.id === id);
+      return activity && String(activity.reviewStatus ?? "").startsWith("AI_APPROVED");
+    });
     rows.push({
       bookId: book.bookId,
       title: book.title,
       declaredActivityIds: declaredIds.length,
+      coreMappedActivityIds: coreMappedIds.length,
+      companionPracticeActivityIds: companionPracticeIds.length,
       presentInRuntimePack: declaredIds.filter((id) => runtimeIds.has(id)).length,
       lessonMappedActivityIds: lessonSet.size,
       catalogRuntimeMapped: catalogBook?.runtimeMappedActivities ?? null,
