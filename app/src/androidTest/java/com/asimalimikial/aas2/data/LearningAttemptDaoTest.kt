@@ -134,6 +134,17 @@ class LearningAttemptDaoTest {
             feedbackText = "Adult observation note"
         )
         database.learningAttemptDao().insert(guidedObservation)
+        val nativeScoredAttempt = LearningAttemptEntity(
+            attemptId = "native-scored-0001",
+            learnerId = "ali",
+            activityId = "native-q1",
+            skillId = "science",
+            isCorrect = true,
+            usedHint = false,
+            createdAtEpochMillis = 18L,
+            contentPackId = "aas2-kg2-foundation"
+        )
+        database.learningAttemptDao().insert(nativeScoredAttempt)
 
         val attempt = LearningAttemptEntity(
             attemptId = "web-request-0001",
@@ -143,7 +154,8 @@ class LearningAttemptDaoTest {
             isCorrect = false,
             usedHint = true,
             createdAtEpochMillis = 20L,
-            isFinalAttempt = false
+            isFinalAttempt = false,
+            contentPackId = "web-learning-library"
         )
         assertTrue(database.learningAttemptDao().insertIfAbsent(attempt) > 0L)
         assertEquals(-1L, database.learningAttemptDao().insertIfAbsent(attempt))
@@ -153,8 +165,8 @@ class LearningAttemptDaoTest {
         snapshots.deleteForLearner("ali")
         assertNull(snapshots.findForLearner("ali"))
         val remaining = database.learningAttemptDao().observeForLearner("ali").first()
-        assertEquals(listOf(guidedObservation), remaining)
-        assertEquals("Adult observation note", remaining.single().feedbackText)
+        assertEquals(setOf(guidedObservation.attemptId, nativeScoredAttempt.attemptId), remaining.map { it.attemptId }.toSet())
+        assertEquals("Adult observation note", remaining.single { it.attemptId == guidedObservation.attemptId }.feedbackText)
     }
 
 }
