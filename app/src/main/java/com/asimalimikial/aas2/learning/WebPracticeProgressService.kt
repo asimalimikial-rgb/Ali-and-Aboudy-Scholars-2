@@ -36,10 +36,6 @@ class WebPracticeProgressService(
     private val lastAttemptTimestamp = AtomicLong(0L)
     private val progressMutationMutex = Mutex()
 
-    private companion object {
-        const val WEB_CONTENT_PACK_ID = "web-learning-library"
-    }
-
     suspend fun synchronize(learnerId: String, legacyProgressJson: String?): String {
         requireLearnerId(learnerId)
         return progressMutationMutex.withLock {
@@ -324,6 +320,7 @@ class WebPracticeProgressService(
     }
 
     private companion object {
+        const val WEB_CONTENT_PACK_ID = "web-learning-library"
         const val LEGACY_STORAGE_UNAVAILABLE = "__AAS2_LEGACY_STORAGE_UNAVAILABLE__"
     }
 
