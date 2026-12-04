@@ -43,7 +43,7 @@ for (const book of library.books) {
   });
   assert.equal(coreRuntimeIds.length, book.runtimeMappedActivities, `${book.bookId}: core runtime count differs from approved mapped IDs`);
   if (book.bookId in expectedCounts) {
-    assert.equal(ids.length, expectedCounts[book.bookId], `${book.bookId}: unexpected mapped activity count`);
+    assert.equal(coreRuntimeIds.length, expectedCounts[book.bookId], `${book.bookId}: unexpected core mapped activity count`);
   }
 
   const lessonIds = (book.units ?? []).flatMap(unit =>
