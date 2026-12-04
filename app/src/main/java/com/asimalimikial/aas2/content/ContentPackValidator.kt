@@ -147,7 +147,9 @@ object ContentPackValidator {
             pack.supplementarySources.forEachIndexed { index, source ->
                 if (source.title.isBlank() || source.sourceType.isBlank()) add("Supplementary source at index $index has blank title or sourceType")
                 if (source.learnerPath != null && source.learnerPath != pack.learnerPath) add("Supplementary source at index $index belongs to a different learner path")
-                if (source.runtimeMappedActivityCount < 0) add("Supplementary source at index $index has a negative runtime activity count")
+                if (source.runtimeMappedActivityCount < 0 || source.runtimeMappedActivityCount != source.activityIds.size) {
+                    add("Supplementary source at index $index runtimeMappedActivityCount must match its unique activityIds")
+                }
                 if (source.activityIds.size != source.activityIds.toSet().size) add("Supplementary source at index $index repeats activity IDs")
                 val unit = knownUnits[source.unitId]
                 if (unit == null || unit.bookId != null || unit.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") != true) {
@@ -162,6 +164,15 @@ object ContentPackValidator {
                     }
                     if (sourceLesson.skillIds.any { it !in skillIds }) add("Supplementary lesson ${sourceLesson.lessonId} references an unknown skill")
                     if (sourceLesson.activityIds.any { it !in runtimeActivityIds }) add("Supplementary lesson ${sourceLesson.lessonId} references a missing activity")
+                    val mappedLessonActivityIds = source.activityIds.filter { activityId ->
+                        pack.activities.singleOrNull { it.activityId == activityId }?.lessonId == sourceLesson.lessonId
+                    }
+                    if (mappedLessonActivityIds.isEmpty()) {
+                        add("Supplementary lesson ${sourceLesson.lessonId} has no runtime activities")
+                    }
+                    if (sourceLesson.activityIds.isNotEmpty() && sourceLesson.activityIds.toSet() != mappedLessonActivityIds.toSet()) {
+                        add("Supplementary lesson ${sourceLesson.lessonId} activityIds must match runtime activity mappings")
+                    }
                 }
                 source.activityIds.forEach { activityId ->
                     val activity = pack.activities.singleOrNull { it.activityId == activityId }
