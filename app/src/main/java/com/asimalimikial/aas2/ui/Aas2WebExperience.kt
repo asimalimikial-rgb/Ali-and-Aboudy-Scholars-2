@@ -84,7 +84,7 @@ private class Aas2NativeBridge(
             val learnerName = if (learnerId == "ali") "Ali" else "Aboudy"
             AlertDialog.Builder(webView.context)
                 .setTitle("Reset $learnerName practice progress?")
-                .setMessage("Only scored practice attempts will be cleared. Adult guided-task observations and parent assessment records will be kept.")
+                .setMessage("Only WebView practice history will be cleared. Book-based learning attempts, adult guided-task observations and parent assessment records will be kept.")
                 .setNegativeButton(android.R.string.cancel) { _, _ ->
                     dispatch(
                         "window.__aas2ResetResult",
