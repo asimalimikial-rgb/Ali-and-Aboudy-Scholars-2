@@ -514,9 +514,9 @@
       "originalCorrectOption": "Solids keep their own shape",
       "proposedCorrectOption": "Solids keep their own shape",
       "proposedOptionRationales": {
-        "a": "Solids generally keep their own shape.",
-        "b": "Solids do not take the shape of every container.",
-        "c": "Solids do not flow like liquids."
+        "a": "Solids keep their own shape, so they do not take the shape of every container.",
+        "b": "Solids keep their own shape and do not flow like liquids.",
+        "c": "Correct. Solids keep their own shape."
       },
       "proposedMisconceptionCode": "SCI_G2_X01_011",
       "assessmentPhase": "GUIDED",
@@ -534,7 +534,7 @@
       },
       "reviewStatus": "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT",
       "runtimeMappingApplied": true,
-      "reviewNote": "Question, single answer key, distractors, rationale and original enrichment lesson mapping reviewed. Approved only for the clearly labelled AAS2 supplementary path, not Macmillan core scope."
+      "reviewNote": "Correct answer remains option c. Each distractor rationale now explains the misconception for its own option. Visual and listening QA remain pending device acceptance."
     },
     {
       "activityId": "new-aboudy-science-012",
