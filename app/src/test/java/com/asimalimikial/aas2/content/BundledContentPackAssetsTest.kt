@@ -66,6 +66,11 @@ class BundledContentPackAssetsTest {
         assertTrue(pack.books.any { it.bookId == "macmillan-science-level2" })
         assertEquals(49, pack.units.size)
         assertEquals(90, pack.lessons.size)
+        assertEquals(3, pack.supplementarySources.size)
+        val supplementaryUnits = pack.units.filter { it.bookId == null }
+        assertEquals(3, supplementaryUnits.size)
+        assertTrue(supplementaryUnits.all { it.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") == true && it.sourceReferenceIds.isNotEmpty() })
+        assertTrue(pack.supplementarySources.all { source -> source.activityIds.size == source.runtimeMappedActivityCount })
         assertEquals(12, pack.units.count { it.bookId == "english-world-level-2" })
         assertEquals(12, pack.units.count { it.bookId == "macmillan-mathematics-level-2a" })
         assertEquals(12, pack.units.count { it.bookId == "macmillan-mathematics-level-2b" })
