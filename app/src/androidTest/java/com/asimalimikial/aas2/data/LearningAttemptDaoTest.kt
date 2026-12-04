@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
@@ -70,6 +72,7 @@ class LearningAttemptDaoTest {
             .first()
 
         assertEquals(listOf("ali-attempt-1"), aliAttempts.map { it.attemptId })
+        assertTrue(aliAttempts.single().isFinalAttempt)
         assertEquals(listOf("aboudy-attempt-1"), aboudyAttempts.map { it.attemptId })
         assertEquals(1, database.learningAttemptDao().countForLearner("ali"))
         assertEquals(1, database.learningAttemptDao().countForLearner("aboudy"))
@@ -94,4 +97,76 @@ class LearningAttemptDaoTest {
             // Expected: the learnerId foreign key protects data integrity.
         }
     }
+    @Test
+    fun webProgressSnapshotAndAttemptWritesAreIdempotentAndLearnerScoped() = runBlocking {
+        val profiles = database.learnerProfileDao()
+        profiles.insertDefaultsIfMissing(
+            listOf(
+                LearnerProfileEntity("ali", "Ali", "KG2"),
+                LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+            )
+        )
+        val snapshots = database.legacyProgressSnapshotDao()
+        val snapshot = LegacyProgressSnapshotEntity(
+            learnerId = "ali",
+            answered = 3,
+            correct = 2,
+            bestStreak = 2,
+            attempts = 4,
+            seenJson = """["q1","q2","q3"]""",
+            needsReviewJson = """["q3"]""",
+            baselineAttemptIdsJson = "[]",
+            importedAtEpochMillis = 10L
+        )
+
+        assertTrue(snapshots.insertIfAbsent(snapshot) > 0L)
+        assertEquals(-1L, snapshots.insertIfAbsent(snapshot))
+        assertEquals(snapshot, snapshots.findForLearner("ali"))
+
+        val guidedObservation = LearningAttemptEntity(
+            attemptId = "guided-observation-0001",
+            learnerId = "ali",
+            activityId = "guided-task-1",
+            skillId = "handwriting",
+            isCorrect = null,
+            usedHint = false,
+            createdAtEpochMillis = 19L,
+            feedbackText = "Adult observation note"
+        )
+        database.learningAttemptDao().insert(guidedObservation)
+        val nativeScoredAttempt = LearningAttemptEntity(
+            attemptId = "native-scored-0001",
+            learnerId = "ali",
+            activityId = "native-q1",
+            skillId = "science",
+            isCorrect = true,
+            usedHint = false,
+            createdAtEpochMillis = 18L,
+            contentPackId = "aas2-kg2-foundation"
+        )
+        database.learningAttemptDao().insert(nativeScoredAttempt)
+
+        val attempt = LearningAttemptEntity(
+            attemptId = "web-request-0001",
+            learnerId = "ali",
+            activityId = "q4",
+            skillId = "counting",
+            isCorrect = false,
+            usedHint = true,
+            createdAtEpochMillis = 20L,
+            isFinalAttempt = false,
+            contentPackId = "web-learning-library"
+        )
+        assertTrue(database.learningAttemptDao().insertIfAbsent(attempt) > 0L)
+        assertEquals(-1L, database.learningAttemptDao().insertIfAbsent(attempt))
+        assertEquals(attempt, database.learningAttemptDao().findByAttemptId(attempt.attemptId))
+
+        database.learningAttemptDao().deletePracticeForLearner("ali")
+        snapshots.deleteForLearner("ali")
+        assertNull(snapshots.findForLearner("ali"))
+        val remaining = database.learningAttemptDao().observeForLearner("ali").first()
+        assertEquals(setOf(guidedObservation.attemptId, nativeScoredAttempt.attemptId), remaining.map { it.attemptId }.toSet())
+        assertEquals("Adult observation note", remaining.single { it.attemptId == guidedObservation.attemptId }.feedbackText)
+    }
+
 }

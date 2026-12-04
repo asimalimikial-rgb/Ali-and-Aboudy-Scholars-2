@@ -1,0 +1,524 @@
+{
+  "version": "0.1",
+  "reviewedAt": "2026-12-02",
+  "reviewType": "AI-assisted question-by-question audit of earlier pilot activities",
+  "summary": {
+    "total": 19,
+    "approved": 18,
+    "revisionRequired": 1,
+    "runtimeMapped": 18,
+    "excludedFromRuntime": 1
+  },
+  "records": [
+    {
+      "activityId": "kg2-count-01-en",
+      "learner": "ali",
+      "subject": "Mathematics",
+      "prompt": "Ali has 3 mangoes. How many mangoes does he have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": "3",
+      "reviewStatus": "REVISE_PROMPT_AND_REGENERATE_AUDIO",
+      "runtimeEligible": false,
+      "reviewNote": "The prompt states the answer before asking the child. Replace the prompt with 'Count the mangoes.' while retaining the existing illustration, then regenerate matching prompt audio before returning it to runtime."
+    },
+    {
+      "activityId": "kg2-count-02-en",
+      "learner": "ali",
+      "subject": "Early Numeracy",
+      "prompt": "How many stars are there? ★ ★ ★ ★",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": "4",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U01",
+      "lessonId": "MXSKG-U01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "kg2-shape-01-en",
+      "learner": "ali",
+      "subject": "Mathematics",
+      "prompt": "Which shape has three sides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Circle"
+        },
+        {
+          "id": "b",
+          "text": "Square"
+        },
+        {
+          "id": "c",
+          "text": "Triangle"
+        }
+      ],
+      "correctAnswer": "Triangle",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U03",
+      "lessonId": "MXSKG-U03-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "kg2-shape-02-en",
+      "learner": "ali",
+      "subject": "Mathematics",
+      "prompt": "Which shape has four equal sides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Circle"
+        },
+        {
+          "id": "b",
+          "text": "Triangle"
+        },
+        {
+          "id": "c",
+          "text": "Square"
+        }
+      ],
+      "correctAnswer": "Square",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "maths-xpress-senior-kg",
+      "unitId": "MXSKG-U03",
+      "lessonId": "MXSKG-U03-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "kg2-sound-01-en",
+      "learner": "ali",
+      "subject": "Language and Communication",
+      "prompt": "Which word begins with the /s/ sound?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sun"
+        },
+        {
+          "id": "b",
+          "text": "ball"
+        },
+        {
+          "id": "c",
+          "text": "cat"
+        }
+      ],
+      "correctAnswer": "sun",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "hop-skip-jump-senior-kg",
+      "unitId": "HSJ-KG2-U02",
+      "lessonId": "HSJ-KG2-U02-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "kg2-sound-02-en",
+      "learner": "ali",
+      "subject": "Language and Communication",
+      "prompt": "Which word begins with the /m/ sound?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sun"
+        },
+        {
+          "id": "b",
+          "text": "moon"
+        },
+        {
+          "id": "c",
+          "text": "fish"
+        }
+      ],
+      "correctAnswer": "moon",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "hop-skip-jump-senior-kg",
+      "unitId": "HSJ-KG2-U02",
+      "lessonId": "HSJ-KG2-U02-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "kg2-plant-02-en",
+      "learner": "ali",
+      "subject": "Science and Discovery",
+      "prompt": "What should Ali give a thirsty plant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Water"
+        },
+        {
+          "id": "b",
+          "text": "A toy"
+        },
+        {
+          "id": "c",
+          "text": "A shoe"
+        }
+      ],
+      "correctAnswer": "Water",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-my-world-discovery-kg2",
+      "unitId": "MWD-KG2-U01",
+      "lessonId": "MWD-KG2-U01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-place-01-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "In 472, what is the value of the digit 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "70"
+        },
+        {
+          "id": "c",
+          "text": "700"
+        }
+      ],
+      "correctAnswer": "70",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-add-01-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "A basket has 26 oranges. Add 13 more. How many oranges are there now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "39"
+        },
+        {
+          "id": "b",
+          "text": "38"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        }
+      ],
+      "correctAnswer": "39",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-measure-01-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "A pencil is 14 cm long. A ruler is 20 cm long. Which is longer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pencil"
+        },
+        {
+          "id": "b",
+          "text": "The ruler"
+        },
+        {
+          "id": "c",
+          "text": "They are the same length"
+        }
+      ],
+      "correctAnswer": "The ruler",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-habitat-01-en",
+      "learner": "aboudy",
+      "subject": "Science",
+      "prompt": "Which place is a suitable habitat for a fish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A river"
+        },
+        {
+          "id": "b",
+          "text": "A dry desert"
+        },
+        {
+          "id": "c",
+          "text": "A hot oven"
+        }
+      ],
+      "correctAnswer": "A river",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-science-enrichment-grade2",
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-vocab-01-en",
+      "learner": "aboudy",
+      "subject": "English Language",
+      "prompt": "Choose the word to complete the sentence: The camel lives in the ____.",
+      "options": [
+        {
+          "id": "a",
+          "text": "desert"
+        },
+        {
+          "id": "b",
+          "text": "chair"
+        },
+        {
+          "id": "c",
+          "text": "spoon"
+        }
+      ],
+      "correctAnswer": "desert",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-sentence-01-en",
+      "learner": "aboudy",
+      "subject": "English Language",
+      "prompt": "Choose the correctly ordered English sentence.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The children are playing."
+        },
+        {
+          "id": "b",
+          "text": "Playing the children are."
+        },
+        {
+          "id": "c",
+          "text": "Are the children playing the."
+        }
+      ],
+      "correctAnswer": "The children are playing.",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-place-02-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "In 361, what is the value of the digit 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "600"
+        }
+      ],
+      "correctAnswer": "60",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-add-02-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "There are 34 red beads and 25 blue beads. How many beads are there altogether?",
+      "options": [
+        {
+          "id": "a",
+          "text": "58"
+        },
+        {
+          "id": "b",
+          "text": "59"
+        },
+        {
+          "id": "c",
+          "text": "69"
+        }
+      ],
+      "correctAnswer": "59",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L02",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-measure-02-en",
+      "learner": "aboudy",
+      "subject": "Mathematics",
+      "prompt": "A desk is 120 cm long. A table is 95 cm long. Which is longer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The desk"
+        },
+        {
+          "id": "b",
+          "text": "The table"
+        },
+        {
+          "id": "c",
+          "text": "They are the same length"
+        }
+      ],
+      "correctAnswer": "The desk",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-mathematics-enrichment-grade2",
+      "unitId": "AAS2-MATH-G2-X01",
+      "lessonId": "AAS2-MATH-G2-X01-L04",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-habitat-02-en",
+      "learner": "aboudy",
+      "subject": "Science",
+      "prompt": "Which place is a suitable habitat for a camel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A coral reef"
+        },
+        {
+          "id": "b",
+          "text": "A desert"
+        },
+        {
+          "id": "c",
+          "text": "A deep ocean"
+        }
+      ],
+      "correctAnswer": "A desert",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-science-enrichment-grade2",
+      "unitId": "SCI-G2-X01",
+      "lessonId": "SCI-G2-X01-L1",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-vocab-02-en",
+      "learner": "aboudy",
+      "subject": "English Language",
+      "prompt": "The sky is dark and the clouds are thick. It may ____.",
+      "options": [
+        {
+          "id": "a",
+          "text": "rain"
+        },
+        {
+          "id": "b",
+          "text": "read"
+        },
+        {
+          "id": "c",
+          "text": "swim"
+        }
+      ],
+      "correctAnswer": "rain",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L02",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    },
+    {
+      "activityId": "g2-sentence-02-en",
+      "learner": "aboudy",
+      "subject": "English Language",
+      "prompt": "Which sentence has the words in the correct order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Runs the fast dog."
+        },
+        {
+          "id": "b",
+          "text": "The dog runs fast."
+        },
+        {
+          "id": "c",
+          "text": "Fast the dog runs."
+        }
+      ],
+      "correctAnswer": "The dog runs fast.",
+      "reviewStatus": "AI_APPROVED_AND_MAPPED",
+      "runtimeEligible": true,
+      "sourceId": "aas2-english-enrichment-grade2",
+      "unitId": "AAS2-EN-G2-X01",
+      "lessonId": "AAS2-EN-G2-X01-L01",
+      "reviewNote": "Single answer key, distractor uniqueness, wording and age-level fit checked. Media references resolve to bundled files; physical-device playback/render acceptance remains pending."
+    }
+  ]
+}

@@ -53,8 +53,11 @@ jobs:
       - name: Check web application JavaScript syntax
         run: |
           node --check docs/app.js
+          node --check app/src/main/assets/learner/app.js
           node --check docs/sw.js
       - name: Validate web book-to-lesson mappings
         run: node tools/content/validate-learning-library.mjs
       - name: Validate parent assessment manager contract
         run: node tools/content/validate-assessment-manager.mjs
+      - name: Validate Room-backed Android progress bridge contract
+        run: node tools/content/validate-room-progress-bridge.mjs

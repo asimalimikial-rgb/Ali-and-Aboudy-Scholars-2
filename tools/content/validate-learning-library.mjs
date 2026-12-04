@@ -37,9 +37,13 @@ assert.equal(library.learners.find(item => item.id === "aboudy")?.level, "Grade 
 for (const book of library.books) {
   const ids = book.activityIds ?? [];
   assert.equal(new Set(ids).size, ids.length, `${book.bookId}: duplicate book activity IDs`);
-  assert.equal(ids.length, book.runtimeMappedActivities, `${book.bookId}: runtime count differs from mapped IDs`);
+  const coreRuntimeIds = ids.filter(id => {
+    const activity = activities.get(id);
+    return activity && (!activity.reviewStatus || activity.reviewStatus === "APPROVED");
+  });
+  assert.equal(coreRuntimeIds.length, book.runtimeMappedActivities, `${book.bookId}: core runtime count differs from approved mapped IDs`);
   if (book.bookId in expectedCounts) {
-    assert.equal(ids.length, expectedCounts[book.bookId], `${book.bookId}: unexpected mapped activity count`);
+    assert.equal(coreRuntimeIds.length, expectedCounts[book.bookId], `${book.bookId}: unexpected core mapped activity count`);
   }
 
   const lessonIds = (book.units ?? []).flatMap(unit =>

@@ -1,0 +1,21 @@
+package com.asimalimikial.aas2.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+@Dao
+interface LegacyProgressSnapshotDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun replace(snapshot: LegacyProgressSnapshotEntity)
+
+    @Query("SELECT * FROM legacy_progress_snapshots WHERE learnerId = :learnerId LIMIT 1")
+    suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity?
+
+    @Query("DELETE FROM legacy_progress_snapshots WHERE learnerId = :learnerId")
+    suspend fun deleteForLearner(learnerId: String)
+}

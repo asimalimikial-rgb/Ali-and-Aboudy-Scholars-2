@@ -20,7 +20,7 @@
     },
     "stagingOnlyBookCount": 0
   },
-  "releaseGate": "INTEGRATED_PENDING_PEDAGOGY_AND_MEDIA_QA",
+  "releaseGate": "AI_REVIEWED_PENDING_DEVICE_MEDIA_ACCEPTANCE_AND_EDITION_CONFIRMATION",
   "requiredChecks": [
     "recalculate every answer key",
     "check number range and prerequisite sequence",
@@ -57,15 +57,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U01-L01"
+      "lessonId": "MM2A-U01-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u01-02",
@@ -94,15 +95,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U01-L01"
+      "lessonId": "MM2A-U01-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u02-01",
@@ -131,15 +133,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U02-L01"
+      "lessonId": "MM2A-U02-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u02-02",
@@ -168,15 +171,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U02-L01"
+      "lessonId": "MM2A-U02-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u03-01",
@@ -205,15 +209,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U03-L01"
+      "lessonId": "MM2A-U03-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u03-02",
@@ -242,15 +247,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U03-L01"
+      "lessonId": "MM2A-U03-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u04-01",
@@ -279,15 +285,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U04-L01"
+      "lessonId": "MM2A-U04-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u04-02",
@@ -316,15 +323,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U04-L01"
+      "lessonId": "MM2A-U04-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u05-01",
@@ -353,15 +361,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U05-L01"
+      "lessonId": "MM2A-U05-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u05-02",
@@ -390,15 +399,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U05-L01"
+      "lessonId": "MM2A-U05-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u06-01",
@@ -427,15 +437,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U06-L01"
+      "lessonId": "MM2A-U06-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u06-02",
@@ -464,15 +475,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U06-L01"
+      "lessonId": "MM2A-U06-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u07-01",
@@ -501,15 +513,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U07-L01"
+      "lessonId": "MM2A-U07-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u07-02",
@@ -538,15 +551,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U07-L01"
+      "lessonId": "MM2A-U07-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u08-01",
@@ -575,15 +589,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U08-L01"
+      "lessonId": "MM2A-U08-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u08-02",
@@ -612,15 +627,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U08-L01"
+      "lessonId": "MM2A-U08-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u09-01",
@@ -649,15 +665,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U09-L01"
+      "lessonId": "MM2A-U09-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u09-02",
@@ -686,15 +703,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U09-L01"
+      "lessonId": "MM2A-U09-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u10-01",
@@ -723,15 +741,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U10-L01"
+      "lessonId": "MM2A-U10-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u10-02",
@@ -760,15 +779,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U10-L01"
+      "lessonId": "MM2A-U10-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u11-01",
@@ -797,15 +817,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U11-L01"
+      "lessonId": "MM2A-U11-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u11-02",
@@ -834,15 +855,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U11-L01"
+      "lessonId": "MM2A-U11-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u12-01",
@@ -871,15 +893,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U12-L01"
+      "lessonId": "MM2A-U12-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2a-mm2a-u12-02",
@@ -908,15 +931,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2A-U12-L01"
+      "lessonId": "MM2A-U12-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u13-01",
@@ -945,15 +969,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U13-L01"
+      "lessonId": "MM2B-U13-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u13-02",
@@ -982,15 +1007,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U13-L01"
+      "lessonId": "MM2B-U13-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u14-01",
@@ -1019,15 +1045,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U14-L01"
+      "lessonId": "MM2B-U14-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u14-02",
@@ -1056,15 +1083,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U14-L01"
+      "lessonId": "MM2B-U14-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u15-01",
@@ -1093,15 +1121,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U15-L01"
+      "lessonId": "MM2B-U15-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u15-02",
@@ -1130,15 +1159,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U15-L01"
+      "lessonId": "MM2B-U15-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u16-01",
@@ -1167,15 +1197,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U16-L01"
+      "lessonId": "MM2B-U16-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u16-02",
@@ -1204,15 +1235,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U16-L01"
+      "lessonId": "MM2B-U16-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u17-01",
@@ -1241,15 +1273,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U17-L01"
+      "lessonId": "MM2B-U17-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u17-02",
@@ -1278,15 +1311,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U17-L01"
+      "lessonId": "MM2B-U17-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u18-01",
@@ -1315,15 +1349,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U18-L01"
+      "lessonId": "MM2B-U18-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u18-02",
@@ -1352,15 +1387,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U18-L01"
+      "lessonId": "MM2B-U18-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u19-01",
@@ -1389,15 +1425,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U19-L01"
+      "lessonId": "MM2B-U19-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u19-02",
@@ -1426,15 +1463,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U19-L01"
+      "lessonId": "MM2B-U19-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u20-01",
@@ -1463,15 +1501,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U20-L01"
+      "lessonId": "MM2B-U20-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u20-02",
@@ -1500,15 +1539,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U20-L01"
+      "lessonId": "MM2B-U20-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u21-01",
@@ -1537,15 +1577,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U21-L01"
+      "lessonId": "MM2B-U21-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u21-02",
@@ -1574,15 +1615,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U21-L01"
+      "lessonId": "MM2B-U21-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u22-01",
@@ -1611,15 +1653,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U22-L01"
+      "lessonId": "MM2B-U22-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u22-02",
@@ -1648,15 +1691,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U22-L01"
+      "lessonId": "MM2B-U22-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u23-01",
@@ -1685,15 +1729,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U23-L01"
+      "lessonId": "MM2B-U23-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u23-02",
@@ -1722,15 +1767,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U23-L01"
+      "lessonId": "MM2B-U23-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u24-01",
@@ -1759,15 +1805,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U24-L01"
+      "lessonId": "MM2B-U24-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-2b-mm2b-u24-02",
@@ -1796,15 +1843,16 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_CONTENT_PENDING_FAMILY_EDITION_CONFIRMATION",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
-      "lessonId": "MM2B-U24-L01"
+      "lessonId": "MM2B-U24-L01",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u01-01",
@@ -1833,16 +1881,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U01-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u01-02",
@@ -1871,16 +1920,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U01-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u01-03",
@@ -1909,16 +1959,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U01-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u02-01",
@@ -1947,16 +1998,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U02-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u02-02",
@@ -1985,16 +2037,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U02-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u02-03",
@@ -2023,16 +2076,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U02-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u03-01",
@@ -2061,16 +2115,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U03-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u03-02",
@@ -2099,16 +2154,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U03-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u03-03",
@@ -2137,16 +2193,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U03-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u04-01",
@@ -2175,16 +2232,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U04-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u04-02",
@@ -2213,16 +2271,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U04-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u04-03",
@@ -2251,16 +2310,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U04-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u05-01",
@@ -2289,16 +2349,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U05-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u05-02",
@@ -2327,16 +2388,17 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 2,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U05-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     },
     {
       "activityId": "aas2-xpress2-mx2-g2-u05-03",
@@ -2365,20 +2427,29 @@
       "feedbackCorrect": "Great work! Keep thinking.",
       "feedbackIncorrect": "Good effort. Try once more.",
       "difficulty": 1,
-      "reviewStatus": "INTEGRATED_PENDING_PEDAGOGY_QA",
+      "reviewStatus": "AI_APPROVED_AAS2_COMPANION_PRACTICE",
       "sourceType": "ORIGINAL_AAS2_AUTHORED",
       "sourceReferences": [
         "AAS2-ORIGINAL-AUTHORED",
         "IM-K12-MATH-2019-2021"
       ],
-      "mediaStatus": "PENDING_ASSET_PIPELINE",
+      "mediaStatus": "RUNTIME_ASSETS_PRESENT_DEVICE_ACCEPTANCE_PENDING",
       "runtimeEligible": true,
       "lessonId": "MX2-G2-U05-L01",
-      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC"
+      "scopeMappingType": "AAS2_COMPANION_PATH_NOT_PUBLISHER_TOC",
+      "reviewNote": "Question and answer key reviewed; calculations, units and distractors checked. Content approved for practice. Do not claim exact Macmillan edition/page alignment until the family's book ISBN/edition is confirmed."
     }
   ],
   "packVersion": "0.4.8",
   "companionPathOnlyBookIds": [
     "maths-xpress-book-2"
-  ]
+  ],
+  "reviewMetadata": {
+    "reviewedAt": "2026-12-02",
+    "reviewType": "AI-assisted question-by-question arithmetic and pedagogy review",
+    "approvedCount": 63,
+    "revisionRequired": 0,
+    "mediaAudit": "All 63 question-image, prompt-audio, option-audio and feedback-audio references resolve to bundled repository assets; device rendering/playback remains pending.",
+    "alignmentCaveat": "48 Mathematics 2A/2B items are content-approved but exact family edition alignment remains pending ISBN/edition confirmation. 15 Maths Xpress Book 2 items are approved only as AAS2 companion practice."
+  }
 }

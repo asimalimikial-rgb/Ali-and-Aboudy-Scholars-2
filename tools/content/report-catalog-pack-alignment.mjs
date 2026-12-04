@@ -41,6 +41,7 @@ function analyzePack(learnerPath) {
   }
   const explicitOwner = new Map();
   const rows = [];
+  const supplementaryRows = [];
   const unassigned = [];
   const skillCandidates = new Map();
 
@@ -115,15 +116,69 @@ function analyzePack(learnerPath) {
 
     const catalogBook = catalog.books.find((item) => item.bookId === book.bookId)
       ?? (catalog.companionLearningPaths ?? []).find((item) => item.pathId === book.bookId);
+    const coreMappedIds = declaredIds.filter((id) => {
+      const activity = library.activities.find((item) => item.id === id);
+      return activity && (!activity.reviewStatus || activity.reviewStatus === "APPROVED");
+    });
+    const companionPracticeIds = declaredIds.filter((id) => {
+      const activity = library.activities.find((item) => item.id === id);
+      return activity && String(activity.reviewStatus ?? "").startsWith("AI_APPROVED");
+    });
     rows.push({
       bookId: book.bookId,
       title: book.title,
       declaredActivityIds: declaredIds.length,
+      coreMappedActivityIds: coreMappedIds.length,
+      companionPracticeActivityIds: companionPracticeIds.length,
       presentInRuntimePack: declaredIds.filter((id) => runtimeIds.has(id)).length,
       lessonMappedActivityIds: lessonSet.size,
       catalogRuntimeMapped: catalogBook?.runtimeMappedActivities ?? null,
       catalogStatus: catalogBook?.status ?? catalogBook?.scopeStatus ?? "not found",
     });
+  }
+
+  for (const source of library.supplementarySources ?? []) {
+    if (source.learner === learnerPath.toLowerCase() || source.learnerPath === learnerPath) {
+      const sourceIds = source.activityIds ?? [];
+      const sourceLessonIds = new Set((source.lessons ?? []).map((lesson) => lesson.lessonId));
+      for (const activityId of sourceIds) {
+        const activity = pack.activities.find((item) => item.activityId === activityId);
+        if (!activity) {
+          structuralErrors.push(`${source.sourceId} references missing runtime activity ${activityId}`);
+          continue;
+        }
+        if (activity.sourceId !== source.sourceId) {
+          structuralErrors.push(`${activityId} sourceId does not match ${source.sourceId}`);
+        }
+        if (activity.unitId !== source.unitId) {
+          structuralErrors.push(`${activityId} is not mapped to supplementary unit ${source.unitId}`);
+        }
+        if (!sourceLessonIds.has(activity.lessonId)) {
+          structuralErrors.push(`${activityId} has no lesson in supplementary source ${source.sourceId}`);
+        }
+        const lesson = runtimeLessons.get(activity.lessonId);
+        if (lesson && lesson.unitId !== source.unitId) {
+          structuralErrors.push(`${activityId} lesson ${activity.lessonId} belongs to unit ${lesson.unitId}, not supplementary unit ${source.unitId}`);
+        }
+        if (!lesson || !(lesson.skillIds ?? []).includes(activity.skillId)) {
+          structuralErrors.push(`${activityId} skill ${activity.skillId} is not attached to its runtime supplementary lesson`);
+        }
+        const previous = explicitOwner.get(activityId);
+        if (previous && previous !== source.sourceId) {
+          structuralErrors.push(`Activity ${activityId} is assigned to both ${previous} and ${source.sourceId}`);
+        } else {
+          explicitOwner.set(activityId, source.sourceId);
+        }
+      }
+      const catalogSource = (catalog.companionLearningPaths ?? []).find((item) => item.pathId === source.sourceId);
+      supplementaryRows.push({
+        sourceId: source.sourceId,
+        title: source.title,
+        declaredActivityIds: sourceIds.length,
+        runtimeActivityIds: sourceIds.filter((id) => runtimeIds.has(id)).length,
+        catalogRuntimeMapped: catalogSource?.runtimeMappedActivities ?? null,
+      });
+    }
   }
 
   for (const activity of pack.activities) {
@@ -174,6 +229,7 @@ function analyzePack(learnerPath) {
     explicitActivitiesPresent: [...explicitOwner.keys()].filter((id) => runtimeIds.has(id)).length,
     additionalPracticeOrUnassignedCount: unassigned.length,
     rows,
+    supplementaryRows,
     unassignedBySkill: [...skillCandidates.entries()].map(([skillId, group]) => ({
       skillId,
       count: group.count,
@@ -188,7 +244,7 @@ const errors = reports.flatMap((report) => report.structuralErrors);
 const lines = [
   "## AAS2 canonical book-to-runtime alignment (explicit activity IDs)",
   "",
-  "The canonical source is docs/data/learning-library.json. Book-level activityIds are authoritative; lesson activityIds must match them exactly. Skill-to-lesson inference is shown only as a diagnostic hint for activities intentionally outside book scope.",
+  "The canonical source is docs/data/learning-library.json. Book-level activityIds and explicit AAS2 supplementarySources are authoritative; lesson/source mappings must match the runtime pack. Publisher-book mapping is never inferred from skill similarity.",
   "",
   "| Pack | Runtime activities | Explicit book activities | Additional / unassigned |",
   "|---|---:|---:|---:|",
@@ -201,6 +257,10 @@ const lines = [
     "|---|---:|---:|---:|---:|---|",
     ...r.rows.map((row) => `|${row.bookId}|${row.declaredActivityIds}|${row.presentInRuntimePack}|${row.lessonMappedActivityIds}|${row.catalogRuntimeMapped ?? "n/a"}|${row.catalogStatus}|`),
     "",
+    "| Supplementary source | Declared IDs | Runtime IDs found | Catalog runtime count |",
+    "|---|---:|---:|---:|",
+    ...r.supplementaryRows.map((row) => `|${row.sourceId}|${row.declaredActivityIds}|${row.runtimeActivityIds}|${row.catalogRuntimeMapped ?? "n/a"}|`),
+    "",
     "Unassigned runtime activities grouped by skill (candidate book links are hints only):",
     ...r.unassignedBySkill.map((group) => `- ${group.skillId}: ${group.count}; candidate books: ${group.candidateBookIds.join(", ") || "none"}`),
     "",
@@ -208,7 +268,7 @@ const lines = [
   errors.length ? "### Structural errors" : "### Structural integrity",
   ...(errors.length ? errors.map((error) => `- ${error}`) : ["No duplicate assignments, missing runtime activity IDs, or book/lesson mapping mismatches found."]),
   "",
-  "> This report never rewrites catalog counts, book statuses, or content packs. Activities not explicitly assigned to a book remain visible as additional practice, pilot, or enrichment candidates until a human curriculum review assigns them.",
+  "> This report never rewrites catalog counts, book statuses, or content packs. AAS2 supplementary sources are distinct from publisher textbook mapping. Revision-required items remain in staging and are excluded from the runtime packs.",
 ];
 
 const report = lines.join("\n");

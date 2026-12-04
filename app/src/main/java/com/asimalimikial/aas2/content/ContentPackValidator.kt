@@ -9,7 +9,7 @@ object ContentPackValidator {
     private val supportedLearnerPaths = setOf("KG2", "GRADE_2")
     private val supportedActivityTypes = setOf("SINGLE_CHOICE")
     private val supportedLanguages = setOf("en", "ar")
-    private val supportedReviewStatuses = setOf("APPROVED", "REVIEW_PENDING", "REJECTED")
+    private val supportedReviewStatuses = setOf("APPROVED", "REVIEW_PENDING", "REJECTED", "AI_APPROVED_AND_MAPPED", "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE", "AI_APPROVED_AS_ADDITIONAL_PRACTICE", "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT")
     private val supportedAssessmentPhases = setOf(
         "DIAGNOSTIC", "GUIDED", "INDEPENDENT", "TRANSFER", "DELAYED_REVIEW"
     )
@@ -18,7 +18,8 @@ object ContentPackValidator {
         "REDISTRIBUTION_ALLOWED",
         "ADAPTATION_ALLOWED",
         "PERMISSION_REQUIRED",
-        "PROHIBITED"
+        "PROHIBITED",
+        "ORIGINAL_CONTENT"
     )
 
     fun validate(pack: ContentPack): ContentPackValidation {
@@ -31,13 +32,18 @@ object ContentPackValidator {
             if (pack.sourceReferences.isEmpty()) add("A content pack must contain at least one source reference")
 
             val sourceIds = pack.sourceReferences.map { it.sourceReferenceId }
+            val supplementarySourceIds = pack.supplementarySources.map { it.sourceId }
+            if (supplementarySourceIds.any(String::isBlank) || supplementarySourceIds.size != supplementarySourceIds.toSet().size) {
+                add("Supplementary source IDs must be nonblank and unique")
+            }
             if (sourceIds.any(String::isBlank)) add("sourceReferenceId must not be blank")
             if (sourceIds.size != sourceIds.toSet().size) add("sourceReferenceId values must be unique")
 
             pack.sourceReferences.forEachIndexed { index, source ->
                 if (source.title.isBlank()) add("Source at index $index has an empty title")
                 if (source.publisher.isBlank()) add("Source at index $index has an empty publisher")
-                if (!isValidHttpsUrl(source.url)) add("Source at index $index must have a valid HTTPS URL")
+                if (source.url != null && !isValidHttpsUrl(source.url)) add("Source at index $index must have a valid HTTPS URL")
+                if (source.url == null && source.usageRights != "ORIGINAL_CONTENT") add("Source at index $index may omit URL only for original project-authored content")
                 if (source.license.isBlank()) add("Source at index $index has no license or rights statement")
                 if (source.licenseUrl != null && !isValidHttpsUrl(source.licenseUrl)) {
                     add("Source at index $index has an invalid HTTPS license URL")
@@ -96,7 +102,19 @@ object ContentPackValidator {
                 }
 
                 pack.units.forEachIndexed { index, unit ->
-                    if (unit.bookId !in bookIds) add("Unit at index $index references an unknown bookId")
+                    if (unit.bookId == null) {
+                        if (unit.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") != true) {
+                            add("Unit at index $index may omit bookId only when explicitly classified as original supplementary content")
+                        }
+                        if (unit.sourceReferenceIds.isEmpty() || unit.sourceReferenceIds.any { it !in sourceIds }) {
+                            add("Supplementary unit at index $index must reference known sourceReferenceIds")
+                        }
+                    } else if (unit.bookId !in bookIds) {
+                        add("Unit at index $index references an unknown bookId")
+                    }
+                    if (unit.sourceReferenceIds.any { it !in sourceIds }) {
+                        add("Unit at index $index references an unknown sourceReferenceId")
+                    }
                     if (unit.title.isBlank() || unit.sequence < 1) add("Unit at index $index has invalid title or sequence")
                     if (unit.lessonIds.isEmpty() || unit.lessonIds.size != unit.lessonIds.toSet().size) {
                         add("Unit at index $index must list unique lesson IDs")
@@ -111,11 +129,56 @@ object ContentPackValidator {
                         add("Lesson at index $index must list unique skill IDs")
                     }
                     if (lesson.skillIds.any { it !in skillIds }) add("Lesson at index $index references an unknown skillId")
+                    if (lesson.sourceReferenceIds.any { it !in sourceIds }) {
+                        add("Lesson at index $index references an unknown sourceReferenceId")
+                    }
                 }
                 pack.units.forEachIndexed { index, unit ->
                     val lessonsForUnit = pack.lessons.filter { it.unitId == unit.unitId }.map { it.lessonId }.toSet()
                     if (unit.lessonIds.toSet() != lessonsForUnit) {
                         add("Unit at index $index lessonIds must match lessons assigned to the unit")
+                    }
+                }
+            }
+
+            val runtimeActivityIds = pack.activities.map { it.activityId }.toSet()
+            val knownUnits = pack.units.associateBy { it.unitId }
+            val knownLessons = pack.lessons.associateBy { it.lessonId }
+            pack.supplementarySources.forEachIndexed { index, source ->
+                if (source.title.isBlank() || source.sourceType.isBlank()) add("Supplementary source at index $index has blank title or sourceType")
+                if (source.learnerPath != null && source.learnerPath != pack.learnerPath) add("Supplementary source at index $index belongs to a different learner path")
+                if (source.runtimeMappedActivityCount < 0 || source.runtimeMappedActivityCount != source.activityIds.size) {
+                    add("Supplementary source at index $index runtimeMappedActivityCount must match its unique activityIds")
+                }
+                if (source.activityIds.size != source.activityIds.toSet().size) add("Supplementary source at index $index repeats activity IDs")
+                val unit = knownUnits[source.unitId]
+                if (unit == null || unit.bookId != null || unit.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") != true) {
+                    add("Supplementary source at index $index must map to a declared original supplementary unit")
+                }
+                val lessonIds = source.lessons.map { it.lessonId }
+                if (lessonIds.isEmpty() || lessonIds.size != lessonIds.toSet().size) add("Supplementary source at index $index must declare unique lessons")
+                source.lessons.forEach { sourceLesson ->
+                    val runtimeLesson = knownLessons[sourceLesson.lessonId]
+                    if (runtimeLesson == null || runtimeLesson.unitId != source.unitId) {
+                        add("Supplementary lesson ${sourceLesson.lessonId} must belong to source unit ${source.unitId}")
+                    }
+                    if (sourceLesson.skillIds.any { it !in skillIds }) add("Supplementary lesson ${sourceLesson.lessonId} references an unknown skill")
+                    if (sourceLesson.activityIds.any { it !in runtimeActivityIds }) add("Supplementary lesson ${sourceLesson.lessonId} references a missing activity")
+                    val mappedLessonActivityIds = source.activityIds.filter { activityId ->
+                        pack.activities.singleOrNull { it.activityId == activityId }?.lessonId == sourceLesson.lessonId
+                    }
+                    if (mappedLessonActivityIds.isEmpty()) {
+                        add("Supplementary lesson ${sourceLesson.lessonId} has no runtime activities")
+                    }
+                    if (sourceLesson.activityIds.isNotEmpty() && sourceLesson.activityIds.toSet() != mappedLessonActivityIds.toSet()) {
+                        add("Supplementary lesson ${sourceLesson.lessonId} activityIds must match runtime activity mappings")
+                    }
+                }
+                source.activityIds.forEach { activityId ->
+                    val activity = pack.activities.singleOrNull { it.activityId == activityId }
+                    if (activity == null) add("Supplementary source ${source.sourceId} references missing activity ${activityId}")
+                    else if (activity.sourceId != source.sourceId || activity.unitId != source.unitId || activity.lessonId !in lessonIds) {
+                        add("Supplementary activity ${activityId} does not match its declared source, unit and lesson")
                     }
                 }
             }
@@ -166,7 +229,7 @@ object ContentPackValidator {
                 val hasBookMetadata = activity.bookId != null || activity.unitId != null || activity.lessonId != null
                 if (hasBookMetadata) {
                     val knownBookIds = pack.books.map { it.bookId }.toSet()
-                    if (activity.bookId == null || activity.bookId !in knownBookIds) {
+                    if (activity.bookId != null && activity.bookId !in knownBookIds) {
                         add("Activity at index $index references an unknown bookId")
                     }
                     val unit = activity.unitId?.let { id -> pack.units.singleOrNull { it.unitId == id } }
@@ -174,14 +237,22 @@ object ContentPackValidator {
                     if (unit == null) add("Activity at index $index references an unknown unitId")
                     if (lesson == null) add("Activity at index $index references an unknown lessonId")
                     if (unit != null && unit.bookId != activity.bookId) add("Activity at index $index bookId does not match its unit")
+                    if (activity.bookId == null && unit?.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") != true) {
+                        add("Activity at index $index may omit bookId only when mapped to an explicitly supplementary unit")
+                    }
                     if (lesson != null && lesson.unitId != activity.unitId) add("Activity at index $index unitId does not match its lesson")
                     if (lesson != null && activity.skillId !in lesson.skillIds) {
                         add("Activity at index $index skillId is not assigned to its lesson")
                     }
-                    if (activity.assessmentPhase == null || activity.assessmentPhase !in supportedAssessmentPhases) {
-                        add("Activity at index $index has an unsupported or missing assessmentPhase")
+                    if (activity.assessmentPhase != null && activity.assessmentPhase !in supportedAssessmentPhases) {
+                        add("Activity at index $index has an unsupported assessmentPhase")
                     }
-                    if (activity.misconceptionCode.isNullOrBlank()) add("Activity at index $index has no misconceptionCode")
+                    if (activity.reviewStatus == "APPROVED") {
+                        if (activity.assessmentPhase == null) {
+                            add("Approved activity at index $index has a missing assessmentPhase")
+                        }
+                        if (activity.misconceptionCode.isNullOrBlank()) add("Approved activity at index $index has no misconceptionCode")
+                    }
                     if (activity.promptImageAssetPath.isNullOrBlank()) add("Activity at index $index has no unique prompt image")
                     if (activity.promptAudioAssetPath.isNullOrBlank()) add("Activity at index $index has no prompt audio")
                     if (activity.feedbackCorrectAudioAssetPath.isNullOrBlank() ||
@@ -199,9 +270,10 @@ object ContentPackValidator {
                     if (activity.feedbackIncorrectAudioAssetPath != null && !isSafeAssetPath(activity.feedbackIncorrectAudioAssetPath)) {
                         add("Activity at index $index contains an unsafe incorrect-feedback audio path")
                     }
-                    if (activity.optionRationales.keys != optionIds.toSet() ||
-                        activity.optionRationales.values.any(String::isBlank)
-                    ) add("Activity at index $index must have one nonblank rationale for each option")
+                    if (activity.reviewStatus == "APPROVED" &&
+                        (activity.optionRationales.keys != optionIds.toSet() ||
+                            activity.optionRationales.values.any(String::isBlank))
+                    ) add("Approved activity at index $index must have one nonblank rationale for each option")
                 }
             }
         if (pack.schemaVersion == 4) {

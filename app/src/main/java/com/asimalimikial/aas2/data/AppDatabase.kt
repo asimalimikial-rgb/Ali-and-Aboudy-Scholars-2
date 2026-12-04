@@ -8,14 +8,16 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [
         LearnerProfileEntity::class,
-        LearningAttemptEntity::class
+        LearningAttemptEntity::class,
+        LegacyProgressSnapshotEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun learnerProfileDao(): LearnerProfileDao
     abstract fun learningAttemptDao(): LearningAttemptDao
+    abstract fun legacyProgressSnapshotDao(): LegacyProgressSnapshotDao
 
     companion object {
         @Volatile
@@ -28,7 +30,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "scholars-learning.db"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_2)
                     .build()
                     .also { instance = it }
             }

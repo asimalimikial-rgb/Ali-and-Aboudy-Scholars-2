@@ -47,11 +47,11 @@
     <string name="practice_summary_accuracy">Accuracy: %1$d%%</string>
     <string name="practice_summary_hint_breakdown">Correct without hints: %1$d · with hints: %2$d</string>
 
-    <string name="activity_check_answer_en">Check answer</string>
-    <string name="activity_check_answer_ar">تحقق من الإجابة</string>
-    <string name="activity_saving_answer_en">Saving answer…</string>
-    <string name="activity_saving_answer_ar">جارٍ حفظ الإجابة…</string>
-    <string name="activity_save_error_en">Your answer could not be saved. Please try again.</string>
+    <string name="activity_check_answer_en" translatable="false">Check answer</string>
+    <string name="activity_check_answer_ar" translatable="false">تحقق من الإجابة</string>
+    <string name="activity_saving_answer_en" translatable="false">Saving answer…</string>
+    <string name="activity_saving_answer_ar" translatable="false">جارٍ حفظ الإجابة…</string>
+    <string name="activity_save_error_en" translatable="false">Your answer could not be saved. Please try again.</string>
     <string name="activity_try_again">Try again</string>
     <string name="activity_next_question">Next question →</string>
     <string name="activity_finish_lesson">Finish lesson</string>
@@ -78,7 +78,7 @@
     <string name="parent_gate_description">Confirm your device screen lock to open the parent dashboard.</string>
     <string name="parent_gate_setup_title">Device lock required</string>
     <string name="parent_gate_setup_message">Set a PIN, password or pattern in Android screen-lock settings before opening the parent dashboard. The learning activities remain available without this setup.</string>
-    <string name="activity_save_error_ar">تعذر حفظ إجابتك. حاول مرة أخرى.</string>
+    <string name="activity_save_error_ar" translatable="false">تعذر حفظ إجابتك. حاول مرة أخرى.</string>
     <string name="picture_answer_option">Picture option</string>
 
     <string name="parent_settings_button">Parent settings</string>

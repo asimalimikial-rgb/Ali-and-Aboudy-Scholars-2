@@ -14,7 +14,8 @@ data class ContentPack(
     val books: List<BookDefinition> = emptyList(),
     val units: List<UnitDefinition> = emptyList(),
     val lessons: List<LessonDefinition> = emptyList(),
-    val guidedTasks: List<GuidedTaskDefinition> = emptyList()
+    val guidedTasks: List<GuidedTaskDefinition> = emptyList(),
+    val supplementarySources: List<SupplementarySourceDefinition> = emptyList()
 )
 
 @Serializable
@@ -29,11 +30,13 @@ data class BookDefinition(
 @Serializable
 data class UnitDefinition(
     val unitId: String,
-    val bookId: String,
+    val bookId: String?,
     val title: String,
     val sequence: Int,
     val lessonIds: List<String>,
-    val reviewStatus: String? = null
+    val reviewStatus: String? = null,
+    val sourceReferenceIds: List<String> = emptyList(),
+    val scopeStatus: String? = null
 )
 
 @Serializable
@@ -43,7 +46,30 @@ data class LessonDefinition(
     val title: String,
     val sequence: Int,
     val skillIds: List<String>,
-    val reviewStatus: String? = null
+    val reviewStatus: String? = null,
+    val sourceReferenceIds: List<String> = emptyList()
+)
+
+@Serializable
+data class SupplementarySourceDefinition(
+    val sourceId: String,
+    val title: String,
+    val learner: String,
+    val sourceType: String,
+    val unitId: String,
+    val lessons: List<SupplementaryLessonDefinition>,
+    val runtimeMappedActivityCount: Int,
+    val scopeNote: String? = null,
+    val activityIds: List<String> = emptyList(),
+    val learnerPath: String? = null
+)
+
+@Serializable
+data class SupplementaryLessonDefinition(
+    val lessonId: String,
+    val title: String,
+    val skillIds: List<String> = emptyList(),
+    val activityIds: List<String> = emptyList()
 )
 
 @Serializable
@@ -78,7 +104,7 @@ data class ContentSourceReference(
     val sourceReferenceId: String,
     val title: String,
     val publisher: String,
-    val url: String,
+    val url: String? = null,
     val license: String,
     val licenseUrl: String? = null,
     val attribution: String? = null,
@@ -111,7 +137,13 @@ data class ActivityDefinition(
     val feedbackIncorrectAudioAssetPath: String? = null,
     val reviewStatus: String? = null,
     val reviewedAt: String? = null,
-    val reviewNotes: String? = null
+    val reviewNotes: String? = null,
+    // Provenance and curriculum-gating metadata retained by the bundled content packs.
+    val sourceId: String? = null,
+    val sourceTitle: String? = null,
+    val sourceType: String? = null,
+    val curriculumStatus: String? = null,
+    val runtimeEligible: Boolean? = null
 )
 
 @Serializable

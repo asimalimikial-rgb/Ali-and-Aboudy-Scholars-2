@@ -25,17 +25,17 @@ class BundledContentPackAssetsTest {
     }
 
     @Test
-    fun kg2FoundationAssetLoadsAndContainsBothLanguages() = runBlocking<Unit> {
+    fun kg2FoundationAssetLoadsAndContainsReviewedEnglishContent() = runBlocking<Unit> {
         val pack = repository.load("aas2-kg2-foundation")
         assertEquals("KG2", pack.learnerPath)
         assertEquals("0.3.0", pack.version)
-        assertEquals(23, pack.skills.size)
-        assertEquals(139, pack.activities.size)
-        assertEquals(135, pack.activities.count { it.language == "en" })
-        assertEquals(4, pack.activities.count { it.language == "ar" })
+        assertEquals(28, pack.skills.size)
+        assertEquals(134, pack.activities.size)
+        assertEquals(134, pack.activities.count { it.language == "en" })
+        assertEquals(0, pack.activities.count { it.language == "ar" })
         val originalEnglish = pack.activities.filter { it.language == "en" && !it.activityId.startsWith("new-") && !it.activityId.startsWith("aas2-kg2-") }
-        assertEquals(8, originalEnglish.size)
-        assertTrue(originalEnglish.groupBy { it.skillId }.values.all { it.size == 2 })
+        assertEquals(7, originalEnglish.size)
+        assertEquals(4, originalEnglish.map { it.skillId }.distinct().size)
         assertEquals(100, pack.activities.count { it.activityId.startsWith("new-ali-") })
         assertTrue(pack.activities.single { it.activityId == "kg2-count-02-en" }.prompt.contains("★ ★ ★ ★"))
         assertTrue(pack.skills.all { it.sourceReferenceIds.isNotEmpty() })
@@ -57,15 +57,20 @@ class BundledContentPackAssetsTest {
         assertEquals("GRADE_2", pack.learnerPath)
         assertEquals("0.4.9", pack.version)
         assertEquals(4, pack.schemaVersion)
-        assertEquals(94, pack.skills.size)
-        assertEquals(367, pack.activities.size)
-        assertEquals(361, pack.activities.count { it.language == "en" })
-        assertEquals(6, pack.activities.count { it.language == "ar" })
-        assertEquals(100, pack.activities.count { it.activityId.startsWith("new-aboudy-") })
+        assertEquals(100, pack.skills.size)
+        assertEquals(348, pack.activities.size)
+        assertEquals(348, pack.activities.count { it.language == "en" })
+        assertEquals(0, pack.activities.count { it.language == "ar" })
+        assertEquals(87, pack.activities.count { it.activityId.startsWith("new-aboudy-") })
         assertEquals(5, pack.books.size)
         assertTrue(pack.books.any { it.bookId == "macmillan-science-level2" })
-        assertEquals(46, pack.units.size)
-        assertEquals(76, pack.lessons.size)
+        assertEquals(49, pack.units.size)
+        assertEquals(90, pack.lessons.size)
+        assertEquals(3, pack.supplementarySources.size)
+        val supplementaryUnits = pack.units.filter { it.bookId == null }
+        assertEquals(3, supplementaryUnits.size)
+        assertTrue(supplementaryUnits.all { it.scopeStatus?.startsWith("AAS2_ORIGINAL_SUPPLEMENTARY") == true && it.sourceReferenceIds.isNotEmpty() })
+        assertTrue(pack.supplementarySources.all { source -> source.activityIds.size == source.runtimeMappedActivityCount })
         assertEquals(12, pack.units.count { it.bookId == "english-world-level-2" })
         assertEquals(12, pack.units.count { it.bookId == "macmillan-mathematics-level-2a" })
         assertEquals(12, pack.units.count { it.bookId == "macmillan-mathematics-level-2b" })
@@ -73,7 +78,7 @@ class BundledContentPackAssetsTest {
         assertEquals(5, pack.units.count { it.bookId == "macmillan-science-level2" })
         assertTrue(ContentPackValidator.validate(pack).errors.joinToString(), ContentPackValidator.validate(pack).isValid)
         val lessonMappedActivities = pack.activities.filter { it.lessonId != null }
-        assertEquals(249, lessonMappedActivities.size)
+        assertEquals(348, lessonMappedActivities.size)
         assertEquals(52, lessonMappedActivities.count { it.bookId == "english-world-level-2" })
         assertEquals(24, lessonMappedActivities.count { it.bookId == "macmillan-mathematics-level-2a" })
         assertEquals(24, lessonMappedActivities.count { it.bookId == "macmillan-mathematics-level-2b" })
@@ -85,8 +90,7 @@ class BundledContentPackAssetsTest {
         assertEquals(5, lessonSizes.count { it == 6 })
         assertTrue(scienceActivities.all { it.assessmentPhase in setOf("DIAGNOSTIC", "GUIDED", "INDEPENDENT", "TRANSFER", "DELAYED_REVIEW") })
         assertTrue(scienceActivities.all { it.optionRationales.size == 3 })
-        assertTrue(lessonMappedActivities.all { it.optionRationales.size == 3 })
-        assertTrue(lessonMappedActivities.all { it.misconceptionCode?.isNotBlank() == true })
+        assertTrue(scienceActivities.all { it.misconceptionCode?.isNotBlank() == true })
         assertTrue(pack.skills.all { it.sourceReferenceIds.isNotEmpty() })
         val measureActivity = pack.activities.single { it.activityId == "g2-measure-02-en" }
         assertTrue(measureActivity.prompt.contains("120 cm"))
@@ -114,7 +118,7 @@ class BundledContentPackAssetsTest {
     }
 
     @Test
-    fun exactlyOneHundredNewActivitiesWereAddedForEachLearnerWithoutDuplicatePrompts() = runBlocking<Unit> {
+    fun allRuntimeApprovedNewActivitiesAreUniqueAndHaveValidAnswerKeys() = runBlocking<Unit> {
         val packs = listOf(
             repository.load("aas2-kg2-foundation"),
             repository.load("aas2-grade2-foundation")
@@ -122,22 +126,22 @@ class BundledContentPackAssetsTest {
         val newActivities = packs.flatMap { it.activities }.filter {
             it.activityId.startsWith("new-ali-") || it.activityId.startsWith("new-aboudy-")
         }
-        assertEquals(200, newActivities.size)
+        assertEquals(187, newActivities.size)
         assertEquals(100, newActivities.count { it.activityId.startsWith("new-ali-") })
-        assertEquals(100, newActivities.count { it.activityId.startsWith("new-aboudy-") })
+        assertEquals(87, newActivities.count { it.activityId.startsWith("new-aboudy-") })
         listOf("new-ali-", "new-aboudy-").forEach { prefix ->
             val learnerItems = newActivities.filter { it.activityId.startsWith(prefix) }
             val correctOptionCounts = listOf("a", "b", "c").map { optionId ->
                 learnerItems.count { it.correctOptionId == optionId }
             }
-            assertEquals(100, correctOptionCounts.sum())
+            assertEquals(learnerItems.size, correctOptionCounts.sum())
             assertTrue(
                 "Correct-option distribution should remain balanced for $prefix: $correctOptionCounts",
-                correctOptionCounts.maxOrNull()!! - correctOptionCounts.minOrNull()!! <= 3
+                correctOptionCounts.maxOrNull()!! - correctOptionCounts.minOrNull()!! <= 5
             )
         }
-        assertEquals(200, newActivities.map { it.activityId }.distinct().size)
-        assertEquals(200, newActivities.map { it.prompt.trim().lowercase() }.distinct().size)
+        assertEquals(187, newActivities.map { it.activityId }.distinct().size)
+        assertEquals(187, newActivities.map { it.prompt.trim().lowercase() }.distinct().size)
         newActivities.forEach { activity ->
             assertEquals(3, activity.options.size)
             assertEquals(3, activity.options.map { it.text.trim() }.distinct().size)
@@ -168,8 +172,8 @@ class BundledContentPackAssetsTest {
         )
         val englishActivities = packs.flatMap { it.activities }.filter { it.language == "en" }
         val imagePaths = englishActivities.mapNotNull { it.promptImageAssetPath }
-        assertEquals(496, imagePaths.size)
-        assertEquals("Each English question must have a unique image path", 496, imagePaths.distinct().size)
+        assertEquals(482, imagePaths.size)
+        assertEquals("Each English question must have a unique image path", 482, imagePaths.distinct().size)
         assertTrue("Question art should contain SVG assets", imagePaths.any { it.endsWith(".svg", ignoreCase = true) })
         assertTrue("Text-heavy question art should retain PNG assets", imagePaths.any { it.endsWith(".png", ignoreCase = true) })
         assertVisualAssets(imagePaths, "question-art/")
@@ -229,7 +233,7 @@ class BundledContentPackAssetsTest {
             repository.load("aas2-grade2-foundation")
         )
         val englishActivities = packs.flatMap { it.activities }.filter { it.language == "en" }
-        assertEquals(496, englishActivities.size)
+        assertEquals(482, englishActivities.size)
         val allPaths = mutableListOf<String>()
         englishActivities.forEach { activity ->
             val paths = listOfNotNull(

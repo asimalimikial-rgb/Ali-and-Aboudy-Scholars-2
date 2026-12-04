@@ -2,21 +2,21 @@
 
 **التطبيق التعليمي لعلي (KG2) وعبودي (Grade 2)**
 
-تطبيق تعليمي مستقل يعمل دون اتصال بالإنترنت (Offline-first)، ويجمع تطبيق Android أصلياً وتجربة ويب مرافقة. يستخدم محرك تعلم مشتركاً مع مسارين منفصلين لكل طفل؛ بحيث تبقى المواد والأنشطة والمحاولات والتقدم والتوصيات مستقلة.
+تطبيق تعليمي مستقل يعمل دون اتصال بالإنترنت (Offline-first) لعلي وعبودي. يستضيف Android التطبيق باستخدام Kotlin، بينما واجهة المتعلم الفعلية تعمل عبر WebView لمطابقة تجربة Vercel. يستخدم محرك تعلم مشتركاً مع مسارين منفصلين لكل طفل؛ بحيث تبقى المواد والأنشطة والمحاولات والتقدم والتوصيات مستقلة.
 
 > **اللغة:** العربية هي لغة هذا الدليل والوثائق الأساسية. يمكن فتح [الدليل الإنجليزي الكامل](README.en.md) عند الحاجة. داخل التطبيق، تُعرض واجهات ولي الأمر باللغة التي يختارها (اتباع لغة الجهاز / English / العربية)، بينما تظل أنشطة الطفل باللغة الإنجليزية وفق تصميم التعلم المعتمد.
 
 ## حالة المشروع
 
 - **الفرع الأساسي:** main، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **الدمج:** PR [#16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) لميزات محرك التعلم وLearning Studio، وPR [#17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) لإدارة التقييمات بواسطة ولي الأمر، كلاهما مدمج.
-- **مصدر الكود المعتمد:** main بعد دمج PR #16 و#17؛ إصدار Android v0.3.0 بُني من commit dafa2ea الذي اجتاز Android CI.
-- **Android CI:** نجح [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)، بما في ذلك JVM tests وتجميع التطبيق وملفات Android Test وفحوص Room وSHA-256 واختبارات API 35 على المحاكي.
+- **الدمج:** PR [#16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) لميزات محرك التعلم وLearning Studio، وPR [#17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) لإدارة التقييمات بواسطة ولي الأمر، كلاهما مدمج. مراجعة تقرير الكود الحالية محفوظة في PR #28، وتُراجع قبل دمجها.
+- **مصدر الكود المنشور:** main بعد دمج PR #16 و#17؛ آخر APK منشور هو Preview v0.3.0 من commit dafa2ea. قيمة المصدر الحالية في فرع المراجعة هي versionName 0.3.4 / versionCode 8 ولم تُنشر بعد.
+- **Android CI:** آخر تشغيل ناجح موثق على main هو [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165). مسار المراجعة يضيف lint وRoom schema v3 واختبارات الجسر قبل اعتماده.
 - **Content Validation:** نجح [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) على الالتزام الرئيسي الحالي.
 - **APK Debug:** نجح بناء وتسليم [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)، والإصدار 0.3.0 / versionCode 4.
 - **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app)؛ نشر Vercel للالتزام الحالي Ready.
 - **إدارة التقييمات:** أُدمجت في PR #17 وأُغلق Issue #14. التعريفات والنتائج ورمز PIN محلية في المتصفح، ولا توجد مزامنة سحابية.
-- **سجل العمل:** لا توجد Pull Requests أو Issues مفتوحة في المستودع حالياً.
+- **التوقيع والإنتاج:** نشر Production-signed APK أصبح يدوياً فقط عبر workflow_dispatch؛ لا يُنشر إصدار تلقائياً عند تعديل ملفات المصدر أو workflow.
 
 ### مسارات التعلم والكتب
 
@@ -51,8 +51,8 @@
 ## طريقة عمل التطبيق
 
 - تعلم دون اتصال بالإنترنت (Offline-first)؛ لا يحتاج المسار التعليمي الأساسي إلى حساب أو خدمة سحابية.
-- تطبيق Android أصلي باستخدام Kotlin وJetpack Compose.
-- تخزين محلي باستخدام Room وDataStore.
+- حاوية Android باستخدام Kotlin وJetpack Compose، وواجهة المتعلم الحالية عبر WebView للمحافظة على التطابق مع Vercel.
+- Room هو مصدر الحقيقة لتقدم الممارسة داخل Android؛ ويُستخدم localStorage فقط لمعاينة المتصفح/Vercel. DataStore لإعدادات التطبيق.
 - حزم محتوى JSON ذات إصدارات، مع التحقق من سلامة المحتوى والوسائط.
 - فصل بيانات علي عن عبودي، بما في ذلك المحاولات والتقدم.
 - محاولتان للإجابة عن السؤال؛ وبعد المحاولة الثانية الخاطئة تظهر الإجابة الصحيحة.
@@ -65,7 +65,7 @@
 
 ## البنية التقنية
 
-- **Android:** Kotlin، Jetpack Compose، Room، DataStore.
+- **Android:** Kotlin host، WebView learner runtime، Room لتقدم الممارسة، وDataStore لإعدادات التطبيق.
 - **المحتوى:** JSON versioned content packs.
 - **الويب:** كتالوج تعلم وملفات محلية قابلة للتخزين المؤقت Offline cache.
 - **الاختبارات:** JVM unit tests، والتحقق من المحتوى والوسائط، واختبارات Android على المحاكي؛ ويجب التمييز بينها وبين اختبار الجهاز الفعلي.
@@ -78,7 +78,7 @@
 gradle :app:testDebugUnitTest
 ```
 
-تشغّل GitHub Actions اختبارات Kotlin، وتجميع تطبيق Debug وملفات Android Test، والتحقق من مخططات Room، واختبارات المحاكي عند تفعيل مسار CI المناسب.
+تشغّل GitHub Actions اختبارات Kotlin وAndroid lint، وتجميع تطبيق Debug وملفات Android Test، والتحقق من مخططات Room، واختبارات API 35 على المحاكي. اختبار الهاتف الفعلي يظل بوابة قبول منفصلة.
 
 ## سياسة المشروع
 

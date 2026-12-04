@@ -1,12 +1,8 @@
 name: AAS2 signed production release
 
+# Production signing and publishing are deliberately manual. Routine source
+# merges or edits to this workflow must never publish a production release.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "app/build.gradle.kts"
-      - ".github/workflows/signed-release.yml"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +19,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate signing secrets
         shell: bash
@@ -43,13 +39,13 @@ jobs:
           echo "All four signing secrets are present (values are not displayed)."
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
@@ -57,7 +53,7 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "8.11.1"
 

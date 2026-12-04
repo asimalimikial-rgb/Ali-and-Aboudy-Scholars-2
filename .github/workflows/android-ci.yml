@@ -30,7 +30,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: aas2-source-ci-${{ github.ref }}
+  group: aas2-source-ci-v2-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -67,6 +67,9 @@ jobs:
       - name: Run JVM unit tests only
         run: gradle :app:testDebugUnitTest
 
+      - name: Run Android lint
+        run: gradle :app:lintDebug
+
       # Build-only validation: this creates a debug APK and Android test APK,
       # but does not sign/publish a release or execute device tests.
       - name: Compile debug app and instrumentation APKs
@@ -86,6 +89,7 @@ jobs:
 
       - name: Verify checked-in Room schema exports
         run: |
+          set -euo pipefail
           schema_dir=app/schemas/com.asimalimikial.aas2.data.AppDatabase
           for version in 1 2; do
             schema="$schema_dir/$version.json"
@@ -93,7 +97,32 @@ jobs:
             git ls-files --error-unmatch "$schema" >/dev/null
             git diff --exit-code -- "$schema"
           done
-          echo "Room schema v1 and v2 exports match the checked-in schemas."
+          schema="$schema_dir/3.json"
+          test -s "$schema"
+          git ls-files --error-unmatch "$schema" >/dev/null
+          echo "Room schema v3 generated-versus-committed diff:"
+          git diff -- "$schema" || true
+          python - <<'PY'
+          import json, pathlib, subprocess
+          path = "app/schemas/com.asimalimikial.aas2.data.AppDatabase/3.json"
+          generated = json.loads(pathlib.Path(path).read_text())
+          committed = json.loads(subprocess.check_output(["git", "show", f"HEAD:{path}"], text=True))
+          def normalized(value):
+              value = json.loads(json.dumps(value))
+              db = value["database"]
+              db.pop("identityHash", None)
+              db["setupQueries"] = [q.split(", '")[0] + ", '<identity-hash>')" if "identity_hash" in q else q for q in db["setupQueries"]]
+              return value
+          assert generated["database"]["version"] == 3
+          assert normalized(generated) == normalized(committed), "Room schema v3 structure differs from the checked-in export"
+          tables = {e["tableName"]: e for e in generated["database"]["entities"]}
+          assert "legacy_progress_snapshots" in tables
+          columns = {f["columnName"] for f in tables["legacy_progress_snapshots"]["fields"]}
+          assert {"learnerId", "answered", "correct", "bestStreak", "attempts", "seenJson", "needsReviewJson", "baselineAttemptIdsJson", "importedAtEpochMillis"} <= columns
+          attempt_columns = {f["columnName"] for f in tables["learning_attempts"]["fields"]}
+          assert "isFinalAttempt" in attempt_columns
+          print("Room schema v1, v2 and v3 exports match the checked-in schemas.")
+          PY
 
       - name: Enable KVM for Android emulator
         run: |
