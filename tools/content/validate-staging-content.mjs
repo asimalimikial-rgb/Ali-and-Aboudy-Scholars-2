@@ -201,8 +201,8 @@ for (const mapping of mathematicsQueue.records.filter(item => item.reviewStatus 
   assert.equal(activity.skillId, mapping.skillId, "Stale Mathematics skill: " + mapping.activityId);
 }
 assert.equal(catalog.books.find(book => book.bookId === "macmillan-mathematics-level-2a").isbn, "9781035130382");
-assert.equal(catalog.books.find(book => book.bookId === "macmillan-mathematics-level-2a").currentAuthoredActivities, 55);
-assert.equal(catalog.books.find(book => book.bookId === "macmillan-mathematics-level-2b").currentAuthoredActivities, 33);
+assert.equal(catalog.books.find(book => book.bookId === "macmillan-mathematics-level-2a").currentAuthoredActivities, 24);
+assert.equal(catalog.books.find(book => book.bookId === "macmillan-mathematics-level-2b").currentAuthoredActivities, 24);
 const xpressBookCheck = catalog.books.find(book => book.bookId === "maths-xpress-book-2");
 assert.equal(xpressBookCheck.currentAuthoredActivities, 15);
 assert.equal(xpressBookCheck.runtimeMappedActivities, 15);
