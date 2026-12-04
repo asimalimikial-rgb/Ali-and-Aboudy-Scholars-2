@@ -140,6 +140,12 @@ class WebPracticeProgressServiceTest {
         assertTrue(attempts.rows.none { it.learnerId == "ali" && it.contentPackId == "web-learning-library" && it.isCorrect != null })
         assertTrue(attempts.rows.any { it.attemptId == "ali-native-1" && it.isCorrect == true })
         assertTrue(attempts.rows.any { it.learnerId == "ali" && it.activityId == "guided-1" && it.feedbackText == "Held pencil with a stable grip" })
+        attempts.rows += LearningAttemptEntity(
+            "ali-guided-after-reset", "ali", "guided-2", "handwriting", null, false, 103L,
+            contentPackId = "aas2-kg2-foundation", feedbackText = "Writes letters independently"
+        )
+        val afterGuidedObservation = org.json.JSONObject(service.synchronize("ali", ""))
+        assertEquals(0, afterGuidedObservation.getInt("attempts"))
         assertTrue(attempts.rows.any { it.learnerId == "aboudy" })
         val tombstone = snapshots.findForLearner("ali")
         assertTrue(tombstone != null)
