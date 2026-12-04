@@ -111,7 +111,13 @@ data class ActivityDefinition(
     val feedbackIncorrectAudioAssetPath: String? = null,
     val reviewStatus: String? = null,
     val reviewedAt: String? = null,
-    val reviewNotes: String? = null
+    val reviewNotes: String? = null,
+    // Provenance and curriculum-gating metadata retained by the bundled content packs.
+    val sourceId: String? = null,
+    val sourceTitle: String? = null,
+    val sourceType: String? = null,
+    val curriculumStatus: String? = null,
+    val runtimeEligible: Boolean? = null
 )
 
 @Serializable
