@@ -9,7 +9,7 @@ object ContentPackValidator {
     private val supportedLearnerPaths = setOf("KG2", "GRADE_2")
     private val supportedActivityTypes = setOf("SINGLE_CHOICE")
     private val supportedLanguages = setOf("en", "ar")
-    private val supportedReviewStatuses = setOf("APPROVED", "REVIEW_PENDING", "REJECTED")
+    private val supportedReviewStatuses = setOf("APPROVED", "REVIEW_PENDING", "REJECTED", "AI_APPROVED_AND_MAPPED", "AI_APPROVED_AS_MY_WORLD_COMPANION_PRACTICE", "AI_APPROVED_AS_ADDITIONAL_PRACTICE", "AI_APPROVED_AS_AAS2_SUPPLEMENTARY_ENRICHMENT")
     private val supportedAssessmentPhases = setOf(
         "DIAGNOSTIC", "GUIDED", "INDEPENDENT", "TRANSFER", "DELAYED_REVIEW"
     )
@@ -18,7 +18,8 @@ object ContentPackValidator {
         "REDISTRIBUTION_ALLOWED",
         "ADAPTATION_ALLOWED",
         "PERMISSION_REQUIRED",
-        "PROHIBITED"
+        "PROHIBITED",
+        "ORIGINAL_CONTENT"
     )
 
     fun validate(pack: ContentPack): ContentPackValidation {
@@ -41,7 +42,8 @@ object ContentPackValidator {
             pack.sourceReferences.forEachIndexed { index, source ->
                 if (source.title.isBlank()) add("Source at index $index has an empty title")
                 if (source.publisher.isBlank()) add("Source at index $index has an empty publisher")
-                if (!isValidHttpsUrl(source.url)) add("Source at index $index must have a valid HTTPS URL")
+                if (source.url != null && !isValidHttpsUrl(source.url)) add("Source at index $index must have a valid HTTPS URL")
+                if (source.url == null && source.usageRights != "ORIGINAL_CONTENT") add("Source at index $index may omit URL only for original project-authored content")
                 if (source.license.isBlank()) add("Source at index $index has no license or rights statement")
                 if (source.licenseUrl != null && !isValidHttpsUrl(source.licenseUrl)) {
                     add("Source at index $index has an invalid HTTPS license URL")
