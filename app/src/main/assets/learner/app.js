@@ -1,6 +1,6 @@
 const URL_DATA="./data/learning-library.json",APP=document.getElementById("app");
 const S={data:null,profile:null,subject:null,book:null,queue:[],index:0,round:"",answered:false,attempts:0,streak:0,audioReady:false,nativeProgress:null,nativeProgressReady:false,nativeProgressSyncPending:false,pendingAttempt:false,pendingAttemptRequestId:null,failedAttemptRequest:null,hintUsed:false};
-let activeAudioPlayer=null,audioSequenceToken=0,questionRenderToken=0;
+let activeAudioPlayer=null,audioSequenceToken=0,questionRenderToken=0,practiceSessionToken=0;
 const META={"Early Numeracy":["🔢","Counting and number confidence"],"English":["📖","Sounds, words and reading"],"English Language":["📝","Vocabulary and sentences"],"Language and Communication":["🔤","Listening and first sounds"],"Mathematics":["🧩","Numbers, shapes and problem-solving"],"Science":["🔬","Explore the world around you"],"Science and Discovery":["🌱","Plants, nature and discovery"]};
 const ORDER=["Early Numeracy","English","English Language","Language and Communication","Mathematics","Science","Science and Discovery"];
 const ART={"macmillan-science-level2":["🌿","#70a77a","#edf7ec"],"hop-skip-jump-senior-kg":["🌈","#f2a08d","#fff0e9"],"maths-xpress-senior-kg":["🔢","#e8b84f","#fff5dc"],"english-world-level-2":["📚","#6a9bd4","#edf4ff"],"macmillan-mathematics-level-2a":["➗","#58aa9a","#eaf7f2"],"macmillan-mathematics-level-2b":["📐","#6489c5","#edf2ff"],"macmillan-science-level-2":["🌿","#70a77a","#edf7ec"],"maths-xpress-book-2":["🧮","#d38b67","#fff0e8"]};
@@ -41,20 +41,21 @@ function syncNativeProgress(profile){
 }
 function persistNativeAttempt(q,optionId,isFinalAttempt,done){
  if(!hasNativeProgress()){done(true);return}
- const requestProfile=S.profile;
+ const requestProfile=S.profile,sessionToken=practiceSessionToken,requestRenderToken=questionRenderToken;
  const key=[requestProfile,q.id,optionId].join("|");
- const requestId=S.failedAttemptRequest?.key===key?S.failedAttemptRequest.requestId:makeRequestId("practice");
+ const retry=S.failedAttemptRequest?.sessionToken===sessionToken&&S.failedAttemptRequest?.key===key;
+ const requestId=retry?S.failedAttemptRequest.requestId:makeRequestId("practice");
  S.pendingAttempt=true;S.pendingAttemptRequestId=requestId;
  window.__aas2AttemptResult=(returnedId,raw,error)=>{
   if(returnedId!==requestId)return;
   if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}
-  const isCurrentQuestion=S.profile===requestProfile&&S.queue[S.index]===q&&!!document.getElementById("feedback");
+  const isCurrentQuestion=S.profile===requestProfile&&S.queue[S.index]===q&&requestRenderToken===questionRenderToken&&!!document.getElementById("feedback");
   if(error){
-   if(S.profile===requestProfile)S.failedAttemptRequest={key,requestId};
+   if(S.profile===requestProfile)S.failedAttemptRequest={key,requestId,sessionToken};
    if(isCurrentQuestion)done(false,error);
    return;
   }
-  if(S.failedAttemptRequest?.requestId===requestId)S.failedAttemptRequest=null;
+  S.failedAttemptRequest=null;
   let summary;
   try{summary=JSON.parse(raw)}catch{if(isCurrentQuestion)done(false,"Saved progress response was invalid");return}
   if(S.profile===requestProfile)S.nativeProgress=summary;
@@ -62,7 +63,7 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
   if(isCurrentQuestion)done(true);
  };
  try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)}
- catch(error){if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}S.failedAttemptRequest={key,requestId};done(false,String(error))}
+ catch(error){if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}S.failedAttemptRequest={key,requestId,sessionToken};done(false,String(error))}
 }
 const groups=list=>{const m=new Map();list.forEach(a=>{if(!m.has(a.skillId))m.set(a.skillId,[]);m.get(a.skillId).push(a)});return [...m].map(([id,items])=>({id,title:SKILL_LABELS[id]||items[0].skillTitle,items,outcome:items[0].outcome}))};
 function art(k){return k==="ali"?'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Growing tree"><path d="M72 145V78" stroke="#956344" stroke-width="16"/><circle cx="57" cy="55" r="30" fill="#78b98a"/><circle cx="91" cy="42" r="32" fill="#91c99a"/><circle cx="110" cy="73" r="24" fill="#6eae80"/><circle cx="75" cy="76" r="30" fill="#85c38e"/></svg>':'<svg class="profile-art" viewBox="0 0 150 160" role="img" aria-label="Rocket"><path d="M77 17C55 35 49 63 54 104l22 20 23-20c5-41-1-69-22-87z" fill="#6c9fe0"/><path d="M54 81 34 104l20 4M100 81l20 23-20 4" fill="#ef8b76"/><circle cx="77" cy="68" r="13" fill="#fff"/><circle cx="77" cy="68" r="7" fill="#4a729e"/><path d="M63 115 69 142 77 131 85 142 92 115" fill="#f1a54e"/></svg>'}
@@ -76,11 +77,12 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
  if(hasNativeProgress()&&S.nativeProgressSyncPending){toast("Wait for progress sync before resetting.");return}
  if(confirm("Reset saved practice progress for this learner? Adult guided-task observations and parent assessment records will be kept.")){
   if(!hasNativeProgress()){localStorage.removeItem(KEY+S.profile);dashboard();return}
-  const profile=S.profile,requestId=makeRequestId("reset"),resetDashboardHtml=APP.innerHTML;
+  const profile=S.profile,requestId=makeRequestId("reset"),resetDashboardHtml=APP.innerHTML,previousReady=S.nativeProgressReady;
   S.nativeProgressReady=false;S.nativeProgressSyncPending=true;
   window.__aas2ResetResult=(returnedId,raw,error)=>{
    if(returnedId!==requestId||S.profile!==profile)return;
-   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress could not be reset. No data was removed.");return}
+   if(error==="Reset cancelled by parent"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast("Reset cancelled. Your saved progress is unchanged.");return}
+   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress reset could not be confirmed. Reopen this learner to synchronize saved progress.");return}
    try{
     const summary=JSON.parse(raw);S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
     if(APP.innerHTML===resetDashboardHtml&&!S.assessment)dashboard();
@@ -99,7 +101,7 @@ APP.innerHTML=header("← "+esc(S.subject))+banner()+'<section class="book-hero"
 function unitPage(id){const b=S.data.books.find(x=>x.bookId===S.book);if(!b){toast("This book is unavailable. Returning to subjects.");subject();return}const u=b.units?.find(x=>x.id===id);if(!u){toast("This unit is unavailable. Returning to the bookshelf.");bookPage();return}if(!u.lessons?.length){APP.innerHTML=header("← "+esc(b.title))+banner()+'<section class="question-shell round-complete"><div class="trophy">📘</div><h2>'+esc(u.title)+'</h2><p>The publisher sequence is recorded, but approved app lessons are not attached yet. Unrelated questions will not be shown as if they belonged to this unit.</p><button class="primary-button" id="unitback">Back to book</button></section>';back(bookPage);document.getElementById("unitback").onclick=bookPage;return}
 const ls=lessonsFor(b,u);APP.innerHTML=header("← "+esc(b.title))+banner()+'<div class="section-head"><div><h2>'+esc(u.title)+'</h2><p>Choose a lesson to explore.</p></div></div><section class="unit-grid">'+ls.map((l,i)=>l.items.length?'<button class="unit-card" data-lesson="'+i+'"><span class="unit-number">'+(i+1)+'</span><span><strong>'+esc(l.title)+'</strong><small>'+l.items.length+' activities'+(l.reviewStatus==="REVIEW_PENDING"?" · Review pending":" · Ready")+'</small></span><b>→</b></button>':'<button class="unit-card pending" disabled aria-disabled="true"><span class="unit-number">'+(i+1)+'</span><span><strong>'+esc(l.title)+'</strong><small>Not ready yet · no approved activities</small></span><b>…</b></button>').join("")+'</section>';back(bookPage);document.querySelectorAll("[data-lesson]").forEach(el=>el.onclick=()=>{const l=ls[+el.dataset.lesson];if(l.items.length)practice(l.items,l.title,()=>unitPage(u.id));else toast("This lesson is still being authored.")})}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function practice(items,title,backFn){if(!items.length)return;if(hasNativeProgress()&&!S.nativeProgressReady){toast("Preparing saved progress. Please try again shortly.");return}S.queue=shuffle(items);S.index=0;S.round=title;S.streak=0;S.practiceBack=backFn||bookPage;question()}
+function practice(items,title,backFn){if(!items.length)return;practiceSessionToken++;S.failedAttemptRequest=null;if(hasNativeProgress()&&!S.nativeProgressReady){toast("Preparing saved progress. Please try again shortly.");return}S.queue=shuffle(items);S.index=0;S.round=title;S.streak=0;S.practiceBack=backFn||bookPage;question()}
 function mediaUrl(path){
  if(!path)return "";
  try{const u=new URL(path,location.href);if((u.protocol==="http:"||u.protocol==="https:")&&location.hostname==="appassets.androidplatform.net"&&u.hostname==="raw.githubusercontent.com"){const marker="/main/app/src/main/assets/",i=u.pathname.indexOf(marker);if(i>=0)return "../"+u.pathname.slice(i+marker.length)}if(u.protocol==="http:"||u.protocol==="https:")return u.href}catch{}
