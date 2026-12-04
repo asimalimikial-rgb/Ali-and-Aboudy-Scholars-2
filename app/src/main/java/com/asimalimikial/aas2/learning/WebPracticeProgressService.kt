@@ -36,6 +36,10 @@ class WebPracticeProgressService(
     private val lastAttemptTimestamp = AtomicLong(0L)
     private val progressMutationMutex = Mutex()
 
+    private companion object {
+        const val WEB_CONTENT_PACK_ID = "web-learning-library"
+    }
+
     suspend fun synchronize(learnerId: String, legacyProgressJson: String?): String {
         requireLearnerId(learnerId)
         return progressMutationMutex.withLock {
@@ -46,15 +50,16 @@ class WebPracticeProgressService(
                     "Legacy browser progress storage is unavailable; retry synchronization when storage access is restored"
                 }
                 val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+                val webPracticeAttempts = currentAttempts.filter { it.contentPackId == WEB_CONTENT_PACK_ID }
                 val browserSnapshot = if (legacyProgressJson.isNullOrBlank()) null else parseLegacySnapshot(legacyProgressJson)
                 if (!legacyProgressJson.isNullOrBlank() && browserSnapshot == null) {
                     throw IllegalArgumentException("Legacy browser progress could not be validated; original data was left untouched")
                 }
-                val roomSnapshot = summarizeExistingAttempts(currentAttempts)
+                val roomSnapshot = summarizeExistingAttempts(webPracticeAttempts)
                 // The former localStorage value was populated from Room on some
                 // installations. Prefer it only when its event count is at least
                 // the existing Room event count; otherwise use the richer Room log.
-                val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= currentAttempts.count { it.isCorrect != null }) {
+                val chosen = if (browserSnapshot != null && browserSnapshot.attempts >= webPracticeAttempts.count { it.isCorrect != null }) {
                     browserSnapshot
                 } else {
                     roomSnapshot
@@ -69,7 +74,7 @@ class WebPracticeProgressService(
                         seenJson = JSONArray(chosen.seen.sorted()).toString(),
                         needsReviewJson = JSONArray(chosen.needsReview.sorted()).toString(),
                         baselineAttemptIdsJson = JSONArray().apply {
-                            currentAttempts.forEach { put(it.attemptId) }
+                            webPracticeAttempts.forEach { put(it.attemptId) }
                         }.toString(),
                         importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
                     )
@@ -154,6 +159,7 @@ class WebPracticeProgressService(
             // The tombstone excludes all pre-reset rows from practice progress,
             // while only scored practice attempts are physically removed.
             val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
+                .filter { it.contentPackId == WEB_CONTENT_PACK_ID }
             legacySnapshotDao.replace(
                 LegacyProgressSnapshotEntity(
                     learnerId = learnerId,
@@ -216,7 +222,9 @@ class WebPracticeProgressService(
         val oldNeedsReview = readStringSet(baseline?.needsReviewJson).intersect(oldSeen)
         val oldBaselineIds = readStringSet(baseline?.baselineAttemptIdsJson, maxLength = null)
         val allAttempts = learningAttemptDao.observeForLearner(learnerId).first()
-        val newAttempts = allAttempts.filterNot { it.attemptId in oldBaselineIds }
+        val newAttempts = allAttempts.filter {
+            it.contentPackId == WEB_CONTENT_PACK_ID && it.attemptId !in oldBaselineIds
+        }
         val completed = newAttempts.filter { it.isCorrect != null && it.isFinalAttempt }
         val latest = completed.groupBy { it.activityId }.mapValues { (_, rows) ->
             rows.maxWithOrNull(
@@ -247,7 +255,7 @@ class WebPracticeProgressService(
             .put("answered", answered.coerceAtLeast(0))
             .put("correct", correct.coerceIn(0, answered.coerceAtLeast(0)))
             .put("bestStreak", maxOf(baseline?.bestStreak ?: 0, newBestStreak))
-            .put("attempts", (baseline?.attempts ?: 0) + newAttempts.size)
+            .put("attempts", (baseline?.attempts ?: 0) + newAttempts.count { it.isCorrect != null })
             .put("seen", JSONArray(seen.sorted()))
             .put("needsReview", JSONArray(needsReview.sorted()))
             .toString()
