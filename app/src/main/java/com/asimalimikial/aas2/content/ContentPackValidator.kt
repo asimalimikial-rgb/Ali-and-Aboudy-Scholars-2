@@ -233,10 +233,12 @@ object ContentPackValidator {
                     if (lesson != null && activity.skillId !in lesson.skillIds) {
                         add("Activity at index $index skillId is not assigned to its lesson")
                     }
-                    if (activity.assessmentPhase == null || activity.assessmentPhase !in supportedAssessmentPhases) {
-                        add("Activity at index $index has an unsupported or missing assessmentPhase")
+                    if (activity.reviewStatus == "APPROVED") {
+                        if (activity.assessmentPhase == null || activity.assessmentPhase !in supportedAssessmentPhases) {
+                            add("Approved activity at index $index has an unsupported or missing assessmentPhase")
+                        }
+                        if (activity.misconceptionCode.isNullOrBlank()) add("Approved activity at index $index has no misconceptionCode")
                     }
-                    if (activity.misconceptionCode.isNullOrBlank()) add("Activity at index $index has no misconceptionCode")
                     if (activity.promptImageAssetPath.isNullOrBlank()) add("Activity at index $index has no unique prompt image")
                     if (activity.promptAudioAssetPath.isNullOrBlank()) add("Activity at index $index has no prompt audio")
                     if (activity.feedbackCorrectAudioAssetPath.isNullOrBlank() ||
@@ -254,9 +256,10 @@ object ContentPackValidator {
                     if (activity.feedbackIncorrectAudioAssetPath != null && !isSafeAssetPath(activity.feedbackIncorrectAudioAssetPath)) {
                         add("Activity at index $index contains an unsafe incorrect-feedback audio path")
                     }
-                    if (activity.optionRationales.keys != optionIds.toSet() ||
-                        activity.optionRationales.values.any(String::isBlank)
-                    ) add("Activity at index $index must have one nonblank rationale for each option")
+                    if (activity.reviewStatus == "APPROVED" &&
+                        (activity.optionRationales.keys != optionIds.toSet() ||
+                            activity.optionRationales.values.any(String::isBlank))
+                    ) add("Approved activity at index $index must have one nonblank rationale for each option")
                 }
             }
         if (pack.schemaVersion == 4) {
