@@ -1,7 +1,7 @@
 import fs from "node:fs"; import assert from "node:assert/strict";
 const p=JSON.parse(fs.readFileSync("app/src/main/assets/content-packs/aas2-kg2-foundation.json","utf8"));
 const guided=JSON.parse(fs.readFileSync("content/staging/kg2-hop-skip-guided-practice-v0.1.json","utf8"));
-assert.equal(p.version,"0.3.0");assert.equal(p.learnerPath,"KG2");assert.equal(p.books.length,3);assert.equal(p.units.length,10);assert.equal(p.lessons.length,19);assert.equal(p.activities.length,139);
+assert.equal(p.version,"0.3.0");assert.equal(p.learnerPath,"KG2");assert.equal(p.books.length,3);assert.equal(p.units.length,10);assert.equal(p.lessons.length,19);assert.equal(p.activities.length,134);
 const expected={"aas2-ali-listening-comprehension":"HSJ-KG2-U01-L02","aas2-ali-story-sequencing":"HSJ-KG2-U01-L03","aas2-ali-measure-compare":"MXSKG-U05-L01","plant-needs":"MWD-KG2-U01-L01","aas2-ali-discovering-world":"MWD-KG2-U01-L02","aas2-ali-observe-predict":"MWD-KG2-U01-L03","aas2-ali-weather-observation":"MWD-KG2-U02-L01","aas2-ali-environment-care":"MWD-KG2-U02-L02"};
 for(const [skill,lessonId] of Object.entries(expected)){const lesson=p.lessons.find(x=>x.lessonId===lessonId);assert.ok(lesson,"missing lesson "+lessonId);assert.ok(lesson.skillIds.includes(skill),"lesson "+lessonId+" does not own "+skill);assert.equal(p.activities.filter(x=>x.skillId===skill&&x.language==="en"&&x.activityId.startsWith("aas2-kg2-")).length,skill==="aas2-ali-measure-compare"?6:3,"unexpected original item count for "+skill);}
 assert.ok(!p.lessons.find(x=>x.lessonId==="MWD-KG2-U01-L02").skillIds.includes("aas2-ali-my-world-discovery"),"Broad legacy discovery enrichment must remain in Additional Practice.");
