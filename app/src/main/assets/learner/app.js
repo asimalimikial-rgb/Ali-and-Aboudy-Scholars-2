@@ -100,7 +100,8 @@ function subject(){
  const extras=groups(extraItems);
  const supplementaryMarkup=supplementary.map(source=>{
   const lessonCards=(source.lessons||[]).map(lesson=>{
-   const items=(lesson.activityIds||[]).map(id=>acts().find(a=>a.id===id)).filter(a=>a&&a.domain===S.subject&&!mapped.has(a.id));
+   const sourceIds=new Set(source.activityIds||[]);
+   const items=acts().filter(a=>sourceIds.has(a.id)&&a.unitId===source.unitId&&a.lessonId===lesson.lessonId&&a.domain===S.subject&&!mapped.has(a.id));
    if(!items.length)return "";
    return '<button class="collection-card" data-supplementary-source="'+esc(source.sourceId)+'" data-supplementary-lesson="'+esc(lesson.lessonId)+'"><span class="book-cover">✨</span><span class="collection-copy"><h3>'+esc(lesson.title)+'</h3><p>'+items.length+' activities · Original enrichment</p></span><span class="collection-go">→</span></button>';
   }).join("");
@@ -112,7 +113,8 @@ function subject(){
  document.querySelectorAll("[data-supplementary-source]").forEach(b=>b.onclick=()=>{
   const source=(S.data.supplementarySources||[]).find(item=>item.sourceId===b.dataset.supplementarySource);
   const lesson=source?.lessons?.find(item=>item.lessonId===b.dataset.supplementaryLesson);
-  const items=(lesson?.activityIds||[]).map(id=>acts().find(a=>a.id===id)).filter(a=>a&&a.domain===S.subject&&!mapped.has(a.id));
+  const sourceIds=new Set(source?.activityIds||[]);
+  const items=acts().filter(a=>sourceIds.has(a.id)&&a.unitId===source?.unitId&&a.lessonId===lesson?.lessonId&&a.domain===S.subject&&!mapped.has(a.id));
   if(items.length)practice(items,lesson.title,subject);
  });
  wireCollections(subject);
