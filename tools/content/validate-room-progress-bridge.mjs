@@ -9,6 +9,7 @@ const database = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/
 const migrations = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/AppDatabaseMigrations.kt", "utf8");
 const architecture = fs.readFileSync("docs/architecture-decision.md", "utf8");
 const attemptDao = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/LearningAttemptDao.kt", "utf8");
+const snapshotDao = fs.readFileSync("app/src/main/java/com/asimalimikial/aas2/data/LegacyProgressSnapshotDao.kt", "utf8");
 const release = fs.readFileSync(".github/workflows/signed-release.yml", "utf8");
 const androidHtml = fs.readFileSync("app/src/main/assets/learner/index.html", "utf8");
 const webHtml = fs.readFileSync("docs/index.html", "utf8");
@@ -93,6 +94,9 @@ for (const marker of [
 ]) assert.ok(progress.includes(marker), `Missing Room progress safety contract: ${marker}`);
 
 assert.ok(database.includes("version = 3"), "Room database must use schema version 3");
+assert.ok(snapshotDao.includes("@Transaction") && snapshotDao.includes("resetPracticeAndDeleteWebPractice"), "Reset baseline and practice deletion must be one Room transaction");
+assert.ok(snapshotDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Atomic reset must preserve non-WebView and unscored records");
+assert.ok(progress.includes("createdAt > resetGeneration"), "A queued answer callback from before reset must not repopulate progress afterward");
 assert.ok(attemptDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Practice reset must delete only scored WebView practice rows");
 assert.ok(progress.includes('newAttempts.count { it.isCorrect != null }'), "Practice attempt totals must exclude unscored adult observations");
 assert.ok(androidJs.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
