@@ -156,7 +156,7 @@ class WebPracticeProgressService(
             // while only scored practice attempts are physically removed.
             val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
                 .filter { it.contentPackId == WEB_CONTENT_PACK_ID }
-            legacySnapshotDao.replace(
+            legacySnapshotDao.resetPracticeAndDeleteWebPractice(
                 LegacyProgressSnapshotEntity(
                     learnerId = learnerId,
                     answered = 0,
@@ -171,7 +171,7 @@ class WebPracticeProgressService(
                     importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
                 )
             )
-            learningAttemptDao.deletePracticeForLearner(learnerId)
+            )
             progressJson(learnerId)
         }
     }
