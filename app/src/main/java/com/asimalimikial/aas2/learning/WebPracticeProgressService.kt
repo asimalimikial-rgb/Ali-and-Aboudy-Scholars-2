@@ -41,6 +41,7 @@ class WebPracticeProgressService(
         return progressMutationMutex.withLock {
             ensureProfiles()
             val existing = legacySnapshotDao.findForLearner(learnerId)
+            existing?.let { advanceAttemptTimestamp(it.importedAtEpochMillis) }
             if (existing == null) {
                 require(legacyProgressJson != LEGACY_STORAGE_UNAVAILABLE) {
                     "Legacy browser progress storage is unavailable; retry synchronization when storage access is restored"
@@ -177,6 +178,13 @@ class WebPracticeProgressService(
         }
     }
 
+
+    private fun advanceAttemptTimestamp(minimum: Long) {
+        while (true) {
+            val previous = lastAttemptTimestamp.get()
+            if (previous >= minimum || lastAttemptTimestamp.compareAndSet(previous, minimum)) return
+        }
+    }
 
     private fun nextAttemptTimestamp(): Long {
         val now = nowEpochMillis().coerceAtLeast(0L)
