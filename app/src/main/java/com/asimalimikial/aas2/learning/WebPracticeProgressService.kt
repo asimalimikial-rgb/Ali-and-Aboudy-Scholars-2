@@ -150,7 +150,7 @@ class WebPracticeProgressService(
                         prior.selectedOptionId == attempt.selectedOptionId
                 ) { "Attempt request ID was reused with different answer data" }
             }
-            progressJson(learnerId)
+            progressJson(learnerId, expectedResetGeneration)
         }
     }
 
@@ -224,7 +224,7 @@ class WebPracticeProgressService(
         (library ?: JSONObject(libraryTextSource.readText()).also { library = it })
             .optString("version", "asset-v1").take(80)
 
-    private suspend fun progressJson(learnerId: String): String {
+    private suspend fun progressJson(learnerId: String, acceptedResetGeneration: Long? = null): String {
         val baseline = legacySnapshotDao.findForLearner(learnerId)
         val oldSeen = readStringSet(baseline?.seenJson)
         val oldNeedsReview = readStringSet(baseline?.needsReviewJson).intersect(oldSeen)
@@ -264,7 +264,7 @@ class WebPracticeProgressService(
             .put("correct", correct.coerceIn(0, answered.coerceAtLeast(0)))
             .put("bestStreak", maxOf(baseline?.bestStreak ?: 0, newBestStreak))
             .put("attempts", (baseline?.attempts ?: 0) + newAttempts.count { it.isCorrect != null })
-            .put("resetGeneration", baseline?.resetGeneration ?: 0L)
+            .put("resetGeneration", acceptedResetGeneration ?: baseline?.resetGeneration ?: 0L)
             .put("seen", JSONArray(seen.sorted()))
             .put("needsReview", JSONArray(needsReview.sorted()))
             .toString()

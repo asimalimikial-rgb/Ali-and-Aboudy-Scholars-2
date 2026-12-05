@@ -31,6 +31,7 @@ class WebPracticeProgressServiceTest {
     private class Attempts(initial: List<LearningAttemptEntity> = emptyList()) : LearningAttemptDao {
         val rows = initial.toMutableList()
         var resetGenerationLookup: (String) -> Long? = { null }
+        var afterGenerationAccepted: (() -> Unit)? = null
         override suspend fun insert(attempt: LearningAttemptEntity) { rows += attempt }
         override suspend fun insertIfAbsent(attempt: LearningAttemptEntity): Long {
             if (rows.any { it.attemptId == attempt.attemptId }) return -1L
@@ -43,7 +44,9 @@ class WebPracticeProgressServiceTest {
             expectedResetGeneration: Long
         ): Long {
             if ((resetGenerationLookup(attempt.learnerId) ?: 0L) != expectedResetGeneration) return -2L
-            return insertIfAbsent(attempt)
+            val inserted = insertIfAbsent(attempt)
+            afterGenerationAccepted?.invoke()
+            return inserted
         }
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             rows.firstOrNull { it.attemptId == attemptId }
@@ -84,6 +87,10 @@ class WebPracticeProgressServiceTest {
         }
         override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
         override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
+        fun advanceGenerationForTest(learnerId: String) {
+            val current = rows[learnerId] ?: return
+            rows[learnerId] = current.copy(resetGeneration = current.resetGeneration + 1L)
+        }
     }
 
     private fun service(
@@ -214,6 +221,22 @@ class WebPracticeProgressServiceTest {
         }
         assertTrue(failure.message.orEmpty().contains("Practice session expired after progress reset"))
         assertTrue(attempts.rows.none { it.attemptId == "web-request-stale-after-reset" })
+        assertEquals(1L, snapshots.findForLearner("ali")?.resetGeneration)
+    }
+
+    @Test
+    fun submitResponseKeepsGenerationThatAcceptedAttemptDuringInterleavedReset() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val snapshots = Snapshots(attempts)
+        val service = service(attempts, snapshots)
+        service.synchronize("ali", null)
+        attempts.afterGenerationAccepted = { snapshots.advanceGenerationForTest("ali") }
+
+        val response = org.json.JSONObject(
+            service.submitAttempt("ali", "q1", "two", false, "request-generation-race", expectedResetGeneration = 0L)
+        )
+
+        assertEquals(0L, response.getLong("resetGeneration"))
         assertEquals(1L, snapshots.findForLearner("ali")?.resetGeneration)
     }
 
