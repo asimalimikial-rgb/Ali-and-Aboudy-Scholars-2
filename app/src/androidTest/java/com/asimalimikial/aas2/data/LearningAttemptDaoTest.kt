@@ -98,6 +98,79 @@ class LearningAttemptDaoTest {
         }
     }
     @Test
+    fun resetGenerationAndScoredAttemptDeletionAreAtomicAndRejectStaleSessions() = runBlocking {
+        val profiles = database.learnerProfileDao()
+        profiles.insertDefaultsIfMissing(
+            listOf(
+                LearnerProfileEntity("ali", "Ali", "KG2"),
+                LearnerProfileEntity("aboudy", "Aboudy", "Grade 2")
+            )
+        )
+        val snapshots = database.legacyProgressSnapshotDao()
+        val attempts = database.learningAttemptDao()
+        val baseline = LegacyProgressSnapshotEntity(
+            learnerId = "ali",
+            answered = 0,
+            correct = 0,
+            bestStreak = 0,
+            attempts = 0,
+            seenJson = "[]",
+            needsReviewJson = "[]",
+            baselineAttemptIdsJson = "[]",
+            importedAtEpochMillis = 10L
+        )
+        snapshots.insertIfAbsent(baseline)
+
+        val beforeReset = LearningAttemptEntity(
+            attemptId = "web-before-reset",
+            learnerId = "ali",
+            activityId = "q1",
+            skillId = "counting",
+            isCorrect = true,
+            usedHint = false,
+            createdAtEpochMillis = 11L,
+            contentPackId = "web-learning-library"
+        )
+        assertTrue(attempts.insertIfResetGenerationMatches(beforeReset, 0L) > 0L)
+
+        val nativeAttempt = LearningAttemptEntity(
+            attemptId = "native-before-reset",
+            learnerId = "ali",
+            activityId = "native-q1",
+            skillId = "science",
+            isCorrect = true,
+            usedHint = false,
+            createdAtEpochMillis = 12L,
+            contentPackId = "aas2-kg2-foundation"
+        )
+        val guidedObservation = LearningAttemptEntity(
+            attemptId = "guided-before-reset",
+            learnerId = "ali",
+            activityId = "guided-q1",
+            skillId = "handwriting",
+            isCorrect = null,
+            usedHint = false,
+            createdAtEpochMillis = 13L
+        )
+        attempts.insert(nativeAttempt)
+        attempts.insert(guidedObservation)
+
+        snapshots.resetPracticeAndDeleteWebPractice(baseline)
+        assertEquals(1L, snapshots.findForLearner("ali")?.resetGeneration)
+        assertNull(attempts.findByAttemptId(beforeReset.attemptId))
+        assertEquals(nativeAttempt, attempts.findByAttemptId(nativeAttempt.attemptId))
+        assertEquals(guidedObservation, attempts.findByAttemptId(guidedObservation.attemptId))
+
+        val stale = beforeReset.copy(attemptId = "web-stale-after-reset", activityId = "q2")
+        assertEquals(-2L, attempts.insertIfResetGenerationMatches(stale, 0L))
+        assertNull(attempts.findByAttemptId(stale.attemptId))
+
+        val fresh = beforeReset.copy(attemptId = "web-after-reset", activityId = "q3")
+        assertTrue(attempts.insertIfResetGenerationMatches(fresh, 1L) > 0L)
+        assertEquals(fresh, attempts.findByAttemptId(fresh.attemptId))
+    }
+
+    @Test
     fun webProgressSnapshotAndAttemptWritesAreIdempotentAndLearnerScoped() = runBlocking {
         val profiles = database.learnerProfileDao()
         profiles.insertDefaultsIfMissing(
