@@ -41,6 +41,7 @@ class WebPracticeProgressService(
         return progressMutationMutex.withLock {
             ensureProfiles()
             val existing = legacySnapshotDao.findForLearner(learnerId)
+            existing?.let { advanceAttemptTimestamp(it.importedAtEpochMillis) }
             if (existing == null) {
                 require(legacyProgressJson != LEGACY_STORAGE_UNAVAILABLE) {
                     "Legacy browser progress storage is unavailable; retry synchronization when storage access is restored"
@@ -72,7 +73,7 @@ class WebPracticeProgressService(
                         baselineAttemptIdsJson = JSONArray().apply {
                             webPracticeAttempts.forEach { put(it.attemptId) }
                         }.toString(),
-                        importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                        importedAtEpochMillis = nextAttemptTimestamp()
                     )
                 )
             }
@@ -131,6 +132,8 @@ class WebPracticeProgressService(
             feedbackText = feedback.takeIf { it.isNotBlank() && it != "null" }
         )
         return progressMutationMutex.withLock {
+            val resetGeneration = legacySnapshotDao.findForLearner(learnerId)?.importedAtEpochMillis ?: 0L
+            require(createdAt > resetGeneration) { "Practice attempt started before the latest progress reset" }
             val inserted = learningAttemptDao.insertIfAbsent(attempt)
             if (inserted == -1L) {
                 val prior = learningAttemptDao.findByAttemptId(attemptId)
@@ -156,7 +159,7 @@ class WebPracticeProgressService(
             // while only scored practice attempts are physically removed.
             val currentAttempts = learningAttemptDao.observeForLearner(learnerId).first()
                 .filter { it.contentPackId == WEB_CONTENT_PACK_ID }
-            legacySnapshotDao.replace(
+            legacySnapshotDao.resetPracticeAndDeleteWebPractice(
                 LegacyProgressSnapshotEntity(
                     learnerId = learnerId,
                     answered = 0,
@@ -168,14 +171,20 @@ class WebPracticeProgressService(
                     baselineAttemptIdsJson = JSONArray().apply {
                         currentAttempts.forEach { put(it.attemptId) }
                     }.toString(),
-                    importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                    importedAtEpochMillis = nextAttemptTimestamp()
                 )
             )
-            learningAttemptDao.deletePracticeForLearner(learnerId)
             progressJson(learnerId)
         }
     }
 
+
+    private fun advanceAttemptTimestamp(minimum: Long) {
+        while (true) {
+            val previous = lastAttemptTimestamp.get()
+            if (previous >= minimum || lastAttemptTimestamp.compareAndSet(previous, minimum)) return
+        }
+    }
 
     private fun nextAttemptTimestamp(): Long {
         val now = nowEpochMillis().coerceAtLeast(0L)

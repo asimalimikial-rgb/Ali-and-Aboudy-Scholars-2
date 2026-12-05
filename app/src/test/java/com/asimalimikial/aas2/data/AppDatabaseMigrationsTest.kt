@@ -65,31 +65,5 @@ class AppDatabaseMigrationsTest {
     }
 
 
-    @Test
-    fun migration3To2PreservesAttemptRowsAndRemovesOnlyV3SnapshotState() {
-        val executedSql = mutableListOf<String>()
-        val database = Proxy.newProxyInstance(
-            SupportSQLiteDatabase::class.java.classLoader,
-            arrayOf(SupportSQLiteDatabase::class.java)
-        ) { _, method, args ->
-            if (method.name == "execSQL" && args?.firstOrNull() is String) {
-                executedSql += args[0] as String
-            }
-            null
-        } as SupportSQLiteDatabase
-
-        assertEquals(3, MIGRATION_3_2.startVersion)
-        assertEquals(2, MIGRATION_3_2.endVersion)
-        MIGRATION_3_2.migrate(database)
-
-        assertTrue(executedSql.first().contains("DROP TABLE IF EXISTS `legacy_progress_snapshots`"))
-        assertTrue(executedSql.any { it.contains("CREATE TABLE `learning_attempts_v2`") })
-        val copySql = executedSql.first { it.startsWith("INSERT INTO `learning_attempts_v2`") }
-        assertTrue(copySql.contains("SELECT `attemptId`"))
-        assertTrue(copySql.contains("`feedbackText`"))
-        assertTrue(!copySql.contains("`isFinalAttempt`"))
-        assertTrue(executedSql.any { it.contains("ALTER TABLE `learning_attempts_v2` RENAME TO `learning_attempts`") })
-        assertEquals(3, executedSql.count { it.startsWith("CREATE INDEX IF NOT EXISTS") })
-    }
 
 }

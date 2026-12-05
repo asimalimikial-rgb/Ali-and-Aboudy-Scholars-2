@@ -54,7 +54,7 @@ class WebPracticeProgressServiceTest {
             rows.count { it.learnerId == learnerId && it.skillId == skillId && it.isCorrect != null }
     }
 
-    private class Snapshots : LegacyProgressSnapshotDao {
+    private class Snapshots(private val attempts: Attempts? = null) : LegacyProgressSnapshotDao {
         private val rows = mutableMapOf<String, LegacyProgressSnapshotEntity>()
         override suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long {
             if (rows.containsKey(snapshot.learnerId)) return -1L
@@ -62,13 +62,20 @@ class WebPracticeProgressServiceTest {
             return 1L
         }
         override suspend fun replace(snapshot: LegacyProgressSnapshotEntity) { rows[snapshot.learnerId] = snapshot }
+        override suspend fun resetPracticeAndDeleteWebPractice(snapshot: LegacyProgressSnapshotEntity) {
+            rows[snapshot.learnerId] = snapshot
+            deleteScoredWebPractice(snapshot.learnerId)
+        }
+        override suspend fun deleteScoredWebPractice(learnerId: String) {
+            attempts?.deletePracticeForLearner(learnerId)
+        }
         override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
         override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
     }
 
     private fun service(
         attempts: Attempts = Attempts(),
-        snapshots: Snapshots = Snapshots()
+        snapshots: Snapshots = Snapshots(attempts)
     ) = WebPracticeProgressService(
         learnerProfileDao = Profiles(),
         learningAttemptDao = attempts,
@@ -87,7 +94,7 @@ class WebPracticeProgressServiceTest {
                 LearningAttemptEntity("old-room-1", "ali", "old-question", "counting", true, false, 100L, contentPackId = "web-learning-library")
             )
         )
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         val legacy = """{"answered":3,"correct":2,"bestStreak":2,"attempts":4,"seen":["old-question"],"needsReview":[]}"""
 
@@ -130,7 +137,7 @@ class WebPracticeProgressServiceTest {
                 LearningAttemptEntity("ali-guided", "ali", "guided-1", "handwriting", null, false, 102L, feedbackText = "Held pencil with a stable grip")
             )
         )
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         service.synchronize("ali", null)
         service.synchronize("aboudy", null)
@@ -157,6 +164,24 @@ class WebPracticeProgressServiceTest {
         assertEquals(0, afterRetry.getInt("answered"))
         assertEquals(0, afterRetry.getInt("attempts"))
     }
+    @Test
+    fun restartedServiceAdvancesAttemptClockPastPersistedResetGeneration() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val snapshots = Snapshots(attempts)
+        val firstService = service(attempts, snapshots)
+        firstService.synchronize("ali", null)
+        firstService.reset("ali")
+
+        // Simulate a new process whose wall clock is still at the earlier test time.
+        val restartedService = service(attempts, snapshots)
+        restartedService.synchronize("ali", "")
+        val result = org.json.JSONObject(
+            restartedService.submitAttempt("ali", "q1", "two", false, "request-after-restart")
+        )
+        assertEquals(1, result.getInt("answered"))
+        assertEquals(1, result.getInt("correct"))
+    }
+
     @Test
     fun intermediateWrongRetryIsStoredButDoesNotCountAsCompletedQuestion() = runBlocking<Unit> {
         val attempts = Attempts()
@@ -205,7 +230,7 @@ class WebPracticeProgressServiceTest {
             )
         }
         val attempts = Attempts(oldAttempts)
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         val result = org.json.JSONObject(service.synchronize("ali", null))
         val baseline = snapshots.findForLearner("ali")?.baselineAttemptIdsJson.orEmpty()

@@ -30,7 +30,7 @@ Rationale:
 
 Consequences:
 - Implement a native bridge that records each completed practice attempt in Room.
-- Make Android WebView progress reads derive from Room. A best-effort `localStorage` mirror may be retained solely as a downgrade-recovery copy; it is never the active v3 source of truth.
+- Make Android WebView progress reads derive from Room. A best-effort `localStorage` mirror may be retained for diagnostics only; it is never the active v3 source of truth or a guaranteed recovery copy.
 - Migrate existing WebView local progress into Room once, with idempotency and duplicate protection, before switching the Android read/write path.
 - Keep browser/Vercel preview storage browser-local where no Android bridge exists; this is a platform adapter, not two sources of truth within Android.
 - Keep parent assessment definitions and assessment results in their separate assessment store; do not mix assessment outcomes into practice accuracy/mastery.
@@ -61,8 +61,8 @@ The first implementation slice is now present on the review branch:
 - The old WebView progress snapshot is imported once into Room. The snapshot records existing Room attempt IDs so the same history is not counted twice; internally generated baseline IDs are not subject to the external legacy-input size limit.
 - Android's JavaScript bridge uses asynchronous IO callbacks for sync, answer submission and reset. Room remains authoritative; a best-effort localStorage mirror is retained for diagnostics and a separately prepared recovery build, not as a supported rollback to the already-released v2 binary.
 - First incorrect selections are stored as intermediate retries; only the completed answer increments the completed-question counters.
-- Reset is parent-gated in the WebView and confirmed again by a native Android dialog naming the selected learner. It removes only scored practice rows (`isCorrect IS NOT NULL`); adult-observed guided-task notes (`isCorrect IS NULL`) and parent assessment records are preserved. The reset and attempt-write sequences share a mutex.
-- The source tree contains a 3→2 migration for a separately built recovery binary that declares database version 2 and explicitly registers that migration. The previously released v2 binary does not contain this migration, so reinstalling it over a v3 database is not a supported rollback. A rollback must use a compatible recovery build or a forward-fix release. The WebView mirrors the Room summary to the legacy browser key on a best-effort basis. If browser storage is unavailable before first migration, synchronization fails explicitly instead of importing an empty record.
+- Reset is parent-gated in the WebView and confirmed again by a native Android dialog naming the selected learner. It removes only scored practice rows (`isCorrect IS NOT NULL`); adult-observed guided-task notes (`isCorrect IS NULL`) and parent assessment records are preserved. The reset and attempt-write sequences share a mutex. The reset snapshot and scored-WebView-attempt deletion are also committed in one Room transaction, preventing a process interruption from leaving a tombstone and deletion out of sync. **Outstanding security limitation:** the native dialog confirms intent but does not independently authenticate the parent or verify the WebView Parent PIN. The bridge still accepts either learner ID from the trusted WebView origin. Do not merge this remediation as security-complete until native parent authentication is enforced at the destructive bridge boundary.
+- No 3→2 migration is registered: the v3 snapshot and final-attempt metadata cannot be represented faithfully by the v2 schema, so an automatic downgrade would silently lose learner-progress semantics. Downgrade from schema v3 to v2 is intentionally unsupported; recovery must use a forward-fix release. The WebView mirrors the Room summary to the legacy browser key on a best-effort diagnostic basis only. If browser storage is unavailable before first migration, synchronization fails explicitly instead of importing an empty record.
 - Android and Vercel learner JavaScript are kept byte-for-byte aligned. The native bridge is restricted to the local appassets origin, and the learner shell has a restrictive CSP plus Vercel response security headers.
 - The signed production release workflow is manual-only. Signing secrets, keystore, certificate fingerprint, package ID and app version were not changed.
 
@@ -73,7 +73,7 @@ The source-validation workflow covers the JS/bridge contract, including CSP reje
 - Android learner UI remains visually aligned with the current Vercel learner UI.
 - Every completed Android practice question is persisted to Room exactly once.
 - Parent progress summaries and learning services read the same Room-backed practice history.
-- Existing learner progress survives upgrade from the current release. Reinstalling the already-released v2 binary over a v3 database is not supported; any rollback must use a separately prepared v2 recovery build that registers the 3→2 migration. A practice attempt committed to Room but not yet mirrored before process termination may be absent from that recovery mirror.
+- Existing learner progress survives upgrade from the current release. Downgrade from schema v3 to v2 is intentionally unsupported because the older schema cannot preserve the v3 snapshot and final-attempt semantics. Use a forward-fix release; the browser mirror is best-effort diagnostics and is not a recovery guarantee.
 - Browser/Vercel preview continues to function without Android APIs.
 - Tests exercise the shipped JavaScript/WebView path, not only disconnected Compose components.
 - No signing configuration, keystore, release secrets, or production release settings are changed by this ADR.
