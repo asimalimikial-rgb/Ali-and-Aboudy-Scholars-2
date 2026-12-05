@@ -162,6 +162,24 @@ class WebPracticeProgressServiceTest {
         assertEquals(0, afterRetry.getInt("attempts"))
     }
     @Test
+    fun restartedServiceAdvancesAttemptClockPastPersistedResetGeneration() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val snapshots = Snapshots(attempts)
+        val firstService = service(attempts, snapshots)
+        firstService.synchronize("ali", null)
+        firstService.reset("ali")
+
+        // Simulate a new process whose wall clock is still at the earlier test time.
+        val restartedService = service(attempts, snapshots)
+        restartedService.synchronize("ali", "")
+        val result = org.json.JSONObject(
+            restartedService.submitAttempt("ali", "q1", "two", false, "request-after-restart")
+        )
+        assertEquals(1, result.getInt("answered"))
+        assertEquals(1, result.getInt("correct"))
+    }
+
+    @Test
     fun intermediateWrongRetryIsStoredButDoesNotCountAsCompletedQuestion() = runBlocking<Unit> {
         val attempts = Attempts()
         val service = service(attempts)
