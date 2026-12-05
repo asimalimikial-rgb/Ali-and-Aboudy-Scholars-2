@@ -39,6 +39,7 @@ import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 import com.asimalimikial.aas2.learning.WebPracticeProgressService
 
 private fun isTrustedLearnerAssetUrl(url: String): Boolean {
@@ -158,14 +159,14 @@ fun Aas2WebExperience(
     val bridgeScope = remember(context) { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
     val trustedOrigin = remember(context) { AtomicBoolean(true) }
     val pendingParentReset = remember { mutableStateOf<Pair<String, String>?>(null) }
-    val nativeBridge = remember { mutableStateOf<Aas2NativeBridge?>(null) }
+    val nativeBridge = remember { AtomicReference<Aas2NativeBridge?>(null) }
     val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
     val parentAuthLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         val pending = pendingParentReset.value
         pendingParentReset.value = null
-        val bridge = nativeBridge.value
+        val bridge = nativeBridge.get()
         if (pending != null && bridge != null) {
             if (result.resultCode == Activity.RESULT_OK) {
                 bridge.completeResetAfterParentAuthentication(pending.first, pending.second)
@@ -178,7 +179,7 @@ fun Aas2WebExperience(
         WebView(context).apply {
             val bridge = Aas2NativeBridge(this, bridgeScope, progressService, trustedOrigin) { learnerId, requestId ->
                 if (!keyguardManager.isDeviceSecure) {
-                    nativeBridge.value?.rejectResetForMissingDeviceLock(learnerId, requestId)
+                    nativeBridge.get()?.rejectResetForMissingDeviceLock(learnerId, requestId)
                 } else if (pendingParentReset.value != null) {
                     nativeBridge.value?.cancelResetAfterParentAuthentication(learnerId, requestId)
                 } else {
@@ -194,7 +195,7 @@ fun Aas2WebExperience(
                     }
                 }
             }
-            nativeBridge.value = bridge
+            nativeBridge.set(bridge)
             addJavascriptInterface(bridge, "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
