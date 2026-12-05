@@ -9,7 +9,7 @@ const KEY="aas2-web-progress-v2-";
 const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const acts=()=>S.data.activities.filter(a=>a.profile===S.profile);
 const book=()=>S.data.books.find(b=>b.bookId===S.book);
-const emptyProgress=()=>({answered:0,correct:0,bestStreak:0,attempts:0,seen:[],needsReview:[]});
+const emptyProgress=()=>({answered:0,correct:0,bestStreak:0,attempts:0,resetGeneration:0,seen:[],needsReview:[]});
 const hasNativeProgress=()=>typeof window.AAS2Native?.synchronizeProgress==="function";
 const progress=()=>{
  if(hasNativeProgress()){
@@ -49,12 +49,19 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
  window.__aas2AttemptResult=(returnedId,raw,error)=>{
   if(returnedId!==requestId)return;
   if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}
-  const isCurrentQuestion=S.profile===requestProfile&&S.queue[S.index]===q&&requestRenderToken===questionRenderToken&&!!document.getElementById("feedback");
+  const isCurrentSession=S.profile===requestProfile&&sessionToken===practiceSessionToken;
+  const isCurrentQuestion=isCurrentSession&&S.queue[S.index]===q&&requestRenderToken===questionRenderToken&&!!document.getElementById("feedback");
   if(error){
-   if(S.profile===requestProfile)S.failedAttemptRequest={key,requestId,sessionToken};
+   if(isCurrentSession){
+    if(error.includes("Practice session expired after progress reset")){
+     S.failedAttemptRequest=null;
+     syncNativeProgress(requestProfile);
+    }else S.failedAttemptRequest={key,requestId,sessionToken};
+   }
    if(isCurrentQuestion)done(false,error);
    return;
   }
+  if(!isCurrentSession)return;
   S.failedAttemptRequest=null;
   let summary;
   try{summary=JSON.parse(raw)}catch{if(isCurrentQuestion)done(false,"Saved progress response was invalid");return}
@@ -62,7 +69,7 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
   try{localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))}catch{}
   if(isCurrentQuestion)done(true);
  };
- try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)}
+ try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId,Number(S.nativeProgress?.resetGeneration??0))}
  catch(error){if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}S.failedAttemptRequest={key,requestId,sessionToken};done(false,String(error))}
 }
 const groups=list=>{const m=new Map();list.forEach(a=>{if(!m.has(a.skillId))m.set(a.skillId,[]);m.get(a.skillId).push(a)});return [...m].map(([id,items])=>({id,title:SKILL_LABELS[id]||items[0].skillTitle,items,outcome:items[0].outcome}))};
@@ -83,9 +90,10 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
   window.__aas2ResetResult=(returnedId,raw,error)=>{
    if(returnedId!==requestId||S.profile!==profile)return;
    if(error==="Reset cancelled by parent"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast("Reset cancelled. Your saved progress is unchanged.");return}
-   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress reset could not be confirmed. Reopen this learner to synchronize saved progress.");return}
+   if(error==="Reset cancelled by parent"||error==="Set a secure device screen lock before resetting progress"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast(error);return}
+   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast(error);return}
    try{
-    const summary=JSON.parse(raw);S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
+    const summary=JSON.parse(raw);practiceSessionToken++;S.failedAttemptRequest=null;S.pendingAttempt=false;S.pendingAttemptRequestId=null;S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
     if(APP.innerHTML===resetDashboardHtml&&!S.assessment)dashboard();
    }catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Reset completed but the response could not be read.")}
   };
