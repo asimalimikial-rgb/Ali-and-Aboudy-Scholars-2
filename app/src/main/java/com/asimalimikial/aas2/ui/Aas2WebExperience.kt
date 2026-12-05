@@ -191,7 +191,10 @@ fun Aas2WebExperience(
                         nativeBridge.get()?.rejectResetForMissingDeviceLock(learnerId, requestId)
                     } else {
                         pendingParentReset.value = learnerId to requestId
-                        parentAuthLauncher.launch(intent)
+                        runCatching { parentAuthLauncher.launch(intent) }.onFailure {
+                            pendingParentReset.value = null
+                            nativeBridge.get()?.cancelResetAfterParentAuthentication(learnerId, requestId)
+                        }
                     }
                 }
             }
