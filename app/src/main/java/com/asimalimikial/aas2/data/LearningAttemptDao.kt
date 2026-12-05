@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -22,7 +23,7 @@ interface LearningAttemptDao {
     suspend fun currentResetGeneration(learnerId: String): Long?
 
     /** Atomically rejects attempts created in a prior learner session. */
-    @androidx.room.Transaction
+    @Transaction
     suspend fun insertIfResetGenerationMatches(
         attempt: LearningAttemptEntity,
         expectedResetGeneration: Long
