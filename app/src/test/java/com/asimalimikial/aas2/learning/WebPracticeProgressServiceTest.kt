@@ -137,7 +137,7 @@ class WebPracticeProgressServiceTest {
                 LearningAttemptEntity("ali-guided", "ali", "guided-1", "handwriting", null, false, 102L, feedbackText = "Held pencil with a stable grip")
             )
         )
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         service.synchronize("ali", null)
         service.synchronize("aboudy", null)
@@ -230,7 +230,7 @@ class WebPracticeProgressServiceTest {
             )
         }
         val attempts = Attempts(oldAttempts)
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         val result = org.json.JSONObject(service.synchronize("ali", null))
         val baseline = snapshots.findForLearner("ali")?.baselineAttemptIdsJson.orEmpty()
