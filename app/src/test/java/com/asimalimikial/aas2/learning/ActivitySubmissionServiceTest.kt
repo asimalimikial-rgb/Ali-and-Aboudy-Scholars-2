@@ -84,6 +84,13 @@ class ActivitySubmissionServiceTest {
             return 1L
         }
 
+        override suspend fun currentResetGeneration(learnerId: String): Long? = 0L
+
+        override suspend fun insertIfResetGenerationMatches(
+            attempt: LearningAttemptEntity,
+            expectedResetGeneration: Long
+        ): Long = if (expectedResetGeneration == 0L) insertIfAbsent(attempt) else -2L
+
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             savedAttempts.firstOrNull { it.attemptId == attemptId }
 
