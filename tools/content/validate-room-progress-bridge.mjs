@@ -83,7 +83,7 @@ for (const marker of [
   "completeResetAfterParentAuthentication(",
   "createConfirmDeviceCredentialIntent(",
   "isDeviceSecure",
-  "resetGeneration: Long"
+  "resetGeneration: Long",
   "progressService.synchronize(",
   "progressService.reset(",
   "AlertDialog.Builder(webView.context)"
