@@ -55,9 +55,11 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
    if(isCurrentSession&&error.includes("Practice session expired after progress reset")){
     S.failedAttemptRequest=null;
     practiceSessionToken++;questionRenderToken++;S.audioReady=false;
-    S.subject=null;S.book=null;
-    APP.innerHTML=header("← Learner dashboard")+'<section class="question-shell round-complete"><div class="trophy">🔄</div><h2>This practice round has ended</h2><p>Progress was reset in another session. This old round cannot accept more answers. Refreshing the learner’s progress…</p><button class="primary-button" id="expired-round-home">Return to learner dashboard</button></section>';
-    back(dashboard);const homeButton=$("expired-round-home");if(homeButton)homeButton.onclick=dashboard;
+    if(isCurrentQuestion){
+     S.subject=null;S.book=null;
+     APP.innerHTML=header("← Learner dashboard")+'<section class="question-shell round-complete"><div class="trophy">🔄</div><h2>This practice round has ended</h2><p>Progress was reset in another session. This old round cannot accept more answers. Refreshing the learner’s progress…</p><button class="primary-button" id="expired-round-home">Return to learner dashboard</button></section>';
+     back(dashboard);const homeButton=$("expired-round-home");if(homeButton)homeButton.onclick=dashboard;
+    }
     syncNativeProgress(requestProfile);
     return;
    }
@@ -97,7 +99,7 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
    if(error==="Reset cancelled by parent"||error==="Set a secure device screen lock before resetting progress"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast(error);return}
    if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast(error);return}
    try{
-    const summary=JSON.parse(raw);progressResetEpoch++;practiceSessionToken++;S.failedAttemptRequest=null;S.pendingAttempt=false;S.pendingAttemptRequestId=null;S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
+    progressResetEpoch++;const summary=JSON.parse(raw);practiceSessionToken++;S.failedAttemptRequest=null;S.pendingAttempt=false;S.pendingAttemptRequestId=null;S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
     if(APP.innerHTML===resetDashboardHtml&&!S.assessment)dashboard();
    }catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Reset completed but the response could not be read.")}
   };
