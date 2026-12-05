@@ -87,6 +87,7 @@ jobs:
           echo "Debug APK compiled successfully: $APK" >> "$GITHUB_STEP_SUMMARY"
           echo "SHA-256: $(sha256sum "$APK" | awk '{print $1}')" >> "$GITHUB_STEP_SUMMARY"
 
+      # PR validation covers the Room v4 reset-generation fence and its instrumentation regression test.
       - name: Verify checked-in Room schema exports
         run: |
           set -euo pipefail
