@@ -48,7 +48,7 @@ for (const marker of [
   "function syncNativeProgress(profile)",
   "window.AAS2Native.synchronizeProgress(profile,requestId,legacy)",
   "function persistNativeAttempt(q,optionId,isFinalAttempt,done)",
-  "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId,Number(S.nativeProgress?.resetGeneration??0))",
+  "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId,expectedResetGeneration)",
   "window.AAS2Native.resetPracticeProgress(profile,requestId)",
   "if(hasNativeProgress()){S.nativeProgress=p;try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}return}"
 ]) assert.ok(androidJs.includes(marker), `Missing learner progress bridge contract: ${marker}`);
@@ -68,6 +68,9 @@ assert.ok(nativeResetRequest.includes("onParentAuthenticationRequired"), "Native
 assert.ok(!nativeResetRequest.includes("progressService.reset("), "JavaScript bridge entry must not execute reset before native authentication");
 assert.ok(bridge.includes("keyguardManager.isDeviceSecure") && bridge.includes("createConfirmDeviceCredentialIntent("), "Native reset must fail closed unless Android device credentials are available");
 assert.ok(androidJs.includes("sessionToken===practiceSessionToken") && androidJs.includes("S.failedAttemptRequest=null;S.pendingAttempt=false"), "A reset must invalidate stale answer callbacks and retry IDs");
+assert.ok(androidJs.includes("progressResetEpoch=0") && androidJs.includes("resetEpoch!==progressResetEpoch"), "A reset must fence stale progress synchronization callbacks");
+assert.ok(androidJs.includes("S.practiceResetGeneration=Number(S.nativeProgress?.resetGeneration??0)") && androidJs.includes("expectedResetGeneration=S.practiceResetGeneration"), "Each practice round must bind its generation at round start");
+assert.ok(androidJs.includes("This practice round has ended") && androidJs.includes("practiceSessionToken++;questionRenderToken++;S.audioReady=false"), "An expired practice round must be retired before another answer can be submitted");
 
 for (const marker of [
   "fun synchronizeProgress(",
