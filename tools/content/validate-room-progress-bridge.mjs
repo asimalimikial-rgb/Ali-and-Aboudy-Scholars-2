@@ -98,11 +98,9 @@ assert.ok(progress.includes('newAttempts.count { it.isCorrect != null }'), "Prac
 assert.ok(androidJs.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
 assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must restore each choice to its pre-save state");
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
-assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_2"), "The v3 source must retain the migration needed by a separately built recovery binary");
-assert.ok(migrations.includes("Migration(3, 2)"), "The source must retain the migration for a compatible recovery build");
-assert.ok(architecture.includes("previously released v2 binary does not contain this migration"), "Architecture notes must not claim that the released v2 binary can open a v3 database");
-assert.ok(migrations.includes("INSERT INTO " + String.fromCharCode(96) + "learning_attempts_v2" + String.fromCharCode(96)), "Downgrade must copy existing attempts rather than discard them");
-assert.ok(migrations.includes("DROP TABLE IF EXISTS " + String.fromCharCode(96) + "legacy_progress_snapshots" + String.fromCharCode(96)), "Downgrade must remove the v3-only snapshot table so a later upgrade can recreate it");
+assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3"), "The supported Room path must include both forward migrations");
+assert.ok(!database.includes("MIGRATION_3_2") && !migrations.includes("Migration(3, 2)"), "A lossy v3-to-v2 downgrade must not be registered or advertised");
+assert.ok(architecture.includes("Downgrade from schema v3 to v2 is intentionally unsupported"), "Architecture notes must explicitly prohibit unsafe downgrade");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
