@@ -87,12 +87,14 @@ class WebPracticeProgressService(
         selectedOptionId: String,
         usedHint: Boolean,
         requestId: String,
+        expectedResetGeneration: Long = 0L,
         isFinalAttempt: Boolean = true
     ): String {
         requireLearnerId(learnerId)
         require(activityId.isNotBlank() && activityId.length <= 160) { "Invalid activity ID" }
         require(selectedOptionId.isNotBlank() && selectedOptionId.length <= 160) { "Invalid option ID" }
         require(requestId.matches(Regex("[A-Za-z0-9._-]{8,120}"))) { "Invalid attempt request ID" }
+        require(expectedResetGeneration >= 0L) { "Invalid practice session generation" }
         ensureProfiles()
         val learner = learnerProfileDao.findById(learnerId)
             ?: throw IllegalArgumentException("Unknown learner")
@@ -132,9 +134,10 @@ class WebPracticeProgressService(
             feedbackText = feedback.takeIf { it.isNotBlank() && it != "null" }
         )
         return progressMutationMutex.withLock {
-            val resetGeneration = legacySnapshotDao.findForLearner(learnerId)?.importedAtEpochMillis ?: 0L
-            require(createdAt > resetGeneration) { "Practice attempt started before the latest progress reset" }
-            val inserted = learningAttemptDao.insertIfAbsent(attempt)
+            val inserted = learningAttemptDao.insertIfResetGenerationMatches(attempt, expectedResetGeneration)
+            check(inserted != -2L) {
+                "Practice session expired after progress reset. Reopen the learner to continue."
+            }
             if (inserted == -1L) {
                 val prior = learningAttemptDao.findByAttemptId(attemptId)
                     ?: throw IllegalStateException("Idempotent attempt could not be recovered")
@@ -261,6 +264,7 @@ class WebPracticeProgressService(
             .put("correct", correct.coerceIn(0, answered.coerceAtLeast(0)))
             .put("bestStreak", maxOf(baseline?.bestStreak ?: 0, newBestStreak))
             .put("attempts", (baseline?.attempts ?: 0) + newAttempts.count { it.isCorrect != null })
+            .put("resetGeneration", baseline?.resetGeneration ?: 0L)
             .put("seen", JSONArray(seen.sorted()))
             .put("needsReview", JSONArray(needsReview.sorted()))
             .toString()
