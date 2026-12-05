@@ -74,7 +74,9 @@ for (const marker of [
   "request.isForMainFrame",
   "WebResourceResponse(",
   "AtomicBoolean",
-  "progressService.submitAttempt(",\n  "completeResetAfterParentAuthentication(",\n  "createConfirmDeviceCredentialIntent(",
+  "progressService.submitAttempt(",
+  "completeResetAfterParentAuthentication(",
+  "createConfirmDeviceCredentialIntent(",
   "progressService.synchronize(",
   "progressService.reset(",
   "AlertDialog.Builder(webView.context)"
@@ -96,13 +98,14 @@ for (const marker of [
 assert.ok(database.includes("version = 4"), "Room database must use schema version 4");
 assert.ok(snapshotDao.includes("@Transaction") && snapshotDao.includes("resetPracticeAndDeleteWebPractice"), "Reset baseline and practice deletion must be one Room transaction");
 assert.ok(snapshotDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Atomic reset must preserve non-WebView and unscored records");
-assert.ok(progress.includes("expectedResetGeneration") && progress.includes("insertIfResetGenerationMatches"), "Every answer must be checked against the durable reset generation atomically with insertion");\nassert.ok(attemptDao.includes("@Transaction") && attemptDao.includes("currentResetGeneration"), "Attempt insertion must enforce reset generation inside a Room transaction");
+assert.ok(progress.includes("expectedResetGeneration") && progress.includes("insertIfResetGenerationMatches"), "Every answer must be checked against the durable reset generation atomically with insertion");
+assert.ok(attemptDao.includes("@Transaction") && attemptDao.includes("currentResetGeneration"), "Attempt insertion must enforce reset generation inside a Room transaction");
 assert.ok(attemptDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Practice reset must delete only scored WebView practice rows");
 assert.ok(progress.includes('newAttempts.count { it.isCorrect != null }'), "Practice attempt totals must exclude unscored adult observations");
 assert.ok(androidJs.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
 assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must restore each choice to its pre-save state");
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
-assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3"), "The supported Room path must include both forward migrations");
+assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4"), "The supported Room path must include all additive forward migrations");
 assert.ok(!database.includes("MIGRATION_3_2") && !migrations.includes("Migration(3, 2)"), "A lossy v3-to-v2 downgrade must not be registered or advertised");
 assert.ok(architecture.includes("Downgrade from schema v3 to v2 is intentionally unsupported"), "Architecture notes must explicitly prohibit unsafe downgrade");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
