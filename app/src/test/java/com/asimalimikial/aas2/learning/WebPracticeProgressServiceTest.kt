@@ -30,11 +30,20 @@ class WebPracticeProgressServiceTest {
 
     private class Attempts(initial: List<LearningAttemptEntity> = emptyList()) : LearningAttemptDao {
         val rows = initial.toMutableList()
+        var resetGenerationLookup: (String) -> Long? = { null }
         override suspend fun insert(attempt: LearningAttemptEntity) { rows += attempt }
         override suspend fun insertIfAbsent(attempt: LearningAttemptEntity): Long {
             if (rows.any { it.attemptId == attempt.attemptId }) return -1L
             rows += attempt
             return rows.size.toLong()
+        }
+        override suspend fun currentResetGeneration(learnerId: String): Long? = resetGenerationLookup(learnerId)
+        override suspend fun insertIfResetGenerationMatches(
+            attempt: LearningAttemptEntity,
+            expectedResetGeneration: Long
+        ): Long {
+            if ((resetGenerationLookup(attempt.learnerId) ?: 0L) != expectedResetGeneration) return -2L
+            return insertIfAbsent(attempt)
         }
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             rows.firstOrNull { it.attemptId == attemptId }
@@ -56,6 +65,9 @@ class WebPracticeProgressServiceTest {
 
     private class Snapshots(private val attempts: Attempts? = null) : LegacyProgressSnapshotDao {
         private val rows = mutableMapOf<String, LegacyProgressSnapshotEntity>()
+        init {
+            attempts?.resetGenerationLookup = { learnerId -> rows[learnerId]?.resetGeneration }
+        }
         override suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long {
             if (rows.containsKey(snapshot.learnerId)) return -1L
             rows[snapshot.learnerId] = snapshot
@@ -63,7 +75,8 @@ class WebPracticeProgressServiceTest {
         }
         override suspend fun replace(snapshot: LegacyProgressSnapshotEntity) { rows[snapshot.learnerId] = snapshot }
         override suspend fun resetPracticeAndDeleteWebPractice(snapshot: LegacyProgressSnapshotEntity) {
-            rows[snapshot.learnerId] = snapshot
+            val nextGeneration = (rows[snapshot.learnerId]?.resetGeneration ?: 0L) + 1L
+            rows[snapshot.learnerId] = snapshot.copy(resetGeneration = nextGeneration)
             deleteScoredWebPractice(snapshot.learnerId)
         }
         override suspend fun deleteScoredWebPractice(learnerId: String) {
@@ -144,6 +157,7 @@ class WebPracticeProgressServiceTest {
         val reset = org.json.JSONObject(service.reset("ali"))
 
         assertEquals(0, reset.getInt("answered"))
+        assertEquals(1, reset.getLong("resetGeneration"))
         assertTrue(attempts.rows.none { it.learnerId == "ali" && it.contentPackId == "web-learning-library" && it.isCorrect != null })
         assertTrue(attempts.rows.any { it.attemptId == "ali-native-1" && it.isCorrect == true })
         assertTrue(attempts.rows.any { it.learnerId == "ali" && it.activityId == "guided-1" && it.feedbackText == "Held pencil with a stable grip" })
@@ -176,10 +190,31 @@ class WebPracticeProgressServiceTest {
         val restartedService = service(attempts, snapshots)
         restartedService.synchronize("ali", "")
         val result = org.json.JSONObject(
-            restartedService.submitAttempt("ali", "q1", "two", false, "request-after-restart")
+            restartedService.submitAttempt("ali", "q1", "two", false, "request-after-restart", expectedResetGeneration = 1L)
         )
         assertEquals(1, result.getInt("answered"))
         assertEquals(1, result.getInt("correct"))
+    }
+
+    @Test
+    fun attemptFromBeforeResetIsRejectedEvenIfItReachesRoomAfterReset() = runBlocking<Unit> {
+        val attempts = Attempts()
+        val snapshots = Snapshots(attempts)
+        val service = service(attempts, snapshots)
+        service.synchronize("ali", null)
+        service.reset("ali")
+
+        val failure = assertThrows(IllegalStateException::class.java) {
+            runBlocking {
+                service.submitAttempt(
+                    "ali", "q1", "two", false, "request-stale-after-reset",
+                    expectedResetGeneration = 0L
+                )
+            }
+        }
+        assertTrue(failure.message.orEmpty().contains("Practice session expired after progress reset"))
+        assertTrue(attempts.rows.none { it.attemptId == "web-request-stale-after-reset" })
+        assertEquals(1L, snapshots.findForLearner("ali")?.resetGeneration)
     }
 
     @Test
