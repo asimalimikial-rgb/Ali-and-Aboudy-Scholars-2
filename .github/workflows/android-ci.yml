@@ -91,20 +91,20 @@ jobs:
         run: |
           set -euo pipefail
           schema_dir=app/schemas/com.asimalimikial.aas2.data.AppDatabase
-          for version in 1 2; do
+          for version in 1 2 3; do
             schema="$schema_dir/$version.json"
             test -s "$schema"
             git ls-files --error-unmatch "$schema" >/dev/null
             git diff --exit-code -- "$schema"
           done
-          schema="$schema_dir/3.json"
+          schema="$schema_dir/4.json"
           test -s "$schema"
           git ls-files --error-unmatch "$schema" >/dev/null
-          echo "Room schema v3 generated-versus-committed diff:"
+          echo "Room schema v4 generated-versus-committed diff:"
           git diff -- "$schema" || true
           python - <<'PY'
           import json, pathlib, subprocess
-          path = "app/schemas/com.asimalimikial.aas2.data.AppDatabase/3.json"
+          path = "app/schemas/com.asimalimikial.aas2.data.AppDatabase/4.json"
           generated = json.loads(pathlib.Path(path).read_text())
           committed = json.loads(subprocess.check_output(["git", "show", f"HEAD:{path}"], text=True))
           def normalized(value):
@@ -113,15 +113,16 @@ jobs:
               db.pop("identityHash", None)
               db["setupQueries"] = [q.split(", '")[0] + ", '<identity-hash>')" if "identity_hash" in q else q for q in db["setupQueries"]]
               return value
-          assert generated["database"]["version"] == 3
-          assert normalized(generated) == normalized(committed), "Room schema v3 structure differs from the checked-in export"
+          assert generated["database"]["version"] == 4
+          assert normalized(generated) == normalized(committed), "Room schema v4 structure differs from the checked-in export"
           tables = {e["tableName"]: e for e in generated["database"]["entities"]}
           assert "legacy_progress_snapshots" in tables
           columns = {f["columnName"] for f in tables["legacy_progress_snapshots"]["fields"]}
-          assert {"learnerId", "answered", "correct", "bestStreak", "attempts", "seenJson", "needsReviewJson", "baselineAttemptIdsJson", "importedAtEpochMillis"} <= columns
+          assert {"learnerId", "answered", "correct", "bestStreak", "attempts", "seenJson", "needsReviewJson", "baselineAttemptIdsJson", "importedAtEpochMillis", "resetGeneration"} <= columns
+          assert next(f for f in tables["legacy_progress_snapshots"]["fields"] if f["columnName"] == "resetGeneration")["defaultValue"] == "0"
           attempt_columns = {f["columnName"] for f in tables["learning_attempts"]["fields"]}
           assert "isFinalAttempt" in attempt_columns
-          print("Room schema v1, v2 and v3 exports match the checked-in schemas.")
+          print("Room schema v1, v2, v3 and v4 exports match the checked-in schemas.")
           PY
 
       - name: Enable KVM for Android emulator
