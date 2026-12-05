@@ -90,6 +90,7 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
   window.__aas2ResetResult=(returnedId,raw,error)=>{
    if(returnedId!==requestId||S.profile!==profile)return;
    if(error==="Reset cancelled by parent"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast("Reset cancelled. Your saved progress is unchanged.");return}
+   if(error==="Reset cancelled by parent"||error==="Set a secure device screen lock before resetting progress"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast(error);return}
    if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast(error);return}
    try{
     const summary=JSON.parse(raw);practiceSessionToken++;S.failedAttemptRequest=null;S.pendingAttempt=false;S.pendingAttemptRequestId=null;S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
