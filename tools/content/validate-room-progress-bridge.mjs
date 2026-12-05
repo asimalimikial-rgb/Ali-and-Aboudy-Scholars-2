@@ -77,6 +77,8 @@ for (const marker of [
   "progressService.submitAttempt(",
   "completeResetAfterParentAuthentication(",
   "createConfirmDeviceCredentialIntent(",
+  "isDeviceSecure",
+  "resetGeneration: Long"
   "progressService.synchronize(",
   "progressService.reset(",
   "AlertDialog.Builder(webView.context)"
@@ -85,7 +87,7 @@ for (const marker of [
 for (const marker of [
   "baselineAttemptIdsJson",
   "legacySnapshotDao.insertIfAbsent",
-  "learningAttemptDao.insertIfAbsent",
+  "learningAttemptDao.insertIfResetGenerationMatches",
   "progressMutationMutex.withLock",
   "maxLength = null",
   "LEGACY_STORAGE_UNAVAILABLE",
@@ -98,7 +100,7 @@ for (const marker of [
 assert.ok(database.includes("version = 4"), "Room database must use schema version 4");
 assert.ok(snapshotDao.includes("@Transaction") && snapshotDao.includes("resetPracticeAndDeleteWebPractice"), "Reset baseline and practice deletion must be one Room transaction");
 assert.ok(snapshotDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Atomic reset must preserve non-WebView and unscored records");
-assert.ok(progress.includes("expectedResetGeneration") && progress.includes("insertIfResetGenerationMatches"), "Every answer must be checked against the durable reset generation atomically with insertion");
+assert.ok(progress.includes("expectedResetGeneration") && progress.includes("insertIfResetGenerationMatches") && progress.includes('put("resetGeneration"'), "Every answer must be checked against the durable reset generation atomically with insertion and the generation must be returned to the WebView");
 assert.ok(attemptDao.includes("@Transaction") && attemptDao.includes("currentResetGeneration"), "Attempt insertion must enforce reset generation inside a Room transaction");
 assert.ok(attemptDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Practice reset must delete only scored WebView practice rows");
 assert.ok(progress.includes('newAttempts.count { it.isCorrect != null }'), "Practice attempt totals must exclude unscored adult observations");
