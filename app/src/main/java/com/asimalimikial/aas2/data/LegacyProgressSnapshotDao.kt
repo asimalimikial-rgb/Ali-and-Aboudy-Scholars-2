@@ -23,7 +23,8 @@ interface LegacyProgressSnapshotDao {
     /** Atomically records the reset baseline and removes only scored WebView practice rows. */
     @Transaction
     suspend fun resetPracticeAndDeleteWebPractice(snapshot: LegacyProgressSnapshotEntity) {
-        replace(snapshot)
+        val nextGeneration = (findForLearner(snapshot.learnerId)?.resetGeneration ?: 0L) + 1L
+        replace(snapshot.copy(resetGeneration = nextGeneration))
         deleteScoredWebPractice(snapshot.learnerId)
     }
 

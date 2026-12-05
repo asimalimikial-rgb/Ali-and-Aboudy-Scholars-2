@@ -1,6 +1,6 @@
 const URL_DATA="./data/learning-library.json",APP=document.getElementById("app");
 const S={data:null,profile:null,subject:null,book:null,queue:[],index:0,round:"",answered:false,attempts:0,streak:0,audioReady:false,nativeProgress:null,nativeProgressReady:false,nativeProgressSyncPending:false,pendingAttempt:false,pendingAttemptRequestId:null,failedAttemptRequest:null,hintUsed:false};
-let activeAudioPlayer=null,audioSequenceToken=0,questionRenderToken=0,practiceSessionToken=0;
+let activeAudioPlayer=null,audioSequenceToken=0,questionRenderToken=0,practiceSessionToken=0,progressResetEpoch=0;
 const META={"Early Numeracy":["🔢","Counting and number confidence"],"English":["📖","Sounds, words and reading"],"English Language":["📝","Vocabulary and sentences"],"Language and Communication":["🔤","Listening and first sounds"],"Mathematics":["🧩","Numbers, shapes and problem-solving"],"Science":["🔬","Explore the world around you"],"Science and Discovery":["🌱","Plants, nature and discovery"]};
 const ORDER=["Early Numeracy","English","English Language","Language and Communication","Mathematics","Science","Science and Discovery"];
 const ART={"macmillan-science-level2":["🌿","#70a77a","#edf7ec"],"hop-skip-jump-senior-kg":["🌈","#f2a08d","#fff0e9"],"maths-xpress-senior-kg":["🔢","#e8b84f","#fff5dc"],"english-world-level-2":["📚","#6a9bd4","#edf4ff"],"macmillan-mathematics-level-2a":["➗","#58aa9a","#eaf7f2"],"macmillan-mathematics-level-2b":["📐","#6489c5","#edf2ff"],"macmillan-science-level-2":["🌿","#70a77a","#edf7ec"],"maths-xpress-book-2":["🧮","#d38b67","#fff0e8"]};
@@ -9,7 +9,7 @@ const KEY="aas2-web-progress-v2-";
 const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const acts=()=>S.data.activities.filter(a=>a.profile===S.profile);
 const book=()=>S.data.books.find(b=>b.bookId===S.book);
-const emptyProgress=()=>({answered:0,correct:0,bestStreak:0,attempts:0,seen:[],needsReview:[]});
+const emptyProgress=()=>({answered:0,correct:0,bestStreak:0,attempts:0,resetGeneration:0,seen:[],needsReview:[]});
 const hasNativeProgress=()=>typeof window.AAS2Native?.synchronizeProgress==="function";
 const progress=()=>{
  if(hasNativeProgress()){
@@ -28,11 +28,11 @@ const save=p=>{if(hasNativeProgress()){S.nativeProgress=p;try{localStorage.setIt
 const makeRequestId=prefix=>prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
 function syncNativeProgress(profile){
  if(!hasNativeProgress())return;
- const requestId=makeRequestId("sync");
+ const requestId=makeRequestId("sync"),resetEpoch=progressResetEpoch;
  let legacy="";
  try{legacy=localStorage.getItem(KEY+profile)||""}catch{legacy="__AAS2_LEGACY_STORAGE_UNAVAILABLE__";toast("Browser recovery storage is unavailable. Existing Room progress will be read if already migrated; otherwise retry after storage is restored.")}
  window.__aas2ProgressResult=(returnedId,raw,error)=>{
-  if(returnedId!==requestId||S.profile!==profile)return;
+  if(returnedId!==requestId||S.profile!==profile||resetEpoch!==progressResetEpoch)return;
   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress sync could not finish. Existing browser data has been kept.");return}
   let summary;try{summary=JSON.parse(raw)}catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress data could not be read safely.");return}S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
   if(S.profile===profile&&S.subject===null&&S.book===null&&!S.assessment)dashboard();
@@ -41,7 +41,7 @@ function syncNativeProgress(profile){
 }
 function persistNativeAttempt(q,optionId,isFinalAttempt,done){
  if(!hasNativeProgress()){done(true);return}
- const requestProfile=S.profile,sessionToken=practiceSessionToken,requestRenderToken=questionRenderToken;
+ const requestProfile=S.profile,sessionToken=practiceSessionToken,requestRenderToken=questionRenderToken,expectedResetGeneration=S.practiceResetGeneration;
  const key=[requestProfile,q.id,optionId].join("|");
  const retry=S.failedAttemptRequest?.sessionToken===sessionToken&&S.failedAttemptRequest?.key===key;
  const requestId=retry?S.failedAttemptRequest.requestId:makeRequestId("practice");
@@ -49,12 +49,25 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
  window.__aas2AttemptResult=(returnedId,raw,error)=>{
   if(returnedId!==requestId)return;
   if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}
-  const isCurrentQuestion=S.profile===requestProfile&&S.queue[S.index]===q&&requestRenderToken===questionRenderToken&&!!document.getElementById("feedback");
+  const isCurrentSession=S.profile===requestProfile&&sessionToken===practiceSessionToken;
+  const isCurrentQuestion=isCurrentSession&&S.queue[S.index]===q&&requestRenderToken===questionRenderToken&&!!document.getElementById("feedback");
   if(error){
-   if(S.profile===requestProfile)S.failedAttemptRequest={key,requestId,sessionToken};
+   if(isCurrentSession&&error.includes("Practice session expired after progress reset")){
+    S.failedAttemptRequest=null;
+    practiceSessionToken++;questionRenderToken++;S.audioReady=false;
+    if(isCurrentQuestion){
+     S.subject=null;S.book=null;
+     APP.innerHTML=header("← Learner dashboard")+'<section class="question-shell round-complete"><div class="trophy">🔄</div><h2>This practice round has ended</h2><p>Progress was reset in another session. This old round cannot accept more answers. Refreshing the learner’s progress…</p><button class="primary-button" id="expired-round-home">Return to learner dashboard</button></section>';
+     back(dashboard);const homeButton=$("expired-round-home");if(homeButton)homeButton.onclick=dashboard;
+    }
+    syncNativeProgress(requestProfile);
+    return;
+   }
+   if(isCurrentSession)S.failedAttemptRequest={key,requestId,sessionToken};
    if(isCurrentQuestion)done(false,error);
    return;
   }
+  if(!isCurrentSession)return;
   S.failedAttemptRequest=null;
   let summary;
   try{summary=JSON.parse(raw)}catch{if(isCurrentQuestion)done(false,"Saved progress response was invalid");return}
@@ -62,7 +75,7 @@ function persistNativeAttempt(q,optionId,isFinalAttempt,done){
   try{localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))}catch{}
   if(isCurrentQuestion)done(true);
  };
- try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)}
+ try{window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId,expectedResetGeneration)}
  catch(error){if(S.pendingAttemptRequestId===requestId){S.pendingAttempt=false;S.pendingAttemptRequestId=null}S.failedAttemptRequest={key,requestId,sessionToken};done(false,String(error))}
 }
 const groups=list=>{const m=new Map();list.forEach(a=>{if(!m.has(a.skillId))m.set(a.skillId,[]);m.get(a.skillId).push(a)});return [...m].map(([id,items])=>({id,title:SKILL_LABELS[id]||items[0].skillTitle,items,outcome:items[0].outcome}))};
@@ -83,9 +96,10 @@ function dashboard(){const p=progress(),domains=[...new Set(acts().map(a=>a.doma
   window.__aas2ResetResult=(returnedId,raw,error)=>{
    if(returnedId!==requestId||S.profile!==profile)return;
    if(error==="Reset cancelled by parent"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast("Reset cancelled. Your saved progress is unchanged.");return}
-   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Progress reset could not be confirmed. Reopen this learner to synchronize saved progress.");return}
+   if(error==="Reset cancelled by parent"||error==="Set a secure device screen lock before resetting progress"){S.nativeProgressSyncPending=false;S.nativeProgressReady=previousReady;toast(error);return}
+   if(error){S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast(error);return}
    try{
-    const summary=JSON.parse(raw);S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
+    progressResetEpoch++;const summary=JSON.parse(raw);practiceSessionToken++;S.failedAttemptRequest=null;S.pendingAttempt=false;S.pendingAttemptRequestId=null;S.nativeProgress=summary;S.nativeProgressSyncPending=false;S.nativeProgressReady=true;try{localStorage.setItem(KEY+profile,JSON.stringify(summary))}catch{}
     if(APP.innerHTML===resetDashboardHtml&&!S.assessment)dashboard();
    }catch{S.nativeProgressSyncPending=false;S.nativeProgressReady=false;toast("Reset completed but the response could not be read.")}
   };
@@ -127,7 +141,7 @@ function lessonsFor(b,u){const used=new Set();return (u.lessons||[]).map(l=>{con
 function bookPage(){const b=S.data.books.find(x=>x.bookId===S.book),a=ART[b.bookId]||["📘","#6a9bd4","#edf4ff"],list=acts().filter(x=>b.activityIds.includes(x.id)),gs=groups(list);let unitHtml="";if(b.units?.length)unitHtml='<div class="section-head"><div><h2>Book units</h2><p>Publisher-mapped activities and AAS2 companion practice are counted separately.</p></div></div><section class="unit-grid">'+b.units.map(u=>{const lessons=u.lessons?lessonsFor(b,u):[];const core=lessons.reduce((z,l)=>z+l.coreItems.length,0),companion=lessons.reduce((z,l)=>z+l.companionItems.length,0),n=core+companion;const ready=n>0;const reviewLabel=u.reviewStatus==="REVIEW_PENDING"?" · Review pending":"";const countLabel=(core?core+" mapped":"")+(core&&companion?" · ":"")+(companion?companion+" AAS2 companion":"");return '<button class="unit-card '+(ready?"":"pending")+'" '+(ready?'data-unit="'+esc(u.id)+'"':'disabled aria-disabled="true"')+'><span class="unit-number">'+(u.id.match(/U(\d+)/)?.[1]||"•")+'</span><span><strong>'+esc(u.title)+'</strong><small>'+(ready?countLabel+" · "+u.lessons.length+" lessons"+reviewLabel:u.status==="SCOPE_MAPPED_ONLY"?"Scope mapped · lessons not authored":"Not ready yet · no approved activities")+'</small></span><b>'+(ready?"→":"…")+'</b></button>'}).join("")+'</section>';APP.innerHTML=header("← "+esc(S.subject))+banner()+'<section class="book-hero" style="--book-accent:'+a[1]+';--book-tint:'+a[2]+'"><div class="book-hero-art">'+a[0]+'</div><div><p class="welcome-kicker">YOUR BOOKSHELF</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.publisher)+' · '+esc(b.subject)+'</p><small>ISBN '+esc(b.isbn)+'</small></div></section>'+unitHtml+'<div class="section-head"><div><h2>'+(b.units?.length?"Related practice collections":"Explore learning collections")+'</h2><p>Skill-based activities are not presented as textbook chapters. AAS2 companion questions remain distinguished from publisher-mapped items.</p></div></div><section class="collection-grid">'+gs.map(g=>collectionCard(g)).join("")+'</section>';back(subject);wireCollections(bookPage);document.querySelectorAll("[data-unit]").forEach(el=>el.onclick=()=>unitPage(el.dataset.unit))}
 function unitPage(id){const b=S.data.books.find(x=>x.bookId===S.book);if(!b){toast("This book is unavailable. Returning to subjects.");subject();return}const u=b.units?.find(x=>x.id===id);if(!u){toast("This unit is unavailable. Returning to the bookshelf.");bookPage();return}if(!u.lessons?.length){APP.innerHTML=header("← "+esc(b.title))+banner()+'<section class="question-shell round-complete"><div class="trophy">📘</div><h2>'+esc(u.title)+'</h2><p>The publisher sequence is recorded, but approved app lessons are not attached yet. Unrelated questions will not be shown as if they belonged to this unit.</p><button class="primary-button" id="unitback">Back to book</button></section>';back(bookPage);document.getElementById("unitback").onclick=bookPage;return}const ls=lessonsFor(b,u);APP.innerHTML=header("← "+esc(b.title))+banner()+'<div class="section-head"><div><h2>'+esc(u.title)+'</h2><p>Publisher-mapped lessons and original AAS2 companion practice open separately.</p></div></div><section class="unit-grid">'+ls.map((l,i)=>{const cards=[];if(l.coreItems.length)cards.push('<button class="unit-card" data-lesson="'+i+'" data-kind="core"><span class="unit-number">'+(i+1)+'</span><span><strong>'+esc(l.title)+'</strong><small>'+l.coreItems.length+' publisher-mapped activities · Core lesson</small></span><b>→</b></button>');if(l.companionItems.length)cards.push('<button class="unit-card" data-lesson="'+i+'" data-kind="companion"><span class="unit-number">+</span><span><strong>'+esc(l.title)+' · AAS2 Companion</strong><small>'+l.companionItems.length+' original supplementary activities</small></span><b>→</b></button>');return cards.length?cards.join(""):'<button class="unit-card pending" disabled aria-disabled="true"><span class="unit-number">'+(i+1)+'</span><span><strong>'+esc(l.title)+'</strong><small>Not ready yet · no approved activities</small></span><b>…</b></button>'}).join("")+'</section>';back(bookPage);document.querySelectorAll("[data-lesson]").forEach(el=>el.onclick=()=>{const l=ls[+el.dataset.lesson],companion=el.dataset.kind==="companion",items=companion?l.companionItems:l.coreItems;if(items.length)practice(items,l.title+(companion?" · AAS2 Companion":"") ,()=>unitPage(u.id));else toast("This lesson is still being authored.")})}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function practice(items,title,backFn){if(!items.length)return;practiceSessionToken++;S.failedAttemptRequest=null;if(hasNativeProgress()&&!S.nativeProgressReady){toast("Preparing saved progress. Please try again shortly.");return}S.queue=shuffle(items);S.index=0;S.round=title;S.streak=0;S.practiceBack=backFn||bookPage;question()}
+function practice(items,title,backFn){if(!items.length)return;practiceSessionToken++;S.practiceResetGeneration=Number(S.nativeProgress?.resetGeneration??0);S.failedAttemptRequest=null;if(hasNativeProgress()&&!S.nativeProgressReady){toast("Preparing saved progress. Please try again shortly.");return}S.queue=shuffle(items);S.index=0;S.round=title;S.streak=0;S.practiceBack=backFn||bookPage;question()}
 function mediaUrl(path){
  if(!path)return "";
  try{const u=new URL(path,location.href);if((u.protocol==="http:"||u.protocol==="https:")&&location.hostname==="appassets.androidplatform.net"&&u.hostname==="raw.githubusercontent.com"){const marker="/main/app/src/main/assets/",i=u.pathname.indexOf(marker);if(i>=0)return "../"+u.pathname.slice(i+marker.length)}if(u.protocol==="http:"||u.protocol==="https:")return u.href}catch{}

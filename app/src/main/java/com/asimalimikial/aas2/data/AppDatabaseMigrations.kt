@@ -43,3 +43,15 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
         )
     }
 }
+
+/**
+ * Adds a durable reset generation independent of the legacy import timestamp.
+ * Existing installations start at generation zero; every confirmed reset advances it.
+ */
+internal val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "ALTER TABLE `legacy_progress_snapshots` ADD COLUMN `resetGeneration` INTEGER NOT NULL DEFAULT 0"
+        )
+    }
+}

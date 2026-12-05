@@ -78,6 +78,11 @@ class GuidedTaskCompletionServiceTest {
             saved += attempt
             return 1L
         }
+        override suspend fun currentResetGeneration(learnerId: String): Long? = 0L
+        override suspend fun insertIfResetGenerationMatches(
+            attempt: LearningAttemptEntity,
+            expectedResetGeneration: Long
+        ): Long = if (expectedResetGeneration == 0L) insertIfAbsent(attempt) else -2L
         override suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity? =
             saved.firstOrNull { it.attemptId == attemptId }
         override suspend fun deletePracticeForLearner(learnerId: String) {

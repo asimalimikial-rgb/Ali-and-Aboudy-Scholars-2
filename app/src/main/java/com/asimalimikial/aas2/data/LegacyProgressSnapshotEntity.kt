@@ -1,5 +1,6 @@
 package com.asimalimikial.aas2.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
@@ -29,5 +30,6 @@ data class LegacyProgressSnapshotEntity(
     val seenJson: String,
     val needsReviewJson: String,
     val baselineAttemptIdsJson: String,
-    val importedAtEpochMillis: Long
+    val importedAtEpochMillis: Long,
+    @ColumnInfo(defaultValue = "0") val resetGeneration: Long = 0L
 )

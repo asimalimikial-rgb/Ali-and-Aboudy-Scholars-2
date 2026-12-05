@@ -39,6 +39,29 @@ class AppDatabaseMigrationsTest {
         assertTrue(executedSql.none { it.contains("DROP TABLE", ignoreCase = true) })
     }    
     @Test
+    fun migration3To4AddsResetGenerationWithZeroBaseline() {
+        val executedSql = mutableListOf<String>()
+        val database = Proxy.newProxyInstance(
+            SupportSQLiteDatabase::class.java.classLoader,
+            arrayOf(SupportSQLiteDatabase::class.java)
+        ) { _, method, args ->
+            if (method.name == "execSQL" && args?.firstOrNull() is String) {
+                executedSql += args[0] as String
+            }
+            null
+        } as SupportSQLiteDatabase
+
+        assertEquals(3, MIGRATION_3_4.startVersion)
+        assertEquals(4, MIGRATION_3_4.endVersion)
+        MIGRATION_3_4.migrate(database)
+
+        assertEquals(
+            listOf("ALTER TABLE `legacy_progress_snapshots` ADD COLUMN `resetGeneration` INTEGER NOT NULL DEFAULT 0"),
+            executedSql
+        )
+    }
+
+    @Test
     fun migration2To3AddsDedicatedLegacySnapshotWithoutDroppingAttempts() {
         val executedSql = mutableListOf<String>()
         val database = Proxy.newProxyInstance(
