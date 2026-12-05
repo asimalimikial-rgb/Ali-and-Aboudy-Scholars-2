@@ -2,6 +2,8 @@ package com.asimalimikial.aas2.ui
 import android.app.Activity
 import android.net.Uri
 import android.app.AlertDialog
+import android.app.KeyguardManager
+import android.content.Context
 import android.text.InputType
 import android.webkit.JavascriptInterface
 import android.webkit.JsPromptResult
@@ -13,6 +15,8 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.EditText
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
@@ -20,6 +24,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -33,6 +38,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.ConcurrentHashMap
 import com.asimalimikial.aas2.learning.WebPracticeProgressService
 
 private fun isTrustedLearnerAssetUrl(url: String): Boolean {
@@ -46,8 +52,10 @@ private class Aas2NativeBridge(
     private val webView: WebView,
     private val bridgeScope: CoroutineScope,
     private val progressService: WebPracticeProgressService,
-    private val trustedOrigin: AtomicBoolean
+    private val trustedOrigin: AtomicBoolean,
+    private val onParentAuthenticationRequired: (String, String) -> Unit
 ) {
+    private val pendingResetRequests = ConcurrentHashMap<String, String>()
     @JavascriptInterface
     fun synchronizeProgress(learnerId: String, requestId: String, legacyProgressJson: String) {
         if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
@@ -64,12 +72,13 @@ private class Aas2NativeBridge(
         selectedOptionId: String,
         usedHint: Boolean,
         isFinalAttempt: Boolean,
-        requestId: String
+        requestId: String,
+        resetGeneration: Long
     ) {
-        if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
+        if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId) || resetGeneration < 0L) return
         bridgeScope.launch {
             val result = runCatching {
-                progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId, isFinalAttempt)
+                progressService.submitAttempt(learnerId, activityId, selectedOptionId, usedHint, requestId, resetGeneration, isFinalAttempt)
             }
             dispatch("window.__aas2AttemptResult", requestId, result)
         }
@@ -78,35 +87,49 @@ private class Aas2NativeBridge(
     @JavascriptInterface
     fun resetPracticeProgress(learnerId: String, requestId: String) {
         if (!trustedOrigin() || !validLearner(learnerId) || !validRequestId(requestId)) return
-        // Keep a native confirmation boundary as defence in depth; the WebView
-        // parent gate alone must not authorize a destructive Room operation.
+        if (pendingResetRequests.putIfAbsent(requestId, learnerId) != null) return
+        webView.post { onParentAuthenticationRequired(learnerId, requestId) }
+    }
+
+    fun completeResetAfterParentAuthentication(learnerId: String, requestId: String) {
+        if (pendingResetRequests.remove(requestId) != learnerId) return
         webView.post {
             val learnerName = if (learnerId == "ali") "Ali" else "Aboudy"
             AlertDialog.Builder(webView.context)
                 .setTitle("Reset $learnerName practice progress?")
                 .setMessage("Only WebView practice history will be cleared. Book-based learning attempts, adult guided-task observations and parent assessment records will be kept.")
-                .setNegativeButton(android.R.string.cancel) { _, _ ->
-                    dispatch(
-                        "window.__aas2ResetResult",
-                        requestId,
-                        Result.failure(IllegalStateException("Reset cancelled by parent"))
-                    )
-                }
+                .setNegativeButton(android.R.string.cancel) { _, _ -> dispatchResetCancelled(requestId) }
                 .setPositiveButton("Reset practice") { _, _ ->
                     bridgeScope.launch {
                         val result = runCatching { progressService.reset(learnerId) }
                         dispatch("window.__aas2ResetResult", requestId, result)
                     }
                 }
-                .setOnCancelListener {
-                    dispatch(
-                        "window.__aas2ResetResult",
-                        requestId,
-                        Result.failure(IllegalStateException("Reset cancelled by parent"))
-                    )
-                }
+                .setOnCancelListener { dispatchResetCancelled(requestId) }
                 .show()
         }
+    }
+
+    fun cancelResetAfterParentAuthentication(learnerId: String, requestId: String) {
+        if (pendingResetRequests.remove(requestId) == learnerId) dispatchResetCancelled(requestId)
+    }
+
+    fun rejectResetForMissingDeviceLock(learnerId: String, requestId: String) {
+        if (pendingResetRequests.remove(requestId) == learnerId) {
+            dispatch(
+                "window.__aas2ResetResult",
+                requestId,
+                Result.failure(IllegalStateException("Set a secure device screen lock before resetting progress"))
+            )
+        }
+    }
+
+    private fun dispatchResetCancelled(requestId: String) {
+        dispatch(
+            "window.__aas2ResetResult",
+            requestId,
+            Result.failure(IllegalStateException("Reset cancelled by parent"))
+        )
     }
 
     private fun dispatch(callback: String, requestId: String, result: Result<String>) {
@@ -134,9 +157,45 @@ fun Aas2WebExperience(
     }
     val bridgeScope = remember(context) { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
     val trustedOrigin = remember(context) { AtomicBoolean(true) }
-    val webView = remember(context, assetLoader, bridgeScope, trustedOrigin) {
+    val pendingParentReset = remember { mutableStateOf<Pair<String, String>?>(null) }
+    val nativeBridge = remember { mutableStateOf<Aas2NativeBridge?>(null) }
+    val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+    val parentAuthLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val pending = pendingParentReset.value
+        pendingParentReset.value = null
+        val bridge = nativeBridge.value
+        if (pending != null && bridge != null) {
+            if (result.resultCode == Activity.RESULT_OK) {
+                bridge.completeResetAfterParentAuthentication(pending.first, pending.second)
+            } else {
+                bridge.cancelResetAfterParentAuthentication(pending.first, pending.second)
+            }
+        }
+    }
+    val webView = remember(context, assetLoader, bridgeScope, trustedOrigin, parentAuthLauncher) {
         WebView(context).apply {
-            addJavascriptInterface(Aas2NativeBridge(this, bridgeScope, progressService, trustedOrigin), "AAS2Native")
+            val bridge = Aas2NativeBridge(this, bridgeScope, progressService, trustedOrigin) { learnerId, requestId ->
+                if (!keyguardManager.isDeviceSecure) {
+                    nativeBridge.value?.rejectResetForMissingDeviceLock(learnerId, requestId)
+                } else if (pendingParentReset.value != null) {
+                    nativeBridge.value?.cancelResetAfterParentAuthentication(learnerId, requestId)
+                } else {
+                    val intent = keyguardManager.createConfirmDeviceCredentialIntent(
+                        "Parent verification",
+                        "Verify the device screen lock to reset this learner's practice progress."
+                    )
+                    if (intent == null) {
+                        nativeBridge.value?.rejectResetForMissingDeviceLock(learnerId, requestId)
+                    } else {
+                        pendingParentReset.value = learnerId to requestId
+                        parentAuthLauncher.launch(intent)
+                    }
+                }
+            }
+            nativeBridge.value = bridge
+            addJavascriptInterface(bridge, "AAS2Native")
             setBackgroundColor(android.graphics.Color.rgb(247, 248, 252))
             isVerticalScrollBarEnabled = false
             overScrollMode = android.view.View.OVER_SCROLL_NEVER
