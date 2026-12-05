@@ -29,5 +29,6 @@ data class LegacyProgressSnapshotEntity(
     val seenJson: String,
     val needsReviewJson: String,
     val baselineAttemptIdsJson: String,
-    val importedAtEpochMillis: Long
+    val importedAtEpochMillis: Long,
+    val resetGeneration: Long = 0L
 )
