@@ -72,7 +72,7 @@ class WebPracticeProgressService(
                         baselineAttemptIdsJson = JSONArray().apply {
                             webPracticeAttempts.forEach { put(it.attemptId) }
                         }.toString(),
-                        importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                        importedAtEpochMillis = nextAttemptTimestamp()
                     )
                 )
             }
