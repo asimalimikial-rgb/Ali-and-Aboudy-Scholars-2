@@ -64,7 +64,10 @@ class WebPracticeProgressServiceTest {
         override suspend fun replace(snapshot: LegacyProgressSnapshotEntity) { rows[snapshot.learnerId] = snapshot }
         override suspend fun resetPracticeAndDeleteWebPractice(snapshot: LegacyProgressSnapshotEntity) {
             rows[snapshot.learnerId] = snapshot
-            attempts?.deletePracticeForLearner(snapshot.learnerId)
+            deleteScoredWebPractice(snapshot.learnerId)
+        }
+        override suspend fun deleteScoredWebPractice(learnerId: String) {
+            attempts?.deletePracticeForLearner(learnerId)
         }
         override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
         override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
