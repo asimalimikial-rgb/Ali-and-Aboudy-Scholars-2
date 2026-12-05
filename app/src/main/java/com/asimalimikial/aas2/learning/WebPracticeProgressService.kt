@@ -171,7 +171,6 @@ class WebPracticeProgressService(
                     importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
                 )
             )
-            )
             progressJson(learnerId)
         }
     }
