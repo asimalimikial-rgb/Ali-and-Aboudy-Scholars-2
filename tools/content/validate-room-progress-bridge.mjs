@@ -114,7 +114,7 @@ assert.ok(androidJs.includes("restoreChoiceState"), "Failed answer writes must r
 assert.ok(androidJs.includes("renderToken!==questionRenderToken"), "Stale audio completion must not unlock a newer question render");
 assert.ok(database.includes("MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4"), "The supported Room path must include all additive forward migrations");
 assert.ok(!database.includes("MIGRATION_3_2") && !migrations.includes("Migration(3, 2)"), "A lossy v3-to-v2 downgrade must not be registered or advertised");
-assert.ok(architecture.includes("Downgrade from schema v3 to v2 is intentionally unsupported"), "Architecture notes must explicitly prohibit unsafe downgrade");
+assert.ok(architecture.includes("Downgrades from schema v3 or v4 are intentionally unsupported"), "Architecture notes must explicitly prohibit unsafe downgrade");
 assert.ok(!/^  push:/m.test(release), "Signed production releases must not run automatically on source pushes");
 assert.ok(/^  workflow_dispatch:/m.test(release), "Signed production releases must remain manually dispatchable");
 
