@@ -54,7 +54,7 @@ class WebPracticeProgressServiceTest {
             rows.count { it.learnerId == learnerId && it.skillId == skillId && it.isCorrect != null }
     }
 
-    private class Snapshots : LegacyProgressSnapshotDao {
+    private class Snapshots(private val attempts: Attempts? = null) : LegacyProgressSnapshotDao {
         private val rows = mutableMapOf<String, LegacyProgressSnapshotEntity>()
         override suspend fun insertIfAbsent(snapshot: LegacyProgressSnapshotEntity): Long {
             if (rows.containsKey(snapshot.learnerId)) return -1L
@@ -62,13 +62,17 @@ class WebPracticeProgressServiceTest {
             return 1L
         }
         override suspend fun replace(snapshot: LegacyProgressSnapshotEntity) { rows[snapshot.learnerId] = snapshot }
+        override suspend fun resetPracticeAndDeleteWebPractice(snapshot: LegacyProgressSnapshotEntity) {
+            rows[snapshot.learnerId] = snapshot
+            attempts?.deletePracticeForLearner(snapshot.learnerId)
+        }
         override suspend fun findForLearner(learnerId: String): LegacyProgressSnapshotEntity? = rows[learnerId]
         override suspend fun deleteForLearner(learnerId: String) { rows.remove(learnerId) }
     }
 
     private fun service(
         attempts: Attempts = Attempts(),
-        snapshots: Snapshots = Snapshots()
+        snapshots: Snapshots = Snapshots(attempts)
     ) = WebPracticeProgressService(
         learnerProfileDao = Profiles(),
         learningAttemptDao = attempts,
@@ -87,7 +91,7 @@ class WebPracticeProgressServiceTest {
                 LearningAttemptEntity("old-room-1", "ali", "old-question", "counting", true, false, 100L, contentPackId = "web-learning-library")
             )
         )
-        val snapshots = Snapshots()
+        val snapshots = Snapshots(attempts)
         val service = service(attempts, snapshots)
         val legacy = """{"answered":3,"correct":2,"bestStreak":2,"attempts":4,"seen":["old-question"],"needsReview":[]}"""
 
