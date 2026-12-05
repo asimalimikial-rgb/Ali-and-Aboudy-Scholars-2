@@ -131,6 +131,8 @@ class WebPracticeProgressService(
             feedbackText = feedback.takeIf { it.isNotBlank() && it != "null" }
         )
         return progressMutationMutex.withLock {
+            val resetGeneration = legacySnapshotDao.findForLearner(learnerId)?.importedAtEpochMillis ?: 0L
+            require(createdAt > resetGeneration) { "Practice attempt started before the latest progress reset" }
             val inserted = learningAttemptDao.insertIfAbsent(attempt)
             if (inserted == -1L) {
                 val prior = learningAttemptDao.findByAttemptId(attemptId)
@@ -168,7 +170,7 @@ class WebPracticeProgressService(
                     baselineAttemptIdsJson = JSONArray().apply {
                         currentAttempts.forEach { put(it.attemptId) }
                     }.toString(),
-                    importedAtEpochMillis = nowEpochMillis().coerceAtLeast(0L)
+                    importedAtEpochMillis = nextAttemptTimestamp()
                 )
             )
             progressJson(learnerId)
