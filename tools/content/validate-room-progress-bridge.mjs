@@ -48,7 +48,7 @@ for (const marker of [
   "function syncNativeProgress(profile)",
   "window.AAS2Native.synchronizeProgress(profile,requestId,legacy)",
   "function persistNativeAttempt(q,optionId,isFinalAttempt,done)",
-  "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId)",
+  "window.AAS2Native.submitPracticeAttempt(requestProfile,q.id,optionId,S.hintUsed,isFinalAttempt,requestId,Number(S.nativeProgress?.resetGeneration??0))",
   "window.AAS2Native.resetPracticeProgress(profile,requestId)",
   "if(hasNativeProgress()){S.nativeProgress=p;try{localStorage.setItem(KEY+S.profile,JSON.stringify(p))}catch{}return}"
 ]) assert.ok(androidJs.includes(marker), `Missing learner progress bridge contract: ${marker}`);
@@ -74,7 +74,7 @@ for (const marker of [
   "request.isForMainFrame",
   "WebResourceResponse(",
   "AtomicBoolean",
-  "progressService.submitAttempt(",
+  "progressService.submitAttempt(",\n  "completeResetAfterParentAuthentication(",\n  "createConfirmDeviceCredentialIntent(",
   "progressService.synchronize(",
   "progressService.reset(",
   "AlertDialog.Builder(webView.context)"
@@ -93,10 +93,10 @@ for (const marker of [
   "options"
 ]) assert.ok(progress.includes(marker), `Missing Room progress safety contract: ${marker}`);
 
-assert.ok(database.includes("version = 3"), "Room database must use schema version 3");
+assert.ok(database.includes("version = 4"), "Room database must use schema version 4");
 assert.ok(snapshotDao.includes("@Transaction") && snapshotDao.includes("resetPracticeAndDeleteWebPractice"), "Reset baseline and practice deletion must be one Room transaction");
 assert.ok(snapshotDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Atomic reset must preserve non-WebView and unscored records");
-assert.ok(progress.includes("createdAt > resetGeneration"), "A queued answer callback from before reset must not repopulate progress afterward");
+assert.ok(progress.includes("expectedResetGeneration") && progress.includes("insertIfResetGenerationMatches"), "Every answer must be checked against the durable reset generation atomically with insertion");\nassert.ok(attemptDao.includes("@Transaction") && attemptDao.includes("currentResetGeneration"), "Attempt insertion must enforce reset generation inside a Room transaction");
 assert.ok(attemptDao.includes("contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL"), "Practice reset must delete only scored WebView practice rows");
 assert.ok(progress.includes('newAttempts.count { it.isCorrect != null }'), "Practice attempt totals must exclude unscored adult observations");
 assert.ok(androidJs.includes("localStorage.setItem(KEY+requestProfile,JSON.stringify(summary))"), "Room progress must maintain a best-effort rollback mirror");
