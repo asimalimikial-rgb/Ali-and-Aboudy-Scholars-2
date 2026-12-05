@@ -63,6 +63,11 @@ assert.ok(resetHandler.includes("await parentGate()"), "Progress reset must be p
 assert.ok(resetHandler.includes("S.pendingAttempt"), "Progress reset must wait for pending answer persistence");
 assert.ok(resetHandler.includes("resetDashboardHtml"), "A late reset callback must not replace a different active screen");
 assert.ok(resetHandler.includes("resetPracticeProgress"), "Android progress reset must delete Room-backed practice data");
+const nativeResetRequest = bridge.slice(bridge.indexOf("fun resetPracticeProgress("), bridge.indexOf("fun completeResetAfterParentAuthentication("));
+assert.ok(nativeResetRequest.includes("onParentAuthenticationRequired"), "Native reset must require the system parent-authentication callback");
+assert.ok(!nativeResetRequest.includes("progressService.reset("), "JavaScript bridge entry must not execute reset before native authentication");
+assert.ok(bridge.includes("keyguardManager.isDeviceSecure") && bridge.includes("createConfirmDeviceCredentialIntent("), "Native reset must fail closed unless Android device credentials are available");
+assert.ok(androidJs.includes("sessionToken===practiceSessionToken") && androidJs.includes("S.failedAttemptRequest=null;S.pendingAttempt=false"), "A reset must invalidate stale answer callbacks and retry IDs");
 
 for (const marker of [
   "fun synchronizeProgress(",
