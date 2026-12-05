@@ -18,6 +18,20 @@ interface LearningAttemptDao {
     @Query("SELECT * FROM learning_attempts WHERE attemptId = :attemptId LIMIT 1")
     suspend fun findByAttemptId(attemptId: String): LearningAttemptEntity?
 
+    @Query("SELECT resetGeneration FROM legacy_progress_snapshots WHERE learnerId = :learnerId LIMIT 1")
+    suspend fun currentResetGeneration(learnerId: String): Long?
+
+    /** Atomically rejects attempts created in a prior learner session. */
+    @androidx.room.Transaction
+    suspend fun insertIfResetGenerationMatches(
+        attempt: LearningAttemptEntity,
+        expectedResetGeneration: Long
+    ): Long {
+        val currentGeneration = currentResetGeneration(attempt.learnerId) ?: 0L
+        if (currentGeneration != expectedResetGeneration) return -2L
+        return insertIfAbsent(attempt)
+    }
+
     @Query("DELETE FROM learning_attempts WHERE learnerId = :learnerId AND contentPackId = 'web-learning-library' AND isCorrect IS NOT NULL")
     suspend fun deletePracticeForLearner(learnerId: String)
 
