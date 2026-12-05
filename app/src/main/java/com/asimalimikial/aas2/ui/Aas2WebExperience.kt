@@ -181,14 +181,14 @@ fun Aas2WebExperience(
                 if (!keyguardManager.isDeviceSecure) {
                     nativeBridge.get()?.rejectResetForMissingDeviceLock(learnerId, requestId)
                 } else if (pendingParentReset.value != null) {
-                    nativeBridge.value?.cancelResetAfterParentAuthentication(learnerId, requestId)
+                    nativeBridge.get()?.cancelResetAfterParentAuthentication(learnerId, requestId)
                 } else {
                     val intent = keyguardManager.createConfirmDeviceCredentialIntent(
                         "Parent verification",
                         "Verify the device screen lock to reset this learner's practice progress."
                     )
                     if (intent == null) {
-                        nativeBridge.value?.rejectResetForMissingDeviceLock(learnerId, requestId)
+                        nativeBridge.get()?.rejectResetForMissingDeviceLock(learnerId, requestId)
                     } else {
                         pendingParentReset.value = learnerId to requestId
                         parentAuthLauncher.launch(intent)
