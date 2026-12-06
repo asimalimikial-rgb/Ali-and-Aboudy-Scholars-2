@@ -16,7 +16,7 @@
 - **أحدث APK Preview:** الإصدار v0.3.4-preview.1، بُني من آخر Commit اجتاز Android CI، وهو Debug للاختبار على الهاتف وليس Production-signed.
 - **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
 - **الإصدار الإنتاجي السابق:** v0.3.4، منشور في 1 ديسمبر 2026. لا يُستبدل مفتاح التوقيع أو Package ID.
-- **التوقيع الإنتاجي:** مسار منفصل يدوي عبر `workflow_dispatch`؛ لا ينشر APK إنتاجياً عند كل دمج.
+- **التوقيع والنشر الإنتاجي:** مسار منفصل يدوي عبر `workflow_dispatch`؛ يتحقق من بصمة شهادة التوقيع قبل النشر، ثم يرفق APK الموقّع داخل GitHub Release باسم `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (مثال: `Ali-Aboudy-Scholars-2-v0.3.5.apk`). ملفات Debug وArtifacts مخصصة للاختبار وCI وليست ملف التسليم النهائي.
 - **تدقيق الأذونات:** لا يطلب التطبيق حالياً أي Android permissions؛ راجع [تقرير تدقيق الأذونات](docs/android-permissions-audit-v0.3.5.md).
 
 ### مسارات التعلم والكتب
