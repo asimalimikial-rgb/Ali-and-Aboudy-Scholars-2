@@ -112,6 +112,26 @@ jobs:
           test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+      - name: Prepare versioned release APK asset
+        id: asset
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          SOURCE="app/build/outputs/apk/release/app-release.apk"
+          ASSET_NAME="Ali-Aboudy-Scholars-2-v${VERSION_NAME}.apk"
+          test -s "$SOURCE"
+          cp "$SOURCE" "$ASSET_NAME"
+          test -s "$ASSET_NAME"
+          SHA256="$(sha256sum "$ASSET_NAME" | awk '{print $1}')"
+          echo "asset_name=$ASSET_NAME" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Versioned production APK"
+            echo "- File: $ASSET_NAME"
+            echo "- SHA-256: $SHA256"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -121,6 +141,6 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            app/build/outputs/apk/release/app-release.apk
+            ${{ steps.asset.outputs.asset_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
