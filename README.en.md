@@ -102,7 +102,7 @@ Before accepting a production release on a real Android phone:
 
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:9febd6a71d6cdbfe6c4527cbf8fa563f6dd3f1254e024b2df675a3075ccda466 -->
+<!-- coderabbit-ai-generated-section:v1:25f0d1da9904410562c520466a0108d7a5ac595ecc99e281e709eefaf359dad4 -->
 
 1. On a real Android phone, open both learners' dashboards and record the **Answered**, **Accuracy**, and **Unique activities** values. Select one learner, complete a practice question, and wait for the dashboard to show the saved progress. Record the updated values and which option you chose.
 2. Use Android Settings → Apps → Ali & Aboudy Scholars 2 → **Force stop**. Swiping the app out of Recent Apps does not perform this check.
@@ -111,7 +111,7 @@ Before accepting a production release on a real Android phone:
 5. Repeat for the other learner. Confirm that completing their answer changes only their own progress and attempt rows.
 
 ```sql
-SELECT learnerId, attemptId, activityId, selectedOptionId
+SELECT *
 FROM learning_attempts
 WHERE contentPackId = 'web-learning-library'
 ORDER BY learnerId, createdAtEpochMillis DESC, attemptId;
