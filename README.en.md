@@ -82,6 +82,19 @@ Active product-development phase. `main` remains the canonical published branch.
 - **[Preview publishing workflow #47501674200](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501674200)** · **[Android CI #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)**.
 - This is an installable **debug preview for personal device testing**, not a production-signed release. Emulator and CI success do not replace physical-device acceptance.
 
+### Required physical-device acceptance — Force Stop persistence
+
+Before accepting a production release on a real Android phone:
+
+1. Open the app, select a learner, complete an answer/activity, and confirm that progress is saved.
+2. Use Android Settings → Apps → Ali & Aboudy Scholars 2 → **Force stop**. Removing the app from Recent Apps is not equivalent.
+3. Relaunch the app and select the same learner.
+4. Verify that the saved progress and last answer are restored without a duplicate attempt.
+5. Repeat for the other learner and confirm that Ali's and Aboudy's records remain isolated.
+
+This is a required physical-device acceptance test; passing CI or emulator tests alone does not mean it has been completed.
+
+
 ### Previous published Android preview release — 27 November 2026
 
 - **Canonical source:** `main`, commit [`e131343`](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/e131343b0cee968938ce5c4e458e3c600b6ebf7d).
