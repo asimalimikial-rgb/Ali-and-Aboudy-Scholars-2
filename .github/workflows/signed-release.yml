@@ -102,16 +102,33 @@ jobs:
           echo "APK SHA-256: $SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "Certificate SHA-256: $EXPECTED" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Read app version
+      - name: Read and validate version from the verified APK
         id: version
         shell: bash
         run: |
           set -euo pipefail
-          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
-          VERSION_CODE="$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -n 1)"
-          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          APK="app/build/outputs/apk/release/app-release.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -s "$APK"
+          test -x "$AAPT"
+          PACKAGE_LINE="$("$AAPT" dump badging "$APK" | grep -m1 '^package:')"
+          VERSION_NAME="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionName='([^']+)'.*/\1/p")"
+          VERSION_CODE="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionCode='([0-9]+)'.*/\1/p")"
+          if [[ ! "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "::error::Missing or invalid versionName embedded in the signed APK."
+            exit 1
+          fi
+          if [[ ! "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Missing or invalid versionCode embedded in the signed APK."
+            exit 1
+          fi
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Verified APK identity"
+            echo "- Embedded version: $VERSION_NAME"
+            echo "- Embedded version code: $VERSION_CODE"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare versioned release APK asset
         id: asset
         shell: bash
