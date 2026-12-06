@@ -102,4 +102,4 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
-// CI build trigger: v0.3.5 preview with reset-session hardening and current learner experience.
+// CI build trigger: v0.3.5 preview with reset-session hardening and least-privilege permission audit.
