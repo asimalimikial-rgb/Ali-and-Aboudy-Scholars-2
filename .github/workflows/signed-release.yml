@@ -102,11 +102,21 @@ jobs:
           echo "APK SHA-256: $SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "Certificate SHA-256: $EXPECTED" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Read app version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          VERSION_CODE="$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -n 1)"
+          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.4
-          name: Ali & Aboudy Scholars 2 v0.3.4
+          tag_name: v${{ steps.version.outputs.version_name }}
+          name: Ali & Aboudy Scholars 2 v${{ steps.version.outputs.version_name }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
           fail_on_unmatched_files: true
