@@ -7,18 +7,18 @@ An independent, offline-first learning product for two separate learner pathways
 
 The app uses a shared learning engine while keeping each learner's subjects, activities, attempts, progress, and recommendations isolated.
 
-## Current status — 1 December 2026
+## Current status — 6 December 2026
 
-- **Canonical published branch:** main. Android app, web companion and content share this source of truth. The current code-review remediation is tracked separately in PR #28 until its CI gates pass.
-- **Merged Android learning work:** [PR #16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) — durable learner-scoped checkpoints, spaced review, review-first Learning Coach, Learning Studio, Word Collector, quiz game modes and Error Notebook.
-- **Merged web assessment work:** [PR #17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) — parent-gated assessment authoring, preview, editing, duplicate/archive/restore, learner/book/unit/lesson/skill scoping, and separate assessment results.
-- **Canonical source:** main with PR #16 and #17 merged. Android v0.3.0 was built from CI-validated app commit dafa2ea.
-- **Android CI:** [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165) is the last fully passing main-branch run. PR #28 adds Android lint, Room schema v3 and Room-backed WebView progress contract coverage.
-- **Content Validation:** [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) passed on current main.
-- **Debug APK delivery:** [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163) succeeded. App version 0.3.0, versionCode 4.
-- **Production web site:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel Ready for current main.
-- **Release safety:** production signing and publishing are manual-only via workflow_dispatch; ordinary source or workflow changes cannot trigger a production release.
-- **Parent assessment data:** browser-local only (PIN hash, definitions and results); no server authentication or cross-device sync.
+- **Canonical branch:** `main` is the source of truth for the Android app, web companion and content.
+- **Latest merged fixes:** [PR #29](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/29) addressed verified progress-persistence findings; [PR #30](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/30) hardened learner-reset authentication and practice-session fencing. Both were merged on 5 December 2026.
+- **Latest main commit:** `fc6f7e176b38a136cb49c21b3ff6638ac6d55334`.
+- **Android CI:** [run #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553) passed JVM tests, Android lint, Debug and AndroidTest compilation, Room schema v1–v4 checks, and API 35 emulator instrumentation.
+- **Content validation:** [run #47501196439](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196439) passed on the latest main commit.
+- **Latest Android preview:** v0.3.4-preview.1, built from the CI-validated main commit. It is an installable Debug preview, not a production-signed APK.
+- **Production web app:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
+- **Previous production-signed APK:** v0.3.4, published on 1 December 2026. The application ID and signing certificate are preserved.
+- **Production signing:** separate manual-only workflow via `workflow_dispatch`; ordinary merges do not publish a production-signed APK.
+- **Permission audit:** the current app declares no Android permissions. See the [Android permission audit](docs/android-permissions-audit-v0.3.5.md).
 
 ### Current learning and feature snapshot
 
@@ -71,17 +71,16 @@ Active product-development phase. `main` remains the canonical published branch.
 
 **Build policy:** Debug previews for personal device testing are allowed only after Android CI validation. The production signing workflow is manual-only; signing secrets, keystore and certificate fingerprint are preserved.
 
-### Latest Android preview build — 1 December 2026
+### Latest Android preview build — 5 December 2026
 
-- **Current repository:** main, with PR #16 and #17 merged. The APK was built from Android CI-validated commit [dafa2ea](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/dafa2ea46ead339e0b419621708e57695541b231); later merged changes are web/documentation only and do not change the APK.
-- **App version:** 0.3.0 (versionCode 4); application ID: com.asimalimikial.aas2.
-- **[Download v0.3.0 Preview APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk)**.
-- **APK size:** 63,798,540 bytes.
-- **SHA-256:** `6b1f9af1f0002d7db7a0081ac31966d25976730adbd87e229475fbb6fd1b31d5`.
-- **[Official checksum file](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk.sha256)**.
-- **[Backup delivery APK](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)** (SHA-256: `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`).
-- **[APK delivery workflow #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)** · **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)** · **[Content Validation #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969)**.
-- This is an installable **debug preview for personal device testing**, not a production-signed release. Physical handset acceptance is still required before a production release.
+- **Source commit:** [fc6f7e1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/fc6f7e176b38a136cb49c21b3ff6638ac6d55334), after PRs #29 and #30 were merged.
+- **App version:** 0.3.4 (versionCode 8); application ID: `com.asimalimikial.aas2`.
+- **[Download v0.3.4 Preview 1 APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk)**.
+- **APK size:** 64,176,378 bytes.
+- **SHA-256:** `0eb2644f77094d913d47bb44821cc27a4c4f68e66efa50a88d039a2756485b46`.
+- **[Official checksum file](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk.sha256)**.
+- **[Preview publishing workflow #47501674200](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501674200)** · **[Android CI #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)**.
+- This is an installable **debug preview for personal device testing**, not a production-signed release. Emulator and CI success do not replace physical-device acceptance.
 
 ### Previous published Android preview release — 27 November 2026
 
