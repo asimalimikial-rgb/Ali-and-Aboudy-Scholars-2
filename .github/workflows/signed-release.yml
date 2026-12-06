@@ -114,6 +114,11 @@ jobs:
           BADGING_FILE="$RUNNER_TEMP/apk-badging.txt"
           "$AAPT" dump badging "$APK" > "$BADGING_FILE"
           PACKAGE_LINE="$(awk '/^package:/ { print; exit }' "$BADGING_FILE")"
+          PACKAGE_NAME="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/^package: name='([^']+)'.*/\1/p")"
+          if [ "$PACKAGE_NAME" != "com.asimalimikial.aas2" ]; then
+            echo "::error::Unexpected application ID in signed APK: ${PACKAGE_NAME:-<missing>}."
+            exit 1
+          fi
           if [ -z "$PACKAGE_LINE" ]; then
             echo "::error::The signed APK has no package metadata."
             exit 1
