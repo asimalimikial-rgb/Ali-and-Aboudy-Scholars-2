@@ -111,19 +111,36 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           test -x "$AAPT"
-          PACKAGE_LINE="$("$AAPT" dump badging "$APK" | awk '/^package:/ && !found { print; found=1 } END { if (!found) exit 1 }')"
+          BADGING_FILE="$RUNNER_TEMP/apk-badging.txt"
+          "$AAPT" dump badging "$APK" > "$BADGING_FILE"
+          PACKAGE_LINE="$(awk '/^package:/ { print; exit }' "$BADGING_FILE")"
+          if [ -z "$PACKAGE_LINE" ]; then
+            echo "::error::The signed APK has no package metadata."
+            exit 1
+          fi
           VERSION_NAME="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionName='([^']+)'.*/\1/p")"
           VERSION_CODE="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionCode='([0-9]+)'.*/\1/p")"
-          if [[ ! "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
-            echo "::error::Missing or invalid versionName embedded in the signed APK."
+          # Production releases accept stable X.Y.Z only; preview tags are not eligible.
+          if [[ ! "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Production versionName must be a stable X.Y.Z value embedded in the signed APK."
             exit 1
           fi
           if [[ ! "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
             echo "::error::Missing or invalid versionCode embedded in the signed APK."
             exit 1
           fi
+          RELEASE_TAG="v\${VERSION_NAME}"
+          if ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
+            echo "::error::Derived production release tag is not a valid Git ref: $RELEASE_TAG"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "::error::Production release tag already exists: $RELEASE_TAG"
+            exit 1
+          fi
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
           {
             echo "## Verified APK identity"
             echo "- Embedded version: $VERSION_NAME"
@@ -152,7 +169,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.version.outputs.version_name }}
+          tag_name: ${{ steps.version.outputs.release_tag }}
           name: Ali & Aboudy Scholars 2 v${{ steps.version.outputs.version_name }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
