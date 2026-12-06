@@ -17,7 +17,7 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 - **Latest Android preview:** v0.3.4-preview.1, built from the CI-validated main commit. It is an installable Debug preview, not a production-signed APK.
 - **Production web app:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
 - **Previous production-signed APK:** v0.3.4, published on 1 December 2026. The application ID and signing certificate are preserved.
-- **Production signing:** separate manual-only workflow via `workflow_dispatch`; ordinary merges do not publish a production-signed APK.
+- **Production signing and delivery:** a separate manual-only `workflow_dispatch` workflow verifies the configured signing-certificate fingerprint, then attaches the signed APK to the GitHub Release as `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (for example, `Ali-Aboudy-Scholars-2-v0.3.5.apk`). Debug APKs and CI artifacts are for testing only, not final delivery.
 - **Permission audit:** the current app declares no Android permissions. See the [Android permission audit](docs/android-permissions-audit-v0.3.5.md).
 
 ### Current learning and feature snapshot
