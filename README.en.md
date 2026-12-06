@@ -20,7 +20,21 @@ The app uses a shared learning engine while keeping each learner's subjects, act
 - **Production signing and delivery:** a separate manual-only `workflow_dispatch` workflow verifies the configured signing-certificate fingerprint, then attaches the signed APK to the GitHub Release as `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (for example, `Ali-Aboudy-Scholars-2-v0.3.5.apk`). Debug APKs and CI artifacts are for testing only, not final delivery.
 - **Permission audit:** the current app declares no Android permissions. See the [Android permission audit](docs/android-permissions-audit-v0.3.5.md).
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fdc2ea6c87a80587205478edae0848265c21186fc4b8276b63e4bda2ce9078fc -->
+
+### Recovering a failed production release
+
+If the publish step fails after it logs that it created the production tag, the workflow leaves the tag in place. A retry will reject the existing tag.
+
+1. Pause other publishing for this version and coordinate with anyone who can publish it. Check the failed run's tag creation log for its run attempt, tag, and commit SHA. Confirm the current remote tag still points to that SHA and that the tag is still the one created by that run. A matching SHA alone does not prove ownership. If ownership is unclear or the tag claim itself failed, leave the tag alone.
+2. Using an account that can see drafts, check GitHub Releases for the exact tag, including draft releases, and inspect any attached assets. If a draft or published release exists, leave the tag and assets in place and have the release maintainer reconcile the existing release. If you cannot verify release state, stop.
+3. Only when the tag is confirmed to belong to that failed run and no release exists, have an authorized release maintainer recheck both conditions immediately before removing just the orphaned tag. Then rerun the signed release workflow for the same source commit and verify the signed APK is attached. If either condition changes, stop cleanup.
+
 ### Current learning and feature snapshot
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 - Seven core books plus the original My World Discovery companion path.
 - KG2: 139 activities, 103 explicitly mapped to books, 36 additional activities.
@@ -88,12 +102,12 @@ Before accepting a production release on a real Android phone:
 
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:20e95257e00d4008124936acdd13cd0ef37299bf36c6afee9997611fe9774e21 -->
+<!-- coderabbit-ai-generated-section:v1:9febd6a71d6cdbfe6c4527cbf8fa563f6dd3f1254e024b2df675a3075ccda466 -->
 
 1. On a real Android phone, open both learners' dashboards and record the **Answered**, **Accuracy**, and **Unique activities** values. Select one learner, complete a practice question, and wait for the dashboard to show the saved progress. Record the updated values and which option you chose.
 2. Use Android Settings → Apps → Ali & Aboudy Scholars 2 → **Force stop**. Swiping the app out of Recent Apps does not perform this check.
 3. Relaunch the app and select the same learner. Check that the saved values match without answering another question, then verify the other learner's values did not change. The WebView restores progress totals; it does not reopen the previous question or show the selected option.
-4. Verify the saved answer and absence of duplicate rows separately on a debuggable build from the same source, on a physical phone running API 26 or later. In Android Studio's **App Inspection → Database Inspector**, open `scholars-learning.db` while the app is running. Run the query below after saving the answer and again after Force Stop and relaunch (reconnect the inspector to the restarted process). Before stopping, confirm the latest row for the learner matches the option you chose: look up its `activityId` in the [bundled learning library](app/src/main/assets/learner/data/learning-library.json) and match `selectedOptionId` to the option text. After relaunch, compare the two result sets: the saved row must still be present and there must be no extra attempt rows for either learner.
+4. On a debuggable build from the same source, repeat the test on a physical phone running API 26 or later. In Android Studio's **App Inspection → Database Inspector**, open `scholars-learning.db` and save the query results below **before answering**. Choose the correct option on the first try so there is no intentional retry row. Once the app confirms the answer was saved, run the query again. There must be exactly one new row, for the learner and activity you tested, with all prior rows unchanged. Use its `activityId` in the [bundled learning library](app/src/main/assets/learner/data/learning-library.json) to confirm `selectedOptionId` matches the option you chose. Force Stop, relaunch, and reconnect the inspector. Before answering again, run the query a third time and verify it matches the post-save results exactly, including the new row and no further rows for either learner.
 5. Repeat for the other learner. Confirm that completing their answer changes only their own progress and attempt rows.
 
 ```sql

@@ -192,5 +192,9 @@ jobs:
           # after the lookup, stop before creating a release or uploading an APK.
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
             -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" > /dev/null
+          echo "Created production tag $RELEASE_TAG at $GITHUB_SHA in run $GITHUB_RUN_ID (attempt $GITHUB_RUN_ATTEMPT)."
           gh release create "$RELEASE_TAG" "$ASSET_NAME" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "Ali & Aboudy Scholars 2 $RELEASE_TAG" --generate-notes
+            --verify-tag --title "Ali & Aboudy Scholars 2 $RELEASE_TAG" --generate-notes || {
+              echo "::error::Release creation failed after claiming $RELEASE_TAG. See README.en.md#recovering-a-failed-production-release before retrying."
+              exit 1
+            }
