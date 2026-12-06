@@ -1,0 +1,34 @@
+# Android permission audit — AAS2 v0.3.5
+
+**Audit date:** 6 December 2026  
+**Audited source:** `main` at `fc6f7e176b38a136cb49c21b3ff6638ac6d55334`  
+**Scope:** Android manifest declarations and permission-dependent APIs in the current app flow.
+
+## Result
+
+The app currently declares **no Android permissions** in `app/src/main/AndroidManifest.xml`. This is consistent with the implemented feature set: the learning runtime loads bundled local assets, Room stores progress locally, DataStore stores preferences, and the parent gate delegates authentication to Android's existing device-credential UI through `KeyguardManager`.
+
+The following special permissions are not declared and are not required by the current implementation:
+
+- `SYSTEM_ALERT_WINDOW` — draw/display over other apps. The app has no overlay window feature.
+- `USE_FULL_SCREEN_INTENT` — full-screen notification intents used by eligible alarm/call notifications. The app does not implement alarm/call notifications.
+- `POST_NOTIFICATIONS` — runtime notification permission. The app currently does not post notifications.
+- Camera, microphone, contacts, location, media/storage, and battery-optimization exemption permissions — no current feature requires them.
+
+## Full-screen clarification
+
+Displaying the app's own Activity edge-to-edge or using the available app window does **not** require a special Android permission. If “full-screen permission” means the ability to appear over other apps, that is `SYSTEM_ALERT_WINDOW`; it is intentionally absent because AAS2 has no overlay feature. If it means full-screen notification access, `USE_FULL_SCREEN_INTENT` is also intentionally absent because AAS2 has no alarm/call notification workflow.
+
+## Parent authentication
+
+The parent area uses `KeyguardManager.isDeviceSecure` and `createConfirmDeviceCredentialIntent()`. It relies on the device's existing PIN/pattern/password UI; it does not request a runtime permission, collect the credential, or store a PIN in the app.
+
+## Verification boundaries
+
+- **Static verification:** manifest and relevant source paths were inspected on the audited commit.
+- **Automated verification:** Android CI run [47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553) passed JVM tests, Android lint, Debug and AndroidTest compilation, Room schema checks, and API 35 emulator instrumentation.
+- **Not claimed:** this audit does not claim a physical-device permission dialog test. Since the app declares no runtime or special permissions, there is no permission grant flow to exercise on the phone for the current feature set.
+
+## Policy
+
+Do not add a permission merely to make the app “full screen.” Add one only alongside a concrete feature that requires it, with a documented purpose, least-privilege scope, Android-version handling, user-facing explanation, and tests. Re-audit the merged manifest whenever a new permission-dependent feature is introduced.
