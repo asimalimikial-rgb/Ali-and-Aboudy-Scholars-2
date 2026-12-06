@@ -102,15 +102,99 @@ jobs:
           echo "APK SHA-256: $SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "Certificate SHA-256: $EXPECTED" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v0.3.4
-          name: Ali & Aboudy Scholars 2 v0.3.4
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          files: |
-            app/build/outputs/apk/release/app-release.apk
+      - name: Read and validate version from the verified APK
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -s "$APK"
+          test -x "$AAPT"
+          BADGING_FILE="$RUNNER_TEMP/apk-badging.txt"
+          "$AAPT" dump badging "$APK" > "$BADGING_FILE"
+          PACKAGE_LINE="$(awk '/^package:/ { print; exit }' "$BADGING_FILE")"
+          PACKAGE_NAME="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/^package: name='([^']+)'.*/\1/p")"
+          if [ "$PACKAGE_NAME" != "com.asimalimikial.aas2" ]; then
+            echo "::error::Unexpected application ID in signed APK: ${PACKAGE_NAME:-<missing>}."
+            exit 1
+          fi
+          if [ -z "$PACKAGE_LINE" ]; then
+            echo "::error::The signed APK has no package metadata."
+            exit 1
+          fi
+          VERSION_NAME="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionName='([^']+)'.*/\1/p")"
+          VERSION_CODE="$(printf '%s\n' "$PACKAGE_LINE" | sed -nE "s/.*versionCode='([0-9]+)'.*/\1/p")"
+          # Production releases accept stable X.Y.Z only; preview tags are not eligible.
+          if [[ ! "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Production versionName must be a stable X.Y.Z value embedded in the signed APK."
+            exit 1
+          fi
+          if [[ ! "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Missing or invalid versionCode embedded in the signed APK."
+            exit 1
+          fi
+          RELEASE_TAG="v${VERSION_NAME}"
+          if ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
+            echo "::error::Derived production release tag is not a valid Git ref: $RELEASE_TAG"
+            exit 1
+          fi
+          TAG_LOOKUP_LOG="$RUNNER_TEMP/release-tag-lookup.txt"
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" > "$TAG_LOOKUP_LOG" 2>&1; then
+            echo "::error::Production release tag already exists: $RELEASE_TAG"
+            exit 1
+          else
+            TAG_LOOKUP_STATUS=$?
+            if [ "$TAG_LOOKUP_STATUS" -ne 2 ]; then
+              cat "$TAG_LOOKUP_LOG"
+              echo "::error::Could not verify whether production release tag exists (git ls-remote exit $TAG_LOOKUP_STATUS)."
+              exit 1
+            fi
+          fi
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Verified APK identity"
+            echo "- Embedded version: $VERSION_NAME"
+            echo "- Embedded version code: $VERSION_CODE"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare versioned release APK asset
+        id: asset
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          SOURCE="app/build/outputs/apk/release/app-release.apk"
+          ASSET_NAME="Ali-Aboudy-Scholars-2-v${VERSION_NAME}.apk"
+          test -s "$SOURCE"
+          cp "$SOURCE" "$ASSET_NAME"
+          test -s "$ASSET_NAME"
+          SHA256="$(sha256sum "$ASSET_NAME" | awk '{print $1}')"
+          echo "asset_name=$ASSET_NAME" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Versioned production APK"
+            echo "- File: $ASSET_NAME"
+            echo "- SHA-256: $SHA256"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
+          ASSET_NAME: ${{ steps.asset.outputs.asset_name }}
+        run: |
+          set -euo pipefail
+          test -s "$ASSET_NAME"
+          # Claim the tag with a create-only request. If another publisher took it
+          # after the lookup, stop before creating a release or uploading an APK.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" > /dev/null
+          echo "Created production tag $RELEASE_TAG at $GITHUB_SHA in run $GITHUB_RUN_ID (attempt $GITHUB_RUN_ATTEMPT)."
+          gh release create "$RELEASE_TAG" "$ASSET_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Ali & Aboudy Scholars 2 $RELEASE_TAG" --generate-notes || {
+              echo "::error::Release creation failed after claiming $RELEASE_TAG. See README.en.md#recovering-a-failed-production-release before retrying."
+              exit 1
+            }

@@ -8,15 +8,16 @@
 
 ## حالة المشروع
 
-- **الفرع الأساسي:** main، وهو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **الدمج:** PR [#16](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/16) لميزات محرك التعلم وLearning Studio، وPR [#17](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/17) لإدارة التقييمات بواسطة ولي الأمر، كلاهما مدمج. مراجعة تقرير الكود الحالية محفوظة في PR #28، وتُراجع قبل دمجها.
-- **مصدر الكود المنشور:** main بعد دمج PR #16 و#17؛ آخر APK منشور هو Preview v0.3.0 من commit dafa2ea. قيمة المصدر الحالية في فرع المراجعة هي versionName 0.3.4 / versionCode 8 ولم تُنشر بعد.
-- **Android CI:** آخر تشغيل ناجح موثق على main هو [run #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165). مسار المراجعة يضيف lint وRoom schema v3 واختبارات الجسر قبل اعتماده.
-- **Content Validation:** نجح [run #46536423969](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46536423969) على الالتزام الرئيسي الحالي.
-- **APK Debug:** نجح بناء وتسليم [run #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)، والإصدار 0.3.0 / versionCode 4.
-- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app)؛ نشر Vercel للالتزام الحالي Ready.
-- **إدارة التقييمات:** أُدمجت في PR #17 وأُغلق Issue #14. التعريفات والنتائج ورمز PIN محلية في المتصفح، ولا توجد مزامنة سحابية.
-- **التوقيع والإنتاج:** نشر Production-signed APK أصبح يدوياً فقط عبر workflow_dispatch؛ لا يُنشر إصدار تلقائياً عند تعديل ملفات المصدر أو workflow.
+- **الفرع الأساسي:** `main` هو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
+- **آخر دمج:** PR [#29](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/29) لإصلاحات حفظ التقدم، وPR [#30](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/30) لتقوية أمان إعادة ضبط بيانات المتعلم وعزل جلسات التدريب؛ كلاهما مدمج في 5 ديسمبر 2026.
+- **آخر Commit على main:** `fc6f7e176b38a136cb49c21b3ff6638ac6d55334`.
+- **Android CI:** نجح [run #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)، بما يشمل JVM tests وAndroid lint وتجميع Debug وAndroidTest والتحقق من Room schema v1–v4 واختبارات API 35 emulator.
+- **Content Validation:** نجح [run #47501196439](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196439) على آخر main.
+- **أحدث APK Preview:** الإصدار v0.3.4-preview.1، بُني من آخر Commit اجتاز Android CI، وهو Debug للاختبار على الهاتف وليس Production-signed.
+- **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
+- **الإصدار الإنتاجي السابق:** v0.3.4، منشور في 1 ديسمبر 2026. لا يُستبدل مفتاح التوقيع أو Package ID.
+- **التوقيع والنشر الإنتاجي:** مسار منفصل يدوي عبر `workflow_dispatch`؛ يتحقق من بصمة شهادة التوقيع قبل النشر، ثم يرفق APK الموقّع داخل GitHub Release باسم `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (مثال: `Ali-Aboudy-Scholars-2-v0.3.5.apk`). ملفات Debug وArtifacts مخصصة للاختبار وCI وليست ملف التسليم النهائي.
+- **تدقيق الأذونات:** لا يطلب التطبيق حالياً أي Android permissions؛ راجع [تقرير تدقيق الأذونات](docs/android-permissions-audit-v0.3.5.md).
 
 ### مسارات التعلم والكتب
 
@@ -35,18 +36,25 @@
 
 ## أحدث نسخة Android متاحة للاختبار
 
-- **الإصدار:** 0.3.0 — versionCode 4.
-- **Application ID:** com.asimalimikial.aas2.
-- **نوع الحزمة:** Debug Preview للاختبار الشخصي، وليست نسخة إنتاجية موقعة.
-- **الحجم:** 63,798,539 bytes (نحو 60.8 MiB).
-- **[تنزيل APK v0.3.0 — GitHub Release](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk)**.
-- **SHA-256:** `6b1f9af1f0002d7db7a0081ac31966d25976730adbd87e229475fbb6fd1b31d5`.
-- **[ملف checksum الرسمي](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.0-preview.1/Ali-Aboudy-Scholars-0.3.0-preview.1.apk.sha256)**.
-- **[نسخة التسليم الاحتياطية](https://raw.githubusercontent.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/delivery/apk-debug-v0.3.0-54-dafa2ea4/Ali-Aboudy-Scholars-2-v0.3.0-debug.apk)** (SHA-256: `651ab4608b8a4ee204fbeaa882e37223ace0615b44080ab65519d5c4c9b98ff8`).
-- **[سجل بناء وتسليم APK #46535970163](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970163)**.
-- **[Android CI #46535970165](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/46535970165)**.
+- **الإصدار:** 0.3.4 Preview 1 — versionCode 8.
+- **Application ID:** `com.asimalimikial.aas2`.
+- **نوع الحزمة:** Debug Preview قابلة للتثبيت، وليست نسخة Production-signed.
+- **حجم APK:** 64,176,378 bytes.
+- **[تنزيل APK v0.3.4-preview.1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk)**.
+- **SHA-256:** `0eb2644f77094d913d47bb44821cc27a4c4f68e66efa50a88d039a2756485b46`.
+- **[ملف checksum الرسمي](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk.sha256)**.
+- **[سجل نشر Preview #47501674200](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501674200)**.
+- **[Android CI #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)**.
 
-**تنبيه:** هذه نسخة Debug وليست Production-signed. نجاح CI والمحاكي لا يغني عن اختبار التثبيت والصوت والصور وForce Stop على هاتف Android فعلي قبل اعتماد إصدار إنتاجي. لم تتغير مفاتيح التوقيع أو Package ID.
+**تنبيه:** هذه نسخة Debug للاختبار الشخصي وليست بديلاً عن الإصدار الإنتاجي الموقّع. نجاح CI والمحاكي لا يثبت اختبار الهاتف الفعلي؛ يجب اختبار التثبيت وتجربة الطفلين والصوت والصور وحفظ التقدم على الهاتف قبل اعتماد الإصدار النهائي.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:cc4d817dce252967c2f76a81a90b3623d5504392f533d649cfc3307bd5531f67 -->
+
+قبل اعتماد الإصدار، اختبر حفظ تقدم التدريب على هاتف Android فعلي. استخدم **Force Stop (فرض الإيقاف)** من إعدادات التطبيق، ثم أعد فتحه وتحقق من استعادة التقدم. اتبع [قائمة التحقق الكاملة](README.en.md#required-physical-device-acceptance--force-stop-persistence) لفحص الإجابة المحفوظة وعدم تكرار المحاولات، وكرّر الاختبار للمتعلم الآخر للتأكد من بقاء تقدمهما منفصلاً.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## طريقة عمل التطبيق
 
