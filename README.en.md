@@ -130,9 +130,9 @@ Active product-development phase. `main` remains the canonical published branch.
 
 This repository is **AAS2-NEW** only. It is independent of the legacy repository `Ali-andd-aboudy-scholars`. Do not copy, merge, move, or modify legacy project files as part of this work.
 
-## Android implementation
+## Earlier native Compose implementation (historical)
 
-The canonical source branch is `main`. The `foundation/slice-0-android` branch remains preserved as a working/history branch.
+The following implementation notes describe the earlier native Compose learner flow. The current learner experience is hosted in WebView; see the current-status and architecture sections above for the active path. The canonical source branch is `main`. The `foundation/slice-0-android` branch remains preserved as a working/history branch.
 
 - Kotlin + Jetpack Compose
 - Room database for separate learner profiles and learner-scoped learning-attempt records (schema v2)
