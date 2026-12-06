@@ -180,14 +180,17 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.release_tag }}
-          name: Ali & Aboudy Scholars 2 v${{ steps.version.outputs.version_name }}
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          files: |
-            ${{ steps.asset.outputs.asset_name }}
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
+          ASSET_NAME: ${{ steps.asset.outputs.asset_name }}
+        run: |
+          set -euo pipefail
+          test -s "$ASSET_NAME"
+          # Claim the tag with a create-only request. If another publisher took it
+          # after the lookup, stop before creating a release or uploading an APK.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" > /dev/null
+          gh release create "$RELEASE_TAG" "$ASSET_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Ali & Aboudy Scholars 2 $RELEASE_TAG" --generate-notes

@@ -86,11 +86,24 @@ Active product-development phase. `main` remains the canonical published branch.
 
 Before accepting a production release on a real Android phone:
 
-1. Open the app, select a learner, complete an answer/activity, and confirm that progress is saved.
-2. Use Android Settings → Apps → Ali & Aboudy Scholars 2 → **Force stop**. Removing the app from Recent Apps is not equivalent.
-3. Relaunch the app and select the same learner.
-4. Verify that the saved progress and last answer are restored without a duplicate attempt.
-5. Repeat for the other learner and confirm that Ali's and Aboudy's records remain isolated.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:20e95257e00d4008124936acdd13cd0ef37299bf36c6afee9997611fe9774e21 -->
+
+1. On a real Android phone, open both learners' dashboards and record the **Answered**, **Accuracy**, and **Unique activities** values. Select one learner, complete a practice question, and wait for the dashboard to show the saved progress. Record the updated values and which option you chose.
+2. Use Android Settings → Apps → Ali & Aboudy Scholars 2 → **Force stop**. Swiping the app out of Recent Apps does not perform this check.
+3. Relaunch the app and select the same learner. Check that the saved values match without answering another question, then verify the other learner's values did not change. The WebView restores progress totals; it does not reopen the previous question or show the selected option.
+4. Verify the saved answer and absence of duplicate rows separately on a debuggable build from the same source, on a physical phone running API 26 or later. In Android Studio's **App Inspection → Database Inspector**, open `scholars-learning.db` while the app is running. Run the query below after saving the answer and again after Force Stop and relaunch (reconnect the inspector to the restarted process). Before stopping, confirm the latest row for the learner matches the option you chose: look up its `activityId` in the [bundled learning library](app/src/main/assets/learner/data/learning-library.json) and match `selectedOptionId` to the option text. After relaunch, compare the two result sets: the saved row must still be present and there must be no extra attempt rows for either learner.
+5. Repeat for the other learner. Confirm that completing their answer changes only their own progress and attempt rows.
+
+```sql
+SELECT learnerId, attemptId, activityId, selectedOptionId
+FROM learning_attempts
+WHERE contentPackId = 'web-learning-library'
+ORDER BY learnerId, createdAtEpochMillis DESC, attemptId;
+```
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 This is a required physical-device acceptance test; passing CI or emulator tests alone does not mean it has been completed.
 

@@ -50,9 +50,9 @@
 
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:989557224b1cc18b8745947e0de11cd08c7f4f0fadbbc5c43d73eed1bd099e7e -->
+<!-- coderabbit-ai-generated-section:v1:cc4d817dce252967c2f76a81a90b3623d5504392f533d649cfc3307bd5531f67 -->
 
-قبل اعتماد الإصدار، اختبر على هاتف Android فعلي حفظ تقدم التدريب، ثم استخدم **Force Stop (فرض الإيقاف)** من إعدادات التطبيق لإنهاء العملية، وأعد فتح التطبيق وتحقق من استعادة التقدم المحفوظ.
+قبل اعتماد الإصدار، اختبر حفظ تقدم التدريب على هاتف Android فعلي. استخدم **Force Stop (فرض الإيقاف)** من إعدادات التطبيق، ثم أعد فتحه وتحقق من استعادة التقدم. اتبع [قائمة التحقق الكاملة](README.en.md#required-physical-device-acceptance--force-stop-persistence) لفحص الإجابة المحفوظة وعدم تكرار المحاولات، وكرّر الاختبار للمتعلم الآخر للتأكد من بقاء تقدمهما منفصلاً.
 
 <!-- /coderabbit-ai-generated:v1 -->
 
