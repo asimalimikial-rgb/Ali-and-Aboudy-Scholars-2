@@ -129,7 +129,7 @@ jobs:
             echo "::error::Missing or invalid versionCode embedded in the signed APK."
             exit 1
           fi
-          RELEASE_TAG="v\${VERSION_NAME}"
+          RELEASE_TAG="v${VERSION_NAME}"
           if ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
             echo "::error::Derived production release tag is not a valid Git ref: $RELEASE_TAG"
             exit 1
