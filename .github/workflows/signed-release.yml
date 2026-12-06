@@ -134,9 +134,17 @@ jobs:
             echo "::error::Derived production release tag is not a valid Git ref: $RELEASE_TAG"
             exit 1
           fi
-          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+          TAG_LOOKUP_LOG="$RUNNER_TEMP/release-tag-lookup.txt"
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" > "$TAG_LOOKUP_LOG" 2>&1; then
             echo "::error::Production release tag already exists: $RELEASE_TAG"
             exit 1
+          else
+            TAG_LOOKUP_STATUS=$?
+            if [ "$TAG_LOOKUP_STATUS" -ne 2 ]; then
+              cat "$TAG_LOOKUP_LOG"
+              echo "::error::Could not verify whether production release tag exists (git ls-remote exit $TAG_LOOKUP_STATUS)."
+              exit 1
+            fi
           fi
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
