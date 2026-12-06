@@ -6,7 +6,13 @@
 
 ## Result
 
-The app currently declares **no Android permissions** in `app/src/main/AndroidManifest.xml`. This is consistent with the implemented feature set: the learning runtime loads bundled local assets, Room stores progress locally, DataStore stores preferences, and the parent gate delegates authentication to Android's existing device-credential UI through `KeyguardManager`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ea626924385d26b90c514c454c3d36c9a209d9ab180d9f0fc73c450e3dc79a5f -->
+
+The app currently declares **no Android permissions** in `app/src/main/AndroidManifest.xml`. The learning runtime loads bundled local assets, Room stores progress locally, and DataStore stores preferences. The WebView's `parentGate()` checks the app's parent PIN. Practice reset passes this PIN gate before invoking Android device credential authentication through `KeyguardManager`. Assessment Manager uses only the WebView PIN gate.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 The following special permissions are not declared and are not required by the current implementation:
 
