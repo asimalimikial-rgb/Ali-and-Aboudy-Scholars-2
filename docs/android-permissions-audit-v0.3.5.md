@@ -17,7 +17,7 @@ The following special permissions are not declared and are not required by the c
 
 ## Full-screen clarification
 
-Displaying the app's own Activity edge-to-edge or using the available app window does **not** require a special Android permission. If “full-screen permission” means the ability to appear over other apps, that is `SYSTEM_ALERT_WINDOW`; it is intentionally absent because AAS2 has no overlay feature. If it means full-screen notification access, `USE_FULL_SCREEN_INTENT` is also intentionally absent because AAS2 has no alarm/call notification workflow.
+Displaying the app's own Activity edge-to-edge or using the available app window does **not** require a special Android permission. If “full-screen permission” means the ability to appear over other apps, that is `SYSTEM_ALERT_WINDOW`; it is intentionally absent because AAS2 has no overlay feature ([Android API](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW)). If it means full-screen notification access, `USE_FULL_SCREEN_INTENT` is also intentionally absent because AAS2 has no alarm/call notification workflow ([Android API](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT), [Android 14 full-screen intent limits](https://source.android.com/docs/core/permissions/fsi-limits)).
 
 ## Parent authentication
 
