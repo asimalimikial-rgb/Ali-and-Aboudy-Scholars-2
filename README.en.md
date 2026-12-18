@@ -7,18 +7,19 @@ An independent, offline-first learning product for two separate learner pathways
 
 The app uses a shared learning engine while keeping each learner's subjects, activities, attempts, progress, and recommendations isolated.
 
-## Current status — 6 December 2026
+## Current status — 18 December 2026
 
 - **Canonical branch:** `main` is the source of truth for the Android app, web companion and content.
-- **Latest merged fixes:** [PR #29](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/29) addressed verified progress-persistence findings; [PR #30](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/30) hardened learner-reset authentication and practice-session fencing. Both were merged on 5 December 2026.
-- **Latest main commit:** `fc6f7e176b38a136cb49c21b3ff6638ac6d55334`.
-- **Android CI:** [run #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553) passed JVM tests, Android lint, Debug and AndroidTest compilation, Room schema v1–v4 checks, and API 35 emulator instrumentation.
-- **Content validation:** [run #47501196439](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196439) passed on the latest main commit.
-- **Latest Android preview:** v0.3.4-preview.1, built from the CI-validated main commit. It is an installable Debug preview, not a production-signed APK.
+- **Latest merged release work:** [PR #31](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/31) was merged on 18 December 2026. It prepares Android v0.3.5, hardens signed-release validation, and refreshes the release and permission documentation.
+- **Android CI:** [PR run #50275152765](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50275152765) passed JVM tests, Android lint, Debug and AndroidTest compilation, Room schema checks, and API 35 emulator instrumentation.
+- **Content validation:** [main run #50276020107](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50276020107) passed on the merge commit.
+- **Latest production release:** [v0.3.5](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/tag/v0.3.5), versionCode 9, application ID `com.asimalimikial.aas2`.
+- **[Download the production-signed v0.3.5 APK](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.5/Ali-Aboudy-Scholars-2-v0.3.5.apk)** — 60,133,167 bytes.
+- **APK SHA-256:** `cc868410e21e0589e39c29ee00288a99fabf14cab40ade1e47f1e1252acc0fa3` (GitHub release asset digest).
+- **Signed production release workflow:** [run #50276173073](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50276173073) completed successfully. It verified the production certificate fingerprint and the APK's package/version metadata before publishing.
 - **Production web app:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
-- **Previous production-signed APK:** v0.3.4, published on 1 December 2026. The application ID and signing certificate are preserved.
-- **Production signing and delivery:** a separate manual-only `workflow_dispatch` workflow verifies the configured signing-certificate fingerprint, then attaches the signed APK to the GitHub Release as `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (for example, `Ali-Aboudy-Scholars-2-v0.3.5.apk`). Debug APKs and CI artifacts are for testing only, not final delivery.
 - **Permission audit:** the current app declares no Android permissions. See the [Android permission audit](docs/android-permissions-audit-v0.3.5.md).
+- **Physical-device acceptance:** Force Stop progress-restoration and learner-isolation checks remain pending on a real phone. CI and emulator success do not establish that this manual acceptance test has passed.
 
 <!-- coderabbit-ai-generated:v1 -->
 
@@ -79,13 +80,13 @@ The mapping validator confirms that every book's activity IDs match the unique I
 - **Offline English media:** 2,976 OGG clips for 496 English activities at 70% playback speed; 496 question illustrations (452 SVG and 44 PNG). Media manifests and file hashes are checked by the validation workflow.
 - **Learning flow:** two attempts per scored question; after two incorrect answers the correct answer is shown. The Parent Dashboard tracks questions needing review independently for each learner.
 - **Production website:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app) — Vercel deployment is READY for merge commit `7403876`.
-- **Release gates:** content validation is automated; independent teacher review of lesson alignment and science content, plus physical-device acceptance of Android audio/visual behaviour, remain required before a production release. Debug preview builds are for testing only.
+- **Remaining rollout checks:** independent teacher review of lesson alignment and science content, plus physical-device acceptance of Android audio/visual behaviour and Force Stop persistence, remain important before broad rollout to children. These checks are distinct from the successful automated CI and emulator suite.
 
 Active product-development phase. `main` remains the canonical published branch. The Android learner presentation currently runs in WebView, aligned with the Vercel learner app. Room is the canonical Android practice-progress store; browser localStorage is used only by the browser/Vercel adapter. `foundation/slice-0-android` is retained as a working/history branch and is not the primary branch.
 
 **Build policy:** Debug previews for personal device testing are allowed only after Android CI validation. The production signing workflow is manual-only; signing secrets, keystore and certificate fingerprint are preserved.
 
-### Latest Android preview build — 5 December 2026
+### Previous Android debug preview — 5 December 2026
 
 - **Source commit:** [fc6f7e1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/commit/fc6f7e176b38a136cb49c21b3ff6638ac6d55334), after PRs #29 and #30 were merged.
 - **App version:** 0.3.4 (versionCode 8); application ID: `com.asimalimikial.aas2`.
