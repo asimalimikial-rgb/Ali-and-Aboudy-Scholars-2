@@ -9,15 +9,16 @@
 ## حالة المشروع
 
 - **الفرع الأساسي:** `main` هو المصدر المعتمد لتطبيق Android وموقع الويب والمحتوى.
-- **آخر دمج:** PR [#29](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/29) لإصلاحات حفظ التقدم، وPR [#30](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/30) لتقوية أمان إعادة ضبط بيانات المتعلم وعزل جلسات التدريب؛ كلاهما مدمج في 5 ديسمبر 2026.
-- **آخر Commit على main:** `fc6f7e176b38a136cb49c21b3ff6638ac6d55334`.
-- **Android CI:** نجح [run #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)، بما يشمل JVM tests وAndroid lint وتجميع Debug وAndroidTest والتحقق من Room schema v1–v4 واختبارات API 35 emulator.
-- **Content Validation:** نجح [run #47501196439](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196439) على آخر main.
-- **أحدث APK Preview:** الإصدار v0.3.4-preview.1، بُني من آخر Commit اجتاز Android CI، وهو Debug للاختبار على الهاتف وليس Production-signed.
+- **آخر دمج:** PR [#31](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/pull/31) دُمج في 18 ديسمبر 2026، ويشمل تجهيز v0.3.5، وتقوية التحقق من مسار التوقيع والنشر، وتحديث التوثيق.
+- **Android CI:** نجح [PR run #50275152765](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50275152765)، بما يشمل JVM tests وAndroid lint وتجميع Debug وAndroidTest والتحقق من Room schema واختبارات API 35 emulator.
+- **Content Validation:** نجح [main run #50276020107](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50276020107) على Commit الدمج.
+- **أحدث إصدار إنتاجي:** [v0.3.5](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/tag/v0.3.5)، versionCode 9، وApplication ID هو `com.asimalimikial.aas2`.
+- **[تنزيل APK الإنتاجي الموقّع v0.3.5](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.5/Ali-Aboudy-Scholars-2-v0.3.5.apk)** — الحجم 60,133,167 bytes.
+- **SHA-256:** `cc868410e21e0589e39c29ee00288a99fabf14cab40ade1e47f1e1252acc0fa3` (بصمة ملف الإصدار المسجلة في GitHub).
+- **مسار بناء ونشر الإصدار الموقّع:** [run #50276173073](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50276173073) اكتمل بنجاح؛ وتحقق من بصمة شهادة التوقيع وبيانات package/version داخل APK قبل النشر.
 - **موقع الويب:** [https://aas2-web.vercel.app](https://aas2-web.vercel.app).
-- **الإصدار الإنتاجي السابق:** v0.3.4، منشور في 1 ديسمبر 2026. لا يُستبدل مفتاح التوقيع أو Package ID.
-- **التوقيع والنشر الإنتاجي:** مسار منفصل يدوي عبر `workflow_dispatch`؛ يتحقق من بصمة شهادة التوقيع قبل النشر، ثم يرفق APK الموقّع داخل GitHub Release باسم `Ali-Aboudy-Scholars-2-v<VERSION_NAME>.apk` (مثال: `Ali-Aboudy-Scholars-2-v0.3.5.apk`). ملفات Debug وArtifacts مخصصة للاختبار وCI وليست ملف التسليم النهائي.
 - **تدقيق الأذونات:** لا يطلب التطبيق حالياً أي Android permissions؛ راجع [تقرير تدقيق الأذونات](docs/android-permissions-audit-v0.3.5.md).
+- **اختبار الهاتف الفعلي:** ما زال اختبار Force Stop واستعادة التقدم وعزل بيانات المتعلمين مطلوباً على هاتف حقيقي؛ نجاح CI والمحاكي لا يعني أن الاختبار اليدوي قد تم.
 
 ### مسارات التعلم والكتب
 
@@ -34,19 +35,24 @@
 
 هذه الأعداد تمثل الأنشطة المرتبطة بالكتب والدروس في كتالوج الويب، ولا تمثل إجمالي بنك الأسئلة أو الأنشطة الإضافية غير المرتبطة بعد.
 
-## أحدث نسخة Android متاحة للاختبار
+## أحدث إصدار Android متاح للتثبيت
 
-- **الإصدار:** 0.3.4 Preview 1 — versionCode 8.
+- **الإصدار الإنتاجي:** 0.3.5 — versionCode 9.
 - **Application ID:** `com.asimalimikial.aas2`.
-- **نوع الحزمة:** Debug Preview قابلة للتثبيت، وليست نسخة Production-signed.
-- **حجم APK:** 64,176,378 bytes.
-- **[تنزيل APK v0.3.4-preview.1](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk)**.
-- **SHA-256:** `0eb2644f77094d913d47bb44821cc27a4c4f68e66efa50a88d039a2756485b46`.
-- **[ملف checksum الرسمي](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk.sha256)**.
-- **[سجل نشر Preview #47501674200](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501674200)**.
-- **[Android CI #47501196553](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/47501196553)**.
+- **نوع الحزمة:** APK إنتاجي موقّع بشهادة الإصدار المعتمدة؛ تم التحقق من بصمة الشهادة قبل النشر.
+- **[تنزيل APK الموقّع v0.3.5](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.5/Ali-Aboudy-Scholars-2-v0.3.5.apk)**.
+- **حجم APK:** 60,133,167 bytes.
+- **SHA-256:** `cc868410e21e0589e39c29ee00288a99fabf14cab40ade1e47f1e1252acc0fa3`.
+- **[صفحة GitHub Release v0.3.5](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/tag/v0.3.5)**.
+- **[سجل بناء وتوقيع ونشر APK #50276173073](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/actions/runs/50276173073)**.
 
-**تنبيه:** هذه نسخة Debug للاختبار الشخصي وليست بديلاً عن الإصدار الإنتاجي الموقّع. نجاح CI والمحاكي لا يثبت اختبار الهاتف الفعلي؛ يجب اختبار التثبيت وتجربة الطفلين والصوت والصور وحفظ التقدم على الهاتف قبل اعتماد الإصدار النهائي.
+### نسخة Preview السابقة للاختبار
+
+- **الإصدار:** v0.3.4-preview.1 — versionCode 8.
+- **[تنزيل Debug Preview v0.3.4](https://github.com/asimalimikial-rgb/Ali-and-Aboudy-Scholars-2/releases/download/v0.3.4-preview.1/Ali-Aboudy-Scholars-0.3.4-preview.1.apk)**.
+- هذه نسخة Debug قديمة للاختبار، وليست ملف التسليم الحالي.
+
+**ملاحظة قبول:** تم اجتياز اختبارات CI والمحاكي والتحقق من توقيع APK. لكن اختبار Force Stop واستعادة تقدم الطفلين على هاتف حقيقي لم يُنفذ بعد، ويظل مطلوباً قبل اعتبار قبول الهاتف الفعلي مكتملاً.
 
 <!-- coderabbit-ai-generated:v1 -->
 
