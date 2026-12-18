@@ -4,6 +4,12 @@ name: AAS2 signed production release
 # merges or edits to this workflow must never publish a production release.
 on:
   workflow_dispatch:
+  # One-time v0.3.5 dispatch; remove this path trigger after the signed release completes.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/release-triggers/v0.3.5
 
 permissions:
   contents: write
